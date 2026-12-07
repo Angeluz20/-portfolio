@@ -1,6 +1,6 @@
 # Portfólio — Estêvão Angeluz
 
-Portfólio interativo em 3D: uma ilha flutuante (estilo Pixar / Terra Média) onde cada item do anel é uma parte do portfólio. React 19 + Vite + TypeScript, cena com `three` / `@react-three/fiber` / `drei` e interface de vidro estilo iOS. Interface em português, com tema dia/noite e fallback quando o WebGL não está disponível.
+Portfólio interativo em 3D: uma ilha flutuante em estilo low-poly com vidro onde cada item do anel é uma parte do portfólio. React 19 + Vite + TypeScript, cena com `three` / `@react-three/fiber` / `drei` e interface de vidro estilo iOS. Interface em português, com tema dia/noite e fallback quando o WebGL não está disponível.
 
 ```bash
 npm install
@@ -22,7 +22,7 @@ npm run preview    # serve o build localmente
 | **Contato** | Modal com e-mail, telefone/WhatsApp e formulário. |
 | **Sobre mim** | Card em tela cheia com a minha história em 4 passos (Origem, Trajetória, Histórias, Convite). As experiências reais, sob NDA, são contadas em primeira pessoa no passo "Histórias", sem expor os projetos. |
 
-Há também um Gollum escondido na ilha.
+O Zulegna, guia da ilha, anda até onde o mouse aponta (ou onde você toca) e também aparece acenando no card Sobre mim. Há ainda um Gollum escondido na ilha.
 
 **Modo simples:** o botão no topo alterna para uma página linear, com seções (Sobre com as histórias, Stack, Projetos, Contato). Não carrega a cena 3D, então é bem mais leve no celular, e por isso é o modo padrão em telas pequenas. A navegação (Sobre, Stack, Projetos, Contato) fica na barra fixa do topo, junto com localização, hora e tema. A escolha fica salva no navegador.
 
@@ -47,7 +47,7 @@ src/
 │   ├── ui/                 AboutBubble (apresentação e "Sobre mim"), SkillsWidget, Dock,
 │   │                       ReposModal, ContactModal, ExperienceStory, Timeline, TechIcon…
 │   └── scene3d/            Scene3D, Island, Hubs (itens do anel), CameraRig,
-│                           Avatar3D (mago), DeveloperDesk, Gollum3D, constants.ts
+│                           glass.tsx (kit de vidro low-poly), Zulegna3D, ZulegnaStage, DeveloperDesk, Gollum3D, constants.ts
 └── styles/global.css
 ```
 
