@@ -84,9 +84,11 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
               </a>
               <a className="btn btn--ghost btn--icon" href={profile.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
                 <GithubIcon />
+                <span className="abt__label">GitHub</span>
               </a>
               <a className="btn btn--ghost btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
                 <LinkedinIcon />
+                <span className="abt__label">LinkedIn</span>
               </a>
             </div>
           )}

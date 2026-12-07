@@ -3022,3 +3022,10 @@ button {
   .simple__contact .simple__actions .btn { width: 100%; min-width: 0; margin: 0; padding: 10px 8px; font-size: 14px; white-space: nowrap; justify-content: center; }
   .simple__contact .simple__actions .btn--ghost:not(.btn--icon) { grid-column: 1 / -1; }
 }
+
+.abt__label { display: none; }
+@media (max-width: 900px) {
+  .abt__actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .abt__actions .btn, .abt__actions .btn--icon { width: 100%; justify-content: flex-start; gap: 10px; padding: 0 16px; min-height: 48px; }
+  .abt__actions .abt__label { display: inline; }
+}
