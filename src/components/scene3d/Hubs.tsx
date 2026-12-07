@@ -3,10 +3,9 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Float, Html, useCursor } from '@react-three/drei'
 import { MathUtils, Vector3, type Camera, type Group, type Object3D } from 'three'
 import { FACING, RING_RADIUS, SLOTS } from './constants'
-import { useSatinMaterials } from './materials'
 import { DeveloperDesk } from './DeveloperDesk'
-import { AboutBubble } from '../ui/AboutBubble'
 import { SkillsWidget } from '../ui/SkillsWidget'
+import { C, Gem, Glow, Solid } from './glass'
 
 const HUB_SCALE = 1.1
 
@@ -39,14 +38,13 @@ interface HubProps {
 
 function Hub({ angle, label, sub, color, onActivate, extra, children }: HubProps) {
   const [hovered, setHovered] = useState(false)
-  const materials = useSatinMaterials()
   const scaleGroup = useRef<Group>(null)
   const a = MathUtils.degToRad(angle)
   useCursor(hovered)
 
   useFrame((_, delta) => {
     if (!scaleGroup.current) return
-    const next = MathUtils.damp(scaleGroup.current.scale.x, hovered ? 1.15 : 1, 9, delta)
+    const next = MathUtils.damp(scaleGroup.current.scale.x, hovered ? 1.12 : 1, 9, delta)
     scaleGroup.current.scale.setScalar(next)
   })
 
@@ -58,13 +56,12 @@ function Hub({ angle, label, sub, color, onActivate, extra, children }: HubProps
 
   return (
     <group position={[Math.sin(a) * RING_RADIUS, 0, Math.cos(a) * RING_RADIUS]} rotation={[0, FACING, 0]} scale={HUB_SCALE}>
-      <mesh castShadow receiveShadow material={materials.pedestal} position={[0, 0.1, 0]}>
-        <cylinderGeometry args={[0.72, 0.8, 0.2, 40]} />
-      </mesh>
-      <mesh position={[0, 0.215, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.6, 0.66, 40]} />
-        <meshBasicMaterial color={color} toneMapped={false} />
-      </mesh>
+      <Gem color={C.white} opacity={0.88} position={[0, 0.1, 0]} rotation={[0, Math.PI / 6, 0]}>
+        <cylinderGeometry args={[1.25, 1.35, 0.2, 6]} />
+      </Gem>
+      <Gem color={color} opacity={0.95} edges={false} position={[0, 0.215, 0]} rotation={[0, Math.PI / 6, 0]}>
+        <cylinderGeometry args={[1.0, 1.0, 0.03, 6]} />
+      </Gem>
       <group
         ref={scaleGroup}
         onPointerOver={(e) => {
@@ -74,11 +71,11 @@ function Hub({ angle, label, sub, color, onActivate, extra, children }: HubProps
         onPointerOut={() => setHovered(false)}
         onClick={handleClick}
       >
-        <Float speed={1.4} rotationIntensity={0.1} floatIntensity={0.4} floatingRange={[0, 0.08]}>
-          {typeof children === 'function' ? children(hovered) : children}
+        <Float speed={1.4} rotationIntensity={0} floatIntensity={0.3} floatingRange={[0, 0.05]}>
+          <group position={[0, 0.23, 0]} scale={1.5}>{typeof children === 'function' ? children(hovered) : children}</group>
         </Float>
         <mesh position={[0, 0.8, 0]} visible={false}>
-          <cylinderGeometry args={[0.8, 0.8, 1.8, 12]} />
+          <boxGeometry args={[1.8, 1.8, 1.8]} />
         </mesh>
       </group>
       {extra}
@@ -94,73 +91,64 @@ function Hub({ angle, label, sub, color, onActivate, extra, children }: HubProps
   )
 }
 
-function SkillsShape() {
-  const ring = useRef<Group>(null)
-  useFrame((_, delta) => {
-    if (ring.current) ring.current.rotation.y += delta * 0.7
+function ProjectsShape() {
+  const flag = useRef<Group>(null)
+  useFrame((state) => {
+    if (flag.current) flag.current.rotation.y = Math.sin(state.clock.elapsedTime * 3) * 0.3
   })
-  const crystals: Array<[string, number]> = [
-    ['#61dafb', 0],
-    ['#3178c6', Math.PI / 2],
-    ['#68a063', Math.PI],
-    ['#a97bff', (Math.PI * 3) / 2],
-  ]
   return (
     <group>
-      <mesh castShadow position={[0, 0.4, 0]}>
-        <cylinderGeometry args={[0.13, 0.2, 0.4, 8]} />
-        <meshStandardMaterial color="#cfc9d6" roughness={0.85} flatShading />
-      </mesh>
-      <mesh castShadow position={[0, 0.78, 0]}>
-        <octahedronGeometry args={[0.22, 0]} />
-        <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.5} roughness={0.2} />
-      </mesh>
-      <group ref={ring} position={[0, 0.85, 0]}>
-        {crystals.map(([color, turn]) => (
-          <mesh key={color} position={[Math.sin(turn) * 0.5, Math.sin(turn * 2) * 0.12, Math.cos(turn) * 0.5]} scale={[0.8, 1.3, 0.8]}>
-            <octahedronGeometry args={[0.15, 0]} />
-            <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.55} roughness={0.25} />
-          </mesh>
-        ))}
+      <Gem color={C.amber} opacity={0.92} position={[0, 0.3, 0]}>
+        <boxGeometry args={[0.95, 0.6, 0.75]} />
+      </Gem>
+      <Gem color={C.coral} opacity={0.92} position={[0, 0.85, 0]} rotation={[0, Math.PI / 4, 0]}>
+        <coneGeometry args={[0.78, 0.6, 4]} />
+      </Gem>
+      <Solid color="#7a5238" position={[0, 0.2, 0.38]}>
+        <boxGeometry args={[0.2, 0.4, 0.04]} />
+      </Solid>
+      <Glow color={C.sky} position={[0.3, 0.38, 0.38]}>
+        <boxGeometry args={[0.15, 0.15, 0.03]} />
+      </Glow>
+      <Glow color={C.sky} position={[-0.3, 0.38, 0.38]}>
+        <boxGeometry args={[0.15, 0.15, 0.03]} />
+      </Glow>
+      <Solid color={C.ink} position={[0.55, 0.7, -0.3]}>
+        <cylinderGeometry args={[0.015, 0.015, 1.4, 4]} />
+      </Solid>
+      <group ref={flag} position={[0.55, 1.25, -0.3]}>
+        <Glow color={C.rose} position={[0.14, 0, 0]}>
+          <boxGeometry args={[0.28, 0.18, 0.02]} />
+        </Glow>
       </group>
     </group>
   )
 }
 
-function GithubShape() {
-  const cards = useRef<Group>(null)
-  useFrame((state) => {
-    if (cards.current) cards.current.position.y = 0.72 + Math.sin(state.clock.elapsedTime * 2) * 0.05
+function SkillsShape() {
+  const ring = useRef<Group>(null)
+  useFrame((_, delta) => {
+    if (ring.current) ring.current.rotation.y += delta * 0.9
   })
+  const layers = [C.blue, C.rose, C.amber, C.mintDeep]
+  const orbs = [C.sky, C.coral, C.amber, C.violet]
   return (
     <group>
-      <mesh castShadow position={[0, 0.3, 0]}>
-        <boxGeometry args={[0.95, 0.4, 0.6]} />
-        <meshStandardMaterial color="#9a6a3d" roughness={0.75} />
-      </mesh>
-      {[-0.3, 0.3].map((x) => (
-        <mesh key={x} position={[x, 0.3, 0]}>
-          <boxGeometry args={[0.07, 0.42, 0.62]} />
-          <meshStandardMaterial color="#ffc94a" roughness={0.35} metalness={0.5} />
-        </mesh>
+      {layers.map((color, i) => (
+        <Gem key={color} color={color} opacity={0.85} position={[0, 0.12 + i * 0.22, 0]} rotation={[0, i * 0.5, 0]}>
+          <cylinderGeometry args={[0.46 - i * 0.04, 0.5 - i * 0.04, 0.2, 6]} />
+        </Gem>
       ))}
-
-      <mesh castShadow position={[0, 0.68, -0.34]} rotation={[-0.35, 0, 0]}>
-        <boxGeometry args={[0.95, 0.07, 0.5]} />
-        <meshStandardMaterial color="#8a5c33" roughness={0.75} />
-      </mesh>
-      <mesh position={[0, 0.51, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.8, 0.46]} />
-        <meshStandardMaterial color="#9ff3c4" emissive="#4ee89a" emissiveIntensity={1.1} />
-      </mesh>
-      <group ref={cards} position={[0, 0.72, 0]}>
-        {[-0.22, 0, 0.22].map((x, i) => (
-          <mesh key={x} position={[x, 0.08 * i, 0]} rotation={[0, 0, (i - 1) * -0.18]}>
-            <boxGeometry args={[0.2, 0.28, 0.03]} />
-            <meshStandardMaterial color={['#24292f', '#ffffff', '#6e5494'][i]} roughness={0.4} />
-          </mesh>
+      <group ref={ring} position={[0, 1.2, 0]}>
+        {orbs.map((color, i) => (
+          <Gem key={color} color={color} opacity={0.88} position={[Math.cos((i * Math.PI) / 2) * 0.6, Math.sin(i * 1.7) * 0.1, Math.sin((i * Math.PI) / 2) * 0.6]}>
+            <octahedronGeometry args={[0.13, 0]} />
+          </Gem>
         ))}
       </group>
+      <Glow color="#ffffff" position={[0, 1.2, 0]}>
+        <octahedronGeometry args={[0.12, 0]} />
+      </Glow>
     </group>
   )
 }
@@ -169,54 +157,31 @@ function ContactShape() {
   const letter = useRef<Group>(null)
   useFrame((state) => {
     if (letter.current) {
-      letter.current.position.y = 1.15 + Math.sin(state.clock.elapsedTime * 2.4) * 0.06
-      letter.current.rotation.z = Math.sin(state.clock.elapsedTime * 1.6) * 0.15
+      letter.current.position.y = 1.05 + Math.sin(state.clock.elapsedTime * 2.4) * 0.06
+      letter.current.rotation.z = Math.sin(state.clock.elapsedTime * 1.6) * 0.12
     }
   })
   return (
     <group>
-      <mesh castShadow position={[0, 0.4, 0]}>
-        <boxGeometry args={[0.09, 0.8, 0.09]} />
-        <meshStandardMaterial color="#7a5232" roughness={0.8} />
-      </mesh>
-      <mesh castShadow position={[0, 0.88, 0]}>
-        <boxGeometry args={[0.6, 0.3, 0.34]} />
-        <meshStandardMaterial color="#3d8bff" roughness={0.45} />
-      </mesh>
-      <mesh castShadow position={[0, 1.03, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 1]}>
-        <cylinderGeometry args={[0.17, 0.17, 0.6, 16, 1, false, 0, Math.PI]} />
-        <meshStandardMaterial color="#3d8bff" roughness={0.45} />
-      </mesh>
-      <mesh position={[0, 0.86, 0.175]}>
-        <boxGeometry args={[0.3, 0.14, 0.02]} />
-        <meshStandardMaterial color="#14141c" roughness={0.5} />
-      </mesh>
-      <group position={[0.33, 0.95, 0]} rotation={[0, 0, -0.2]}>
-        <mesh position={[0, 0.1, 0]}>
-          <boxGeometry args={[0.04, 0.28, 0.04]} />
-          <meshStandardMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[0.07, 0.2, 0]}>
-          <boxGeometry args={[0.16, 0.1, 0.03]} />
-          <meshStandardMaterial color="#ff4d5a" roughness={0.4} />
-        </mesh>
-      </group>
-      <group ref={letter} position={[0, 1.15, 0.45]}>
-        <mesh>
-          <boxGeometry args={[0.3, 0.2, 0.02]} />
-          <meshStandardMaterial color="#fffaf0" roughness={0.6} />
-        </mesh>
-        <mesh position={[0, 0, 0.012]}>
-          <circleGeometry args={[0.035, 12]} />
-          <meshStandardMaterial color="#ff4d5a" />
-        </mesh>
+      <Gem color={C.sky} opacity={0.88} position={[0, 0.3, 0]}>
+        <cylinderGeometry args={[0.3, 0.42, 0.6, 5]} />
+      </Gem>
+      <group ref={letter} position={[0, 1.05, 0]}>
+        <Gem color={C.white} opacity={0.95} edges={false}>
+          <boxGeometry args={[0.7, 0.46, 0.06]} />
+        </Gem>
+        <Gem color={C.blue} opacity={0.95} edges={false} position={[0, 0.12, 0.04]} rotation={[0, 0, Math.PI]}>
+          <coneGeometry args={[0.36, 0.22, 3]} />
+        </Gem>
+        <Glow color={C.rose} position={[0, -0.02, 0.06]}>
+          <octahedronGeometry args={[0.05, 0]} />
+        </Glow>
       </group>
     </group>
   )
 }
 
 interface HubsProps {
-  aboutOpen: boolean
   skillsOpen: boolean
   onAbout: () => void
   onSkills: () => void
@@ -224,38 +189,25 @@ interface HubsProps {
   onContact: () => void
 }
 
-export function Hubs({ aboutOpen, skillsOpen, onAbout, onSkills, onProjects, onContact }: HubsProps) {
+export function Hubs({ skillsOpen, onAbout, onSkills, onProjects, onContact }: HubsProps) {
   return (
     <>
       <Hub
         angle={SLOTS.about}
         label="Sobre mim"
         sub="Conheça o Estêvão"
-        color="#5b5bd6"
+        color="#5b8cff"
         onActivate={onAbout}
-        extra={
-          aboutOpen ? (
-            <Html
-              position={[0, 1.2, 0]}
-              zIndexRange={[40, 30]}
-              calculatePosition={placeBeside(640, false, true)}
-            >
-              <AboutBubble onClose={onAbout} onExplore={onAbout} onContact={onContact} />
-            </Html>
-          ) : null
-        }
       >
         {(hovered) => (
-          <group position={[0, 0.05, 0]} scale={0.85}>
-            <DeveloperDesk hovered={hovered} />
-          </group>
+          <DeveloperDesk hovered={hovered} />
         )}
       </Hub>
       <Hub
         angle={SLOTS.stack}
         label="Stack"
         sub="Tecnologias que uso"
-        color="#61dafb"
+        color="#4fcfa9"
         onActivate={onSkills}
         extra={
           skillsOpen ? (
@@ -267,11 +219,11 @@ export function Hubs({ aboutOpen, skillsOpen, onAbout, onSkills, onProjects, onC
       >
         <SkillsShape />
       </Hub>
-      <Hub angle={SLOTS.contact} label="Contato" sub="WhatsApp ou e-mail" color="#3d8bff" onActivate={onContact}>
+      <Hub angle={SLOTS.contact} label="Contato" sub="WhatsApp ou e-mail" color="#8ec8ff" onActivate={onContact}>
         <ContactShape />
       </Hub>
-      <Hub angle={SLOTS.projects} label="Projetos" sub="Meus repositórios no GitHub" color="#ff7a59" onActivate={onProjects}>
-        <GithubShape />
+      <Hub angle={SLOTS.projects} label="Projetos" sub="Meus repositórios no GitHub" color="#ffd27a" onActivate={onProjects}>
+        <ProjectsShape />
       </Hub>
     </>
   )

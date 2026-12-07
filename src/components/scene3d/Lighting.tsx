@@ -16,18 +16,18 @@ import { LOW_POWER } from './perf'
 
 const DAY = {
   hemiSky: new Color('#ffffff'),
-  hemiGround: new Color('#ffd9b0'),
-  hemiIntensity: 1.0,
-  key: new Color('#fff1dc'),
-  keyIntensity: 3.2,
+  hemiGround: new Color('#f3e4cc'),
+  hemiIntensity: 0.65,
+  key: new Color('#fff6e6'),
+  keyIntensity: 2.4,
   keyPos: new Vector3(8, 12, 6),
   fill: new Color('#aee0ff'),
   fillIntensity: 1.1,
-  rim: new Color('#ffd0a0'),
-  rimIntensity: 2.2,
+  rim: new Color('#ffe6c4'),
+  rimIntensity: 1.2,
   lamp: 0,
-  env: 0.7,
-  exposure: 1.05,
+  env: 0.6,
+  exposure: 1.0,
   body: new Color('#ffe29a'),
 }
 
@@ -128,7 +128,7 @@ export function Lighting({ mode }: LightingProps) {
       {!LOW_POWER && <pointLight ref={lamp} position={[0, 2.2, 0]} color="#ffcf8a" distance={14} decay={1.6} />}
 
       <Environment resolution={LOW_POWER ? 64 : 256} frames={1}>
-        <color attach="background" args={['#86b4e6']} />
+        <color attach="background" args={['#9cc6ee']} />
         <Lightformer form="rect" intensity={2.4} color="#fff4e0" position={[5, 6, 5]} scale={[10, 6, 1]} target={[0, 0, 0]} />
         <Lightformer form="ring" intensity={1.4} color="#c8e8ff" position={[-6, 3, -4]} scale={8} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={1.0} color="#ffd9c2" position={[0, -4, 6]} scale={[12, 3, 1]} target={[0, 0, 0]} />

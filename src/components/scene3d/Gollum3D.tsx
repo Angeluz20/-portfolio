@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html, useCursor } from '@react-three/drei'
 import { MathUtils, type Group } from 'three'
-import { useSatinMaterials } from './materials'
+import { Glow, Solid } from './glass'
 
 interface Spot {
   angle: number
@@ -26,23 +26,21 @@ const pos = ({ angle, radius }: Spot): [number, number] => {
 }
 
 function Rocks() {
-  const m = useSatinMaterials()
   return (
     <>
       {SPOTS.map((spot) => {
         const a = MathUtils.degToRad(spot.angle)
         const [x, z] = pos(spot)
-
         const tx = Math.cos(a) * 0.3
         const tz = -Math.sin(a) * 0.3
         return (
           <group key={spot.angle} position={[x + tx, 0, z + tz]} rotation={[0, a, 0]}>
-            <mesh castShadow receiveShadow material={m.stone} position={[0, 0.12, 0]} scale={[1, 0.7, 0.85]}>
+            <Solid color="#a3abbd" position={[0, 0.12, 0]} scale={[1, 0.7, 0.85]}>
               <icosahedronGeometry args={[0.24, 0]} />
-            </mesh>
-            <mesh castShadow material={m.stone} position={[0.2, 0.06, 0.12]}>
+            </Solid>
+            <Solid color="#8e97ab" position={[0.2, 0.06, 0.12]}>
               <icosahedronGeometry args={[0.1, 0]} />
-            </mesh>
+            </Solid>
           </group>
         )
       })}
@@ -141,8 +139,6 @@ export function Gollum3D({ onFound }: { onFound: () => void }) {
     onFound()
   }
 
-  const skin = '#b8c3a6'
-
   return (
     <>
       <Rocks />
@@ -162,61 +158,32 @@ export function Gollum3D({ onFound }: { onFound: () => void }) {
       >
 
         <mesh position={[0, 0.35, 0]} visible={false}>
-          <cylinderGeometry args={[0.4, 0.4, 0.9, 10]} />
+          <boxGeometry args={[0.8, 0.9, 0.8]} />
         </mesh>
-
-        <mesh castShadow position={[0, 0.3, 0]} rotation={[0.5, 0, 0]}>
-          <capsuleGeometry args={[0.1, 0.22, 6, 12]} />
-          <meshStandardMaterial color={skin} roughness={0.8} />
-        </mesh>
-        <mesh position={[0, 0.17, 0.02]}>
-          <cylinderGeometry args={[0.1, 0.13, 0.12, 10]} />
-          <meshStandardMaterial color="#7a5c3e" roughness={1} />
-        </mesh>
-
+        <Solid color="#9fb08c" position={[0, 0.3, 0]} rotation={[0.5, 0, 0]} scale={[1, 1.2, 0.9]}>
+          <icosahedronGeometry args={[0.16, 0]} />
+        </Solid>
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * 0.12, 0.38, 0.04]} rotation={[-1.1, 0, side * 0.25]}>
-            <mesh castShadow position={[0, -0.14, 0]}>
-              <capsuleGeometry args={[0.028, 0.26, 4, 8]} />
-              <meshStandardMaterial color={skin} roughness={0.8} />
-            </mesh>
-            <mesh position={[0, -0.31, 0]}>
-              <sphereGeometry args={[0.04, 8, 8]} />
-              <meshStandardMaterial color={skin} roughness={0.8} />
-            </mesh>
-          </group>
+          <Solid key={side} color="#9fb08c" position={[side * 0.17, 0.3, 0.1]} rotation={[-1.1, 0, side * 0.3]}>
+            <cylinderGeometry args={[0.03, 0.03, 0.3, 4]} />
+          </Solid>
         ))}
-
         <group ref={head} position={[0, 0.55, 0.1]}>
-          <mesh castShadow>
-            <sphereGeometry args={[0.14, 18, 14]} />
-            <meshStandardMaterial color={skin} roughness={0.75} />
-          </mesh>
+          <Solid color="#9fb08c">
+            <icosahedronGeometry args={[0.14, 0]} />
+          </Solid>
           {[-1, 1].map((side) => (
             <group key={side}>
-              <mesh position={[side * 0.075, 0.015, 0.1]}>
-                <sphereGeometry args={[0.065, 14, 12]} />
-                <meshStandardMaterial color="#eef9ff" emissive="#bfe9ff" emissiveIntensity={0.7} />
-              </mesh>
-              <mesh position={[side * 0.075, 0.015, 0.16]}>
-                <sphereGeometry args={[0.028, 10, 8]} />
-                <meshStandardMaterial color="#2aa8ff" emissive="#2aa8ff" emissiveIntensity={1.2} toneMapped={false} />
-              </mesh>
-              <mesh position={[side * 0.15, 0.0, -0.02]} rotation={[0, 0, side * -1.35]}>
-                <coneGeometry args={[0.05, 0.16, 8]} />
-                <meshStandardMaterial color={skin} roughness={0.75} />
-              </mesh>
+              <Glow color="#eef9ff" position={[side * 0.07, 0.015, 0.11]}>
+                <sphereGeometry args={[0.055, 6, 6]} />
+              </Glow>
+              <Glow color="#2aa8ff" position={[side * 0.07, 0.015, 0.16]}>
+                <sphereGeometry args={[0.025, 6, 6]} />
+              </Glow>
+              <Solid color="#9fb08c" position={[side * 0.15, 0, -0.02]} rotation={[0, 0, side * -1.35]}>
+                <coneGeometry args={[0.045, 0.15, 4]} />
+              </Solid>
             </group>
-          ))}
-          <mesh position={[0, -0.03, 0.14]}>
-            <sphereGeometry args={[0.025, 8, 8]} />
-            <meshStandardMaterial color="#a3ae92" />
-          </mesh>
-          {[-0.05, 0, 0.05].map((x) => (
-            <mesh key={x} position={[x, 0.15, -0.02]} rotation={[0.3, 0, x * 3]}>
-              <cylinderGeometry args={[0.004, 0.004, 0.1, 4]} />
-              <meshStandardMaterial color="#6e7a5e" />
-            </mesh>
           ))}
         </group>
         {talking && (

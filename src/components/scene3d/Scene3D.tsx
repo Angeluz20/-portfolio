@@ -9,8 +9,8 @@ import { ISLAND_SCALE } from './constants'
 import { Island } from './Island'
 import { Lighting } from './Lighting'
 import { Hubs } from './Hubs'
-import { IntroWizard } from './IntroWizard'
 import { Gollum3D } from './Gollum3D'
+import { Zulegna3D } from './Zulegna3D'
 import { OrbitRing } from './OrbitRing'
 import { LOW_POWER } from './perf'
 
@@ -75,7 +75,6 @@ interface Scene3DProps {
   onFound: () => void
 
   phase: 'intro' | 'docking' | 'island'
-  aboutOpen: boolean
   skillsOpen: boolean
   onAbout: () => void
   onSkills: () => void
@@ -84,7 +83,7 @@ interface Scene3DProps {
   onIslandReady: () => void
 }
 
-export default function Scene3D({ mode, resetNonce, onFound, phase, aboutOpen, skillsOpen, onAbout, onSkills, onProjects, onContact, onIslandReady }: Scene3DProps) {
+export default function Scene3D({ mode, resetNonce, onFound, phase, skillsOpen, onAbout, onSkills, onProjects, onContact, onIslandReady }: Scene3DProps) {
   return (
     <Canvas
       shadows={LOW_POWER ? false : 'percentage'}
@@ -104,7 +103,6 @@ export default function Scene3D({ mode, resetNonce, onFound, phase, aboutOpen, s
       <Lighting mode={mode} />
       <ReadyProbe active={phase === 'island'} onReady={onIslandReady} />
 
-      <IntroWizard visible={phase === 'intro'} />
       <Entrance
         play={phase === 'island'}
         orbit={
@@ -116,8 +114,9 @@ export default function Scene3D({ mode, resetNonce, onFound, phase, aboutOpen, s
       <group scale={ISLAND_SCALE}>
       <Float speed={1.1} rotationIntensity={0} floatIntensity={0.5} floatingRange={[-0.05, 0.05]}>
         <Island />
+        <Zulegna3D />
         <Gollum3D onFound={onFound} />
-        <Hubs aboutOpen={aboutOpen} skillsOpen={skillsOpen} onAbout={onAbout} onSkills={onSkills} onProjects={onProjects} onContact={onContact} />
+        <Hubs skillsOpen={skillsOpen} onAbout={onAbout} onSkills={onSkills} onProjects={onProjects} onContact={onContact} />
       </Float>
       </group>
 

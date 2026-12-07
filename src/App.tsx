@@ -9,7 +9,6 @@ import { ReposModal } from './components/ui/ReposModal'
 import { ContactModal } from './components/ui/ContactModal'
 import { Dock } from './components/ui/Dock'
 import { AboutBubble } from './components/ui/AboutBubble'
-import { IslandTimeline } from './components/ui/IslandTimeline'
 import { SimpleView } from './components/ui/SimpleView'
 import { StartGuide } from './components/ui/StartGuide'
 import { TopBar } from './components/ui/TopBar'
@@ -27,7 +26,6 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<number>(0)
   const foundCount = useRef(0)
-  const sideRef = useRef<HTMLDivElement>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [started, setStarted] = useState(false)
@@ -35,15 +33,6 @@ export default function App() {
   const phaseTimer = useRef<number>(0)
   const [islandReady, setIslandReady] = useState(false)
   const onIslandReady = useCallback(() => setIslandReady(true), [])
-
-  useEffect(() => {
-    const el = sideRef.current
-    if (!el) return
-    const stop = (event: Event) => event.stopPropagation()
-    const names = ['wheel', 'pointerdown', 'touchstart'] as const
-    names.forEach((name) => el.addEventListener(name, stop, { passive: true }))
-    return () => names.forEach((name) => el.removeEventListener(name, stop))
-  }, [])
 
   const onGollumFound = useCallback(() => {
     foundCount.current += 1
@@ -109,7 +98,7 @@ export default function App() {
         <>
           <SimpleView onContact={openContact} />
           <div className="ui" data-ready="true">
-            <TopBar mode={mode} onToggleTheme={toggle} view={view} onToggleView={toggleView} />
+            <TopBar mode={mode} onToggleTheme={toggle} view={view} onToggleView={toggleView} showSections />
           </div>
         </>
       )}
@@ -123,7 +112,6 @@ export default function App() {
                 resetNonce={resetNonce}
                 onFound={onGollumFound}
                 phase={phase}
-                aboutOpen={aboutOpen}
                 skillsOpen={skillsOpen}
                 onAbout={toggleAbout}
                 onSkills={toggleSkills}
@@ -141,19 +129,18 @@ export default function App() {
       <div className="ui" data-ready={phase === 'island'} hidden={view === 'simple'}>
         <TopBar mode={mode} onToggleTheme={toggle} view={view} onToggleView={toggleView} />
 
-        {phase !== 'island' && (
-          <div className="side" ref={sideRef} data-phase="intro">
-            <AboutBubble intro leaving={phase === 'docking'} onContact={openContact} onExplore={finishIntro} onSkip={finishIntro} />
-          </div>
+        {(phase !== 'island' || aboutOpen) && (
+          <AboutBubble
+            intro={phase !== 'island'}
+            leaving={phase === 'docking'}
+            onClose={toggleAbout}
+            onContact={openContact}
+            onExplore={phase === 'island' ? toggleAbout : finishIntro}
+            onSkip={finishIntro}
+          />
         )}
 
-        <p className="hint" data-hidden={!started}>
-          Arraste para orbitar · role para zoom · clique nos objetos
-        </p>
-
         <StartGuide open={phase === 'island' && !started && !aboutOpen && !skillsOpen} onStart={toggleAbout} />
-
-        <IslandTimeline visible={phase === 'island'} onOpen={toggleAbout} />
 
         <Dock
           aboutOpen={aboutOpen}

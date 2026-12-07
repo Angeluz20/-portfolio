@@ -25,14 +25,8 @@ export function OrbitRing() {
           const a = MathUtils.degToRad(m.angle)
           return (
             <mesh key={m.id} position={[Math.sin(a) * RADIUS, 0, Math.cos(a) * RADIUS]}>
-              <sphereGeometry args={[0.17, 24, 16]} />
-              <meshPhysicalMaterial
-                color={m.color}
-                emissive={m.color}
-                emissiveIntensity={0.35}
-                roughness={0.3}
-                clearcoat={0.6}
-              />
+              <octahedronGeometry args={[0.22, 0]} />
+              <meshPhysicalMaterial color={m.color} roughness={0.4} clearcoat={0.4} />
             </mesh>
           )
         })}
