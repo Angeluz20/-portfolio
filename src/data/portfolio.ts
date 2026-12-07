@@ -334,7 +334,7 @@ export const story: StoryStep[] = [
     label: 'Histórias',
     zulegna: 'Os projetos são sigilosos, então eu conto só o que pode ser contado.',
     title: 'O que já vivi na prática',
-    text: 'São experiências reais em que atuei ou atuo. Os projetos são confidenciais (NDA), então conto como uma história: o problema, as decisões técnicas e as tecnologias, sem dados nem telas dos clientes.',
+    text: 'Experiências reais, sob NDA: conto o problema, as decisões técnicas e as tecnologias, sem dados dos clientes.',
   },
   {
     id: 'fim',
@@ -346,30 +346,28 @@ export const story: StoryStep[] = [
 ]
 
 export const ndaNote =
-  'São experiências reais em que atuei ou atuo. Os projetos são confidenciais (NDA), então conto como uma história: o problema, as decisões técnicas e as tecnologias, sem dados nem telas dos clientes.'
+  'Experiências reais, sob NDA: conto o problema, as decisões técnicas e as tecnologias, sem dados dos clientes.'
 
 export const experienceStories: Record<MilestoneId, string[]> = {
   stock: [
-    'O controle de estoque costuma depender de conferências manuais, e o saldo do sistema acaba divergindo do estoque físico.',
-    'Atuei numa solução ponta a ponta: uma API central com as regras de movimentação e o histórico de todos os movimentos, um painel web de gestão e relatórios e um app mobile para fazer o inventário direto pelo celular.',
-    'No fim, o saldo ficou confiável e rastreável, e o deploy passou a ser automatizado com CI/CD.',
+    'O saldo do sistema divergia do estoque físico por causa das conferências manuais.',
+    'Construí uma API central com o histórico de movimentos, um painel web de gestão e um app mobile para o inventário. O saldo ficou confiável e o deploy, automatizado com CI/CD.',
   ],
   gateway: [
-    'Integrações entre sistemas precisam continuar confiáveis mesmo quando um destino sai do ar.',
-    'O desafio era que uma falha externa não travasse nem perdesse as demais entregas. A resposta foi uma fila por destino, com retry e backoff, para cada integração se recuperar sozinha, e chaves de idempotência para o reenvio nunca duplicar o resultado.',
-    'Logs e métricas deixaram claro o que foi entregue e o que falhou.',
+    'Integrações precisam continuar confiáveis mesmo quando um destino sai do ar.',
+    'Usei uma fila por destino, com retry e backoff, e chaves de idempotência para nunca duplicar um envio. Logs e métricas mostram o que foi entregue e o que falhou.',
   ],
   mobile: [
-    'Aplicativos móveis precisam continuar úteis mesmo sem conexão estável, e um app parado por falta de rede não serve a ninguém.',
-    'Neste caso, o banco local virou a base da interface e a rede passou a ser só sincronização. Para poupar bateria e dados, as operações pendentes entram numa fila e seguem em lote quando a conexão volta.',
+    'Um app não pode parar por falta de rede.',
+    'O banco local virou a base da interface e a rede, só sincronização: as operações pendentes seguem em lote quando a conexão volta.',
   ],
   tv: [
-    'Interfaces pensadas para toque funcionam mal com controle remoto: a navegação precisa ser previsível e legível à distância.',
-    'Por isso a navegação é por foco com D-pad, com o estado de foco sempre claro, e o layout é adaptativo, com cache para manter as telas rápidas em equipamentos modestos e muito diferentes entre si.',
+    'Interface de toque funciona mal com controle remoto.',
+    'Fiz a navegação por foco com D-pad, layout adaptativo e cache para manter as telas rápidas em aparelhos modestos.',
   ],
   assistant: [
-    'Hoje exploro como voz e IA podem tornar a interação com produtos mais simples, mesmo em dispositivos com recursos limitados.',
-    'A IA roda no próprio aparelho Android, então o pipeline de reconhecimento de fala, linguagem e síntese precisou ser otimizado para memória e CPU restritas, e a conversa tem que parecer natural, sem demora. Tudo integra TV e smartphone.',
+    'Hoje exploro como voz e IA deixam os produtos mais simples.',
+    'A IA roda no próprio aparelho Android: fala, linguagem e síntese otimizadas para pouca memória e CPU, integrando TV e smartphone.',
   ],
 }
 
