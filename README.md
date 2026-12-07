@@ -11,7 +11,7 @@ npm run preview    # serve o build localmente
 
 ## Como a experiência funciona
 
-1. **Apresentação.** Antes da ilha, um mago narra a apresentação num card centralizado (Origem → Experiência → Convite). Dá para pular a qualquer momento.
+1. **Apresentação.** Antes da ilha, o Zulegna (o hobbit) apresenta o Estêvão num card em tela cheia (Origem → Trajetória → Histórias → Convite). Dá para pular a qualquer momento.
 2. **A ilha desce do topo** e o anel de órbita se abre. Um aviso "Comece por aqui" leva ao Sobre mim.
 3. **Quatro itens no anel**, também acessíveis pela dock inferior:
 
@@ -20,11 +20,11 @@ npm run preview    # serve o build localmente
 | **Projetos** | Modal com os repositórios em destaque (`TaskPlus`, `Ignite-teams`, `CompassFlix`, `love-timeline`), com capa, descrição e link. Os dados ficam em `src/data/portfolio.ts`, sem chamar a API do GitHub. |
 | **Stack** | Balão "O que sei fazer": tecnologias agrupadas por área, com ícones oficiais. Tocar numa tecnologia mostra em quais projetos ela foi usada. |
 | **Contato** | Modal com e-mail, telefone/WhatsApp e formulário. |
-| **Sobre mim** | Minha história em 4 passos (Origem, Trajetória, Histórias, Convite). As experiências reais, sob NDA, são contadas em primeira pessoa no passo "Histórias", sem expor os projetos. Um painel "Minha trajetória" fica ao lado da ilha e abre este card. |
+| **Sobre mim** | Card em tela cheia com a minha história em 4 passos (Origem, Trajetória, Histórias, Convite). As experiências reais, sob NDA, são contadas em primeira pessoa no passo "Histórias", sem expor os projetos. |
 
 Há também um Gollum escondido na ilha.
 
-**Modo simples:** o botão no topo alterna para uma página linear, com seções (Sobre com as histórias, Stack, Projetos, Contato). Não carrega a cena 3D, então é bem mais leve no celular. A escolha fica salva no navegador.
+**Modo simples:** o botão no topo alterna para uma página linear, com seções (Sobre com as histórias, Stack, Projetos, Contato). Não carrega a cena 3D, então é bem mais leve no celular, e por isso é o modo padrão em telas pequenas. A navegação (Sobre, Stack, Projetos, Contato) fica na barra fixa do topo, junto com localização, hora e tema. A escolha fica salva no navegador.
 
 ## Onde editar o conteúdo
 
