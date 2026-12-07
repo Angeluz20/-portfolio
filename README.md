@@ -31,7 +31,7 @@ Há também um Gollum escondido na ilha.
 
 Tudo em `src/data/portfolio.ts`:
 
-- `profile`: nome, e-mail, telefone, links (GitHub, LinkedIn, Lattes), foto (`public/estevao.jpg`) e `formspreeId` (ID do formulário no Formspree, a parte final de `formspree.io/f/<id>`; vazio = o formulário abre o app de e-mail).
+- `profile`: nome, e-mail, telefone, links (GitHub, LinkedIn, Lattes), foto (`public/estevao.jpg`) `cv` (PDF em `public/curriculo-estevao-angeluz.pdf`) e `formspreeId` (ID do formulário no Formspree, a parte final de `formspree.io/f/<id>`; vazio = o formulário abre o app de e-mail).
 - `story`: os passos da apresentação / "Sobre mim", incluindo a linha do tempo de experiência.
 - `milestones`: os 5 projetos (problema, arquitetura, resultado, stack). Não inclua dados sensíveis (LGPD).
 - `skills`, `skillCategories`, `skillAreas`: tecnologias e a descrição de cada área.

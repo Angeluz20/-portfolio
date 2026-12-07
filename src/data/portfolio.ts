@@ -43,6 +43,7 @@ export const profile = {
   github: 'https://github.com/angeluz20',
   linkedin: 'https://www.linkedin.com/in/est%C3%AAv%C3%A3o-a-11268910b',
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
+  cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
   bio: 'Desenvolvedor Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas embarcados. Na Venturus desde 2024, uso Kotlin, Jetpack Compose, React Native, React e NestJS para entregar de interfaces de tela grande a backends de estoque e automação. Hoje atuo no desenvolvimento de um assistente de IA por voz (LLMs, STT e TTS).',
 } as const
 

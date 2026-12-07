@@ -189,3 +189,9 @@ export const UserIcon = (p: IconProps) => (
     <path d="M4.5 20c.9-3.6 3.8-5.6 7.5-5.6s6.6 2 7.5 5.6" />
   </Base>
 )
+
+export const DownloadIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" />
+  </Base>
+)

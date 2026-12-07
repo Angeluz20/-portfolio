@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { milestones, profile, skillAreas, skillCategories, skills, story, featuredRepos, type SkillCategory } from '../../data/portfolio'
-import { GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
+import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { RepoCard } from './RepoCard'
 import { TechIcon } from './TechIcon'
 import { Timeline } from './Timeline'
@@ -52,6 +52,9 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <button type="button" className="btn btn--primary" onClick={onContact}>
               <MailIcon /> Falar comigo
             </button>
+            <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
+              <DownloadIcon /> Currículo (PDF)
+            </a>
             <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noreferrer noopener">
               <GithubIcon /> GitHub
             </a>
@@ -172,6 +175,9 @@ export function SimpleView({ onContact }: SimpleViewProps) {
               </button>
               <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer noopener">
                 <WhatsappIcon /> WhatsApp
+              </a>
+              <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
+                <DownloadIcon /> Currículo (PDF)
               </a>
               <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
                 <MailIcon /> {profile.email}

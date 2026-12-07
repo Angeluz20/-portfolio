@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { profile } from '../../data/portfolio'
 import { useEscape } from '../../hooks/useEscape'
-import { CheckIcon, CloseIcon, CopyIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon, SendIcon, WhatsappIcon } from './Icons'
+import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon, SendIcon, WhatsappIcon } from './Icons'
 
 interface ContactModalProps {
   open: boolean
@@ -183,6 +183,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           </a>
           <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer noopener">
             <LinkedinIcon /> LinkedIn
+          </a>
+          <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
+            <DownloadIcon /> Currículo
           </a>
           <a className="btn btn--ghost" href={profile.lattes} target="_blank" rel="noreferrer noopener">
             Lattes
