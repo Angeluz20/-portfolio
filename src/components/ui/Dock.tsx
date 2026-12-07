@@ -1,15 +1,13 @@
 import { useCallback, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
-import { FolderIcon, GithubIcon, HomeIcon, LayersIcon, MailIcon, UserIcon } from './Icons'
+import { FolderIcon, HomeIcon, LayersIcon, MailIcon, UserIcon } from './Icons'
 
 interface DockProps {
-  projectOpen: boolean
   aboutOpen: boolean
   skillsOpen: boolean
   onProjects: () => void
   onAbout: () => void
   onHome: () => void
   onContact: () => void
-  onGithub: () => void
   onSkills: () => void
 }
 
@@ -28,27 +26,18 @@ interface DockItem {
 const MAX_BOOST = 0.7
 const SPREAD = 64
 
-export function Dock({ projectOpen, aboutOpen, skillsOpen, onProjects, onAbout, onHome, onContact, onGithub, onSkills }: DockProps) {
+export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onContact, onSkills }: DockProps) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([])
 
   const items: DockItem[] = [
     {
       key: 'projects',
       label: 'Projetos',
-      sub: 'Os 5 projetos da mesa',
+      sub: 'Meus repositórios no GitHub',
       icon: <FolderIcon />,
       tint: '#ff7a59',
-      active: projectOpen,
-      onClick: onProjects,
-    },
-    {
-      key: 'github',
-      label: 'GitHub',
-      sub: 'Meus repositórios',
-      icon: <GithubIcon />,
-      tint: '#6e5494',
       active: false,
-      onClick: onGithub,
+      onClick: onProjects,
     },
     {
       key: 'skills',
@@ -83,7 +72,7 @@ export function Dock({ projectOpen, aboutOpen, skillsOpen, onProjects, onAbout, 
       sub: 'Voltar à ilha completa',
       icon: <HomeIcon />,
       tint: '#5ee0b0',
-      active: !projectOpen && !aboutOpen && !skillsOpen,
+      active: !aboutOpen && !skillsOpen,
       onClick: onHome,
     },
   ]

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, story } from '../../data/portfolio'
+import { ExperienceStory } from './ExperienceStory'
 import { Timeline } from './Timeline'
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, GithubIcon, LinkedinIcon, MailIcon } from './Icons'
 
@@ -78,6 +79,7 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
           </ul>
         )}
         {step.timeline && <Timeline items={step.timeline} />}
+        {step.id === 'experiencias' && <ExperienceStory />}
         {isLast && (
           <div className="hero__actions">
             <button type="button" className="btn btn--ghost" onClick={onContact}>

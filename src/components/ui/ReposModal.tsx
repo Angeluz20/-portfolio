@@ -30,9 +30,9 @@ export function ReposModal({ open, onClose }: ReposModalProps) {
       <div className="modal__card modal__card--wide glass" role="dialog" aria-modal="true" aria-labelledby="repos-title">
         <header className="modal__head">
           <div>
-            <h2 id="repos-title">Projetos no GitHub</h2>
+            <h2 id="repos-title">Projetos</h2>
             <p className="muted">
-              <a href={profile.github} target="_blank" rel="noreferrer noopener">@{profile.githubUser}</a> · projetos em destaque
+              <a href={profile.github} target="_blank" rel="noreferrer noopener">@{profile.githubUser}</a> · repositórios em destaque
             </p>
           </div>
           <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Fechar repositórios">

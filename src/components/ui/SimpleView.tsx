@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
-import { milestones, profile, skillAreas, skillCategories, skills, story, featuredRepos, type SkillCategory } from '../../data/portfolio'
+import { ndaNote, profile, skillAreas, skillCategories, skills, story, featuredRepos, type SkillCategory } from '../../data/portfolio'
 import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
+import { ExperienceStory } from './ExperienceStory'
 import { RepoCard } from './RepoCard'
 import { TechIcon } from './TechIcon'
 import { Timeline } from './Timeline'
@@ -11,9 +12,8 @@ interface SimpleViewProps {
 
 const SECTIONS = [
   { id: 'sobre', label: 'Sobre' },
-  { id: 'projetos', label: 'Projetos' },
   { id: 'stack', label: 'Stack' },
-  { id: 'github', label: 'GitHub' },
+  { id: 'projetos', label: 'Projetos' },
   { id: 'contato', label: 'Contato' },
 ] as const
 
@@ -97,43 +97,9 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             </article>
           )}
           </div>
-        </section>
-
-        <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
-          <h2 id="projetos-t" className="simple__title">Projetos</h2>
-          <p className="simple__lead">São experiências reais em que atuei ou atuo ao longo da minha trajetória. Por confidencialidade (NDA), não posso expor os projetos em si, então conto o problema, as decisões técnicas e as tecnologias, sem dados nem telas dos clientes.</p>
-          <div className="simple__grid simple__grid--projects">
-            {milestones.map((m) => (
-              <article key={m.id} className="simple__card simple__project glass" style={{ ['--tint' as string]: m.color }}>
-                <span className="simple__badge">{m.category} · Experiência real · NDA</span>
-                <h3>{m.title}</h3>
-                <p>{m.problem}</p>
-                <h4>Por dentro</h4>
-                <ul>
-                  {m.architecture.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-                <h4>Desafios</h4>
-                <ul className="simple__challenges">
-                  {m.challenges.map((c) => (
-                    <li key={c.problem}>
-                      <strong>{c.problem}</strong>
-                      <span>{c.solution}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="hbubble__tags">
-                  {m.stack.map((t) => (
-                    <li key={t}>
-                      <TechIcon name={t} size={14} />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <h3 className="simple__subtitle">O que já vivi na prática</h3>
+          <p className="simple__lead">{ndaNote}</p>
+          <ExperienceStory />
         </section>
 
         <section id="stack" className="simple__section" aria-labelledby="stack-t">
@@ -156,8 +122,9 @@ export function SimpleView({ onContact }: SimpleViewProps) {
           </div>
         </section>
 
-        <section id="github" className="simple__section" aria-labelledby="github-t">
-          <h2 id="github-t" className="simple__title">GitHub</h2>
+        <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
+          <h2 id="projetos-t" className="simple__title">Projetos</h2>
+          <p className="simple__lead">Projetos pessoais e de estudo, abertos no GitHub.</p>
           <div className="simple__grid simple__grid--repos">
             {featuredRepos.map((repo) => (
               <RepoCard key={repo.name} repo={repo} />

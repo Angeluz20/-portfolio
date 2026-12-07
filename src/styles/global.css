@@ -1262,7 +1262,7 @@ button {
 
 .steps-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
 
@@ -1475,164 +1475,6 @@ button {
 
 .hero__name {
   white-space: nowrap;
-}
-
-.pnav {
-  position: absolute;
-  bottom: 156px;
-  left: 28px;
-  right: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(14px);
-  transition: opacity 0.4s, transform 0.5s var(--ease), visibility 0s 0.5s;
-}
-
-.pnav[data-open='true'] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.5s 0.3s, transform 0.6s 0.3s var(--ease), visibility 0s;
-}
-
-.pnav > * {
-  pointer-events: auto;
-}
-
-.pnav__btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 20px;
-  text-align: left;
-  color: var(--text);
-  transition: transform 0.3s var(--ease), filter 0.2s;
-}
-
-.pnav__btn--prev {
-  background: var(--glass-bg-solid);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-}
-
-.pnav__btn--next {
-  color: var(--accent-text);
-  background: var(--accent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-}
-
-.pnav__btn:hover {
-  transform: translateY(-2px) scale(1.03);
-}
-
-.pnav__btn:active {
-  transform: scale(0.97);
-}
-
-.pnav__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.15;
-}
-
-.pnav__text small {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.pnav__text strong {
-  font-size: 13.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.pnav__btn--next .pnav__text {
-  text-align: right;
-}
-
-.pnav__icon {
-  font-size: 22px;
-  opacity: 0.9;
-}
-
-.pnav__arrow {
-  font-size: 22px;
-  flex: none;
-}
-
-.pnav__dots {
-  display: flex;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: var(--glass-bg-solid);
-  border: 1px solid var(--glass-border);
-}
-
-.pnav__dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 25%, transparent);
-  transition: width 0.35s var(--ease), background 0.25s;
-}
-
-.pnav__dot[data-active='true'] {
-  width: 28px;
-  border-radius: 5px;
-  background: var(--tint);
-}
-
-@media (max-width: 1500px) {
-  .pnav__text strong {
-    font-size: 12.5px;
-  }
-
-  .pnav__icon {
-    display: none;
-  }
-}
-
-@media (max-width: 1200px) {
-  .pnav {
-    left: 16px;
-  }
-}
-
-@media (max-width: 900px) {
-  .pnav {
-    bottom: 84px;
-    left: 8px;
-    right: 8px;
-    gap: 8px;
-  }
-
-  .pnav__btn {
-    padding: 9px 12px;
-  }
-
-  .pnav__text strong,
-  .pnav__icon {
-    display: none;
-  }
-
-  .pnav__dots {
-    padding: 8px 10px;
-    gap: 6px;
-  }
 }
 
 .hbubble {
@@ -3183,3 +3025,14 @@ button {
   .traj__text em { display: none; }
   .traj__text strong { font-size: 12px; }
 }
+
+.tale { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tale__chapter { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding-bottom: 18px; }
+.tale__chapter:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 34px; bottom: 2px; width: 2px; background: color-mix(in srgb, var(--tint) 35%, transparent); }
+.tale__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; font-size: 14px; color: #fff; background: var(--tint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 22%, transparent); }
+.tale__body { display: grid; gap: 6px; min-width: 0; }
+.tale__body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+.tale__kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tint); }
+.tale__title { margin: 0; font-size: 17px; line-height: 1.25; }
+.simple__subtitle { margin: 26px 0 6px; font-size: 22px; font-weight: 800; }
+.tale { margin-top: 12px; }

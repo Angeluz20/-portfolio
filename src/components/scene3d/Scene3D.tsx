@@ -1,8 +1,8 @@
-import { useCallback, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
-import { ACESFilmicToneMapping, MathUtils, SRGBColorSpace, type Group, type Object3D } from 'three'
-import { milestones, type MilestoneId, type ThemeMode } from '../../data/portfolio'
+import { ACESFilmicToneMapping, MathUtils, SRGBColorSpace, type Group } from 'three'
+import type { ThemeMode } from '../../data/portfolio'
 import { CameraRig, OVERVIEW_POSITION } from './CameraRig'
 import { Clouds } from './Clouds'
 import { ISLAND_SCALE } from './constants'
@@ -11,8 +11,6 @@ import { Lighting } from './Lighting'
 import { Hubs } from './Hubs'
 import { IntroWizard } from './IntroWizard'
 import { Gollum3D } from './Gollum3D'
-import { Hobbit3D } from './Hobbit3D'
-import { ProjectsHub } from './ProjectsHub'
 import { OrbitRing } from './OrbitRing'
 import { LOW_POWER } from './perf'
 
@@ -73,34 +71,20 @@ function ReadyProbe({ active, onReady }: { active: boolean; onReady: () => void 
 
 interface Scene3DProps {
   mode: ThemeMode
-  selectedId: MilestoneId | null
   resetNonce: number
-  onSelect: (id: MilestoneId) => void
-  onClose: () => void
   onFound: () => void
-
-  guideId?: MilestoneId | null
 
   phase: 'intro' | 'docking' | 'island'
   aboutOpen: boolean
   skillsOpen: boolean
   onAbout: () => void
-  onExplore: () => void
   onSkills: () => void
-  onGithub: () => void
+  onProjects: () => void
   onContact: () => void
   onIslandReady: () => void
 }
 
-export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClose, onFound, guideId = null, phase, aboutOpen, skillsOpen, onAbout, onExplore, onSkills, onGithub, onContact, onIslandReady }: Scene3DProps) {
-  const [hoveredId, setHoveredId] = useState<MilestoneId | null>(null)
-  const itemRefs = useRef<Partial<Record<MilestoneId, Object3D>>>({})
-
-  const register = useCallback((id: MilestoneId, object: Object3D | null) => {
-    if (object) itemRefs.current[id] = object
-    else delete itemRefs.current[id]
-  }, [])
-
+export default function Scene3D({ mode, resetNonce, onFound, phase, aboutOpen, skillsOpen, onAbout, onSkills, onProjects, onContact, onIslandReady }: Scene3DProps) {
   return (
     <Canvas
       shadows={LOW_POWER ? false : 'percentage'}
@@ -132,20 +116,8 @@ export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClos
       <group scale={ISLAND_SCALE}>
       <Float speed={1.1} rotationIntensity={0} floatIntensity={0.5} floatingRange={[-0.05, 0.05]}>
         <Island />
-        <ProjectsHub
-          selectedId={selectedId}
-          onSelect={onSelect}
-          onHover={setHoveredId}
-          register={register}
-          guideId={guideId}
-        />
-        <Hobbit3D
-          focusId={selectedId ?? hoveredId}
-          selected={milestones.find((m) => m.id === selectedId) ?? null}
-          onClose={onClose}
-        />
         <Gollum3D onFound={onFound} />
-        <Hubs aboutOpen={aboutOpen} skillsOpen={skillsOpen} onOpenProject={onSelect} onAbout={onAbout} onExplore={onExplore} onSkills={onSkills} onGithub={onGithub} onContact={onContact} />
+        <Hubs aboutOpen={aboutOpen} skillsOpen={skillsOpen} onAbout={onAbout} onSkills={onSkills} onProjects={onProjects} onContact={onContact} />
       </Float>
       </group>
 
@@ -153,7 +125,7 @@ export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClos
       <group visible={phase !== 'intro' && window.innerWidth > 700}>
         <Clouds />
       </group>
-      <CameraRig phase={phase} selectedId={selectedId} resetNonce={resetNonce} itemRefs={itemRefs} />
+      <CameraRig phase={phase} resetNonce={resetNonce} />
     </Canvas>
   )
 }

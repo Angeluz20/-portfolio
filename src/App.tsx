@@ -1,6 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { milestones, type MilestoneId } from './data/portfolio'
-import { useCameraFocus } from './hooks/useCameraFocus'
 import { useTheme } from './hooks/useTheme'
 import { useViewMode } from './hooks/useViewMode'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -12,7 +10,6 @@ import { ContactModal } from './components/ui/ContactModal'
 import { Dock } from './components/ui/Dock'
 import { AboutBubble } from './components/ui/AboutBubble'
 import { IslandTimeline } from './components/ui/IslandTimeline'
-import { ProjectNav } from './components/ui/ProjectNav'
 import { SimpleView } from './components/ui/SimpleView'
 import { StartGuide } from './components/ui/StartGuide'
 import { TopBar } from './components/ui/TopBar'
@@ -22,7 +19,8 @@ const Scene3D = lazy(() => import('./components/scene3d/Scene3D'))
 export default function App() {
   const { mode, toggle } = useTheme()
   const { view, toggleView } = useViewMode()
-  const { selectedId, resetNonce, focus, reset } = useCameraFocus()
+  const [resetNonce, setResetNonce] = useState(0)
+  const reset = useCallback(() => setResetNonce((n) => n + 1), [])
   const [contactOpen, setContactOpen] = useState(false)
   const [reposOpen, setReposOpen] = useState(false)
   const webgl = useMemo(isWebGLAvailable, [])
@@ -56,32 +54,6 @@ export default function App() {
   }, [])
   useEffect(() => () => window.clearTimeout(toastTimer.current), [])
 
-  const selected = useMemo(
-    () => milestones.find((m) => m.id === selectedId) ?? null,
-    [selectedId],
-  )
-
-  const navigate = useCallback(
-    (direction: 1 | -1) => {
-      const index = milestones.findIndex((m) => m.id === selectedId)
-      const next = milestones[(index + direction + milestones.length) % milestones.length]
-      if (next) focus(next.id)
-    },
-    [selectedId, focus],
-  )
-
-  const openProject = useCallback(
-    (id: MilestoneId) => {
-      setContactOpen(false)
-      setReposOpen(false)
-      setStarted(true)
-      setAboutOpen(false)
-      setSkillsOpen(false)
-      focus(id)
-    },
-    [focus],
-  )
-
   const finishIntro = useCallback(() => {
     setPhase('docking')
     window.clearTimeout(phaseTimer.current)
@@ -89,19 +61,16 @@ export default function App() {
   }, [])
   useEffect(() => () => window.clearTimeout(phaseTimer.current), [])
 
-  const startTour = useCallback(() => {
-    const first = milestones[0]
-    if (first) openProject(first.id)
-  }, [openProject])
-
   const closeContact = useCallback(() => setContactOpen(false), [])
   const closeRepos = useCallback(() => setReposOpen(false), [])
   const openContact = useCallback(() => {
+    setStarted(true)
     setReposOpen(false)
     setContactOpen(true)
   }, [])
 
   const toggleSkills = useCallback(() => {
+    setStarted(true)
     setSkillsOpen((open) => {
       if (!open) reset()
       return !open
@@ -109,11 +78,13 @@ export default function App() {
     setAboutOpen(false)
   }, [reset])
   const openRepos = useCallback(() => {
+    setStarted(true)
     setContactOpen(false)
     setReposOpen(true)
   }, [])
 
   const toggleAbout = useCallback(() => {
+    setStarted(true)
     setAboutOpen((open) => {
       if (!open) reset()
       return !open
@@ -127,7 +98,7 @@ export default function App() {
     reset()
   }, [reset])
 
-  const fallback = <SceneFallback selectedId={selectedId} onSelect={openProject} />
+  const fallback = <SceneFallback onProjects={openRepos} onAbout={toggleAbout} onContact={openContact} />
 
   return (
     <div className="app" data-theme={mode}>
@@ -143,27 +114,22 @@ export default function App() {
         </>
       )}
 
-      <main className="stage" aria-label="Cenário 3D interativo com os projetos" hidden={view === 'simple'}>
+      <main className="stage" aria-label="Cenário 3D interativo" hidden={view === 'simple'}>
         {view === 'simple' ? null : webgl ? (
           <ErrorBoundary fallback={fallback}>
             <Suspense fallback={<div className="loader glass">Carregando cena 3D…</div>}>
               <Scene3D
                 mode={mode}
-                selectedId={selectedId}
                 resetNonce={resetNonce}
-                onSelect={openProject}
-                onClose={reset}
                 onFound={onGollumFound}
                 phase={phase}
                 aboutOpen={aboutOpen}
                 skillsOpen={skillsOpen}
                 onAbout={toggleAbout}
-                onExplore={startTour}
                 onSkills={toggleSkills}
-                onGithub={openRepos}
+                onProjects={openRepos}
                 onContact={openContact}
                 onIslandReady={onIslandReady}
-                guideId={started ? null : (milestones[0]?.id ?? null)}
               />
             </Suspense>
           </ErrorBoundary>
@@ -181,25 +147,21 @@ export default function App() {
           </div>
         )}
 
-        <p className="hint" data-hidden={selected !== null || !started}>
+        <p className="hint" data-hidden={!started}>
           Arraste para orbitar · role para zoom · clique nos objetos
         </p>
 
-        <StartGuide open={phase === 'island' && !started && selected === null && !aboutOpen && !skillsOpen} onStart={startTour} />
+        <StartGuide open={phase === 'island' && !started && !aboutOpen && !skillsOpen} onStart={toggleAbout} />
 
         <IslandTimeline visible={phase === 'island'} onOpen={toggleAbout} />
 
-        <ProjectNav milestone={selected} onNavigate={navigate} onGo={openProject} />
-
         <Dock
-          projectOpen={selected !== null}
           aboutOpen={aboutOpen}
           skillsOpen={skillsOpen}
-          onProjects={startTour}
+          onProjects={openRepos}
           onAbout={toggleAbout}
           onHome={goHome}
           onContact={openContact}
-          onGithub={openRepos}
           onSkills={toggleSkills}
         />
       </div>

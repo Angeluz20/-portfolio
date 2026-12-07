@@ -1,14 +1,20 @@
-import { milestones, type MilestoneId } from '../../data/portfolio'
-import { MilestoneIcon } from '../ui/Icons'
+import { FolderIcon, MailIcon, UserIcon } from '../ui/Icons'
 
 interface SceneFallbackProps {
-  selectedId: MilestoneId | null
-  onSelect: (id: MilestoneId) => void
+  onProjects: () => void
+  onAbout: () => void
+  onContact: () => void
 }
 
-export function SceneFallback({ selectedId, onSelect }: SceneFallbackProps) {
+export function SceneFallback({ onProjects, onAbout, onContact }: SceneFallbackProps) {
+  const items = [
+    { key: 'about', title: 'Sobre mim', short: 'Trajetória e experiências', icon: <UserIcon />, tint: '#5b5bd6', onClick: onAbout },
+    { key: 'projects', title: 'Projetos', short: 'Repositórios no GitHub', icon: <FolderIcon />, tint: '#ff7a59', onClick: onProjects },
+    { key: 'contact', title: 'Contato', short: 'WhatsApp ou e-mail', icon: <MailIcon />, tint: '#3d8bff', onClick: onContact },
+  ]
+
   return (
-    <div className="fallback" role="region" aria-label="Projetos (versão sem 3D)">
+    <div className="fallback" role="region" aria-label="Portfólio (versão sem 3D)">
       <div className="fallback__island" aria-hidden="true">
         <span className="fallback__cloud fallback__cloud--a" />
         <span className="fallback__cloud fallback__cloud--b" />
@@ -20,18 +26,12 @@ export function SceneFallback({ selectedId, onSelect }: SceneFallbackProps) {
         suporte a WebGL (ou ele está desativado). Você ainda pode explorar tudo pelos cartões abaixo.
       </p>
       <ul className="fallback__grid">
-        {milestones.map((m) => (
-          <li key={m.id}>
-            <button
-              type="button"
-              className="fallback__card"
-              aria-pressed={selectedId === m.id}
-              style={{ ['--tint' as string]: m.color }}
-              onClick={() => onSelect(m.id)}
-            >
-              <span className="fallback__icon"><MilestoneIcon id={m.id} /></span>
-              <span className="fallback__title">{m.title}</span>
-              <span className="fallback__short">{m.short}</span>
+        {items.map((item) => (
+          <li key={item.key}>
+            <button type="button" className="fallback__card" style={{ ['--tint' as string]: item.tint }} onClick={item.onClick}>
+              <span className="fallback__icon">{item.icon}</span>
+              <span className="fallback__title">{item.title}</span>
+              <span className="fallback__short">{item.short}</span>
             </button>
           </li>
         ))}

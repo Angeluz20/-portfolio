@@ -4,7 +4,6 @@ import {
   skillAreas,
   skillCategories,
   skills,
-  type MilestoneId,
   type SkillCategory,
 } from '../../data/portfolio'
 import { CloseIcon, MilestoneIcon } from './Icons'
@@ -12,10 +11,10 @@ import { TechIcon } from './TechIcon'
 
 interface SkillsWidgetProps {
   onClose: () => void
-  onOpenProject: (id: MilestoneId) => void
+  onOpenExperience: () => void
 }
 
-export function SkillsWidget({ onClose, onOpenProject }: SkillsWidgetProps) {
+export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
   const [activeSkill, setActiveSkill] = useState<string | null>(null)
   const ref = useRef<HTMLElement>(null)
 
@@ -87,14 +86,14 @@ export function SkillsWidget({ onClose, onOpenProject }: SkillsWidgetProps) {
                 type="button"
                 className="used-link"
                 title={m.title}
-                onClick={() => onOpenProject(m.id)}
+                onClick={onOpenExperience}
               >
                 <MilestoneIcon id={m.id} /> {m.short}
               </button>
             ))}
           </>
         ) : (
-          <span className="muted">Toque numa tecnologia para ver onde ela foi usada.</span>
+          <span className="muted">Toque numa tecnologia para ver em quais experiências ela foi usada.</span>
         )}
       </p>
     </section>

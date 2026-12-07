@@ -7,7 +7,6 @@ import { useSatinMaterials } from './materials'
 import { DeveloperDesk } from './DeveloperDesk'
 import { AboutBubble } from '../ui/AboutBubble'
 import { SkillsWidget } from '../ui/SkillsWidget'
-import type { MilestoneId } from '../../data/portfolio'
 
 const HUB_SCALE = 1.1
 
@@ -219,15 +218,13 @@ function ContactShape() {
 interface HubsProps {
   aboutOpen: boolean
   skillsOpen: boolean
-  onOpenProject: (id: MilestoneId) => void
   onAbout: () => void
-  onExplore: () => void
   onSkills: () => void
-  onGithub: () => void
+  onProjects: () => void
   onContact: () => void
 }
 
-export function Hubs({ aboutOpen, skillsOpen, onOpenProject, onAbout, onExplore, onSkills, onGithub, onContact }: HubsProps) {
+export function Hubs({ aboutOpen, skillsOpen, onAbout, onSkills, onProjects, onContact }: HubsProps) {
   return (
     <>
       <Hub
@@ -243,7 +240,7 @@ export function Hubs({ aboutOpen, skillsOpen, onOpenProject, onAbout, onExplore,
               zIndexRange={[40, 30]}
               calculatePosition={placeBeside(640, false, true)}
             >
-              <AboutBubble onClose={onAbout} onExplore={onExplore} onContact={onContact} />
+              <AboutBubble onClose={onAbout} onExplore={onAbout} onContact={onContact} />
             </Html>
           ) : null
         }
@@ -263,7 +260,7 @@ export function Hubs({ aboutOpen, skillsOpen, onOpenProject, onAbout, onExplore,
         extra={
           skillsOpen ? (
             <Html position={[0, 1.2, 0]} zIndexRange={[40, 30]} calculatePosition={placeBeside(460, true, true)}>
-              <SkillsWidget onClose={onSkills} onOpenProject={onOpenProject} />
+              <SkillsWidget onClose={onSkills} onOpenExperience={onAbout} />
             </Html>
           ) : null
         }
@@ -273,7 +270,7 @@ export function Hubs({ aboutOpen, skillsOpen, onOpenProject, onAbout, onExplore,
       <Hub angle={SLOTS.contact} label="Contato" sub="WhatsApp ou e-mail" color="#3d8bff" onActivate={onContact}>
         <ContactShape />
       </Hub>
-      <Hub angle={SLOTS.github} label="GitHub" sub="Meus repositórios" color="#6e5494" onActivate={onGithub}>
+      <Hub angle={SLOTS.projects} label="Projetos" sub="Meus repositórios no GitHub" color="#ff7a59" onActivate={onProjects}>
         <GithubShape />
       </Hub>
     </>
