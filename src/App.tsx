@@ -2,7 +2,9 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { milestones, type MilestoneId } from './data/portfolio'
 import { useCameraFocus } from './hooks/useCameraFocus'
 import { useTheme } from './hooks/useTheme'
+import { useViewMode } from './hooks/useViewMode'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { LOW_POWER } from './components/scene3d/perf'
 import { SceneFallback } from './components/scene3d/SceneFallback'
 import { isWebGLAvailable } from './components/scene3d/webgl'
 import { ReposModal } from './components/ui/ReposModal'
@@ -11,6 +13,7 @@ import { Dock } from './components/ui/Dock'
 import { AboutBubble } from './components/ui/AboutBubble'
 import { IslandTimeline } from './components/ui/IslandTimeline'
 import { ProjectNav } from './components/ui/ProjectNav'
+import { SimpleView } from './components/ui/SimpleView'
 import { StartGuide } from './components/ui/StartGuide'
 import { TopBar } from './components/ui/TopBar'
 
@@ -18,6 +21,7 @@ const Scene3D = lazy(() => import('./components/scene3d/Scene3D'))
 
 export default function App() {
   const { mode, toggle } = useTheme()
+  const { view, toggleView } = useViewMode()
   const { selectedId, resetNonce, focus, reset } = useCameraFocus()
   const [contactOpen, setContactOpen] = useState(false)
   const [reposOpen, setReposOpen] = useState(false)
@@ -31,6 +35,8 @@ export default function App() {
   const [started, setStarted] = useState(false)
   const [phase, setPhase] = useState<'intro' | 'docking' | 'island'>('intro')
   const phaseTimer = useRef<number>(0)
+  const [islandReady, setIslandReady] = useState(false)
+  const onIslandReady = useCallback(() => setIslandReady(true), [])
 
   useEffect(() => {
     const el = sideRef.current
@@ -128,8 +134,17 @@ export default function App() {
       <div className="sky sky--day" aria-hidden="true" />
       <div className="sky sky--night" aria-hidden="true" />
 
-      <main className="stage" aria-label="Cenário 3D interativo com os projetos">
-        {webgl ? (
+      {view === 'simple' && (
+        <>
+          <SimpleView onContact={openContact} />
+          <div className="ui" data-ready="true">
+            <TopBar mode={mode} onToggleTheme={toggle} view={view} onToggleView={toggleView} />
+          </div>
+        </>
+      )}
+
+      <main className="stage" aria-label="Cenário 3D interativo com os projetos" hidden={view === 'simple'}>
+        {view === 'simple' ? null : webgl ? (
           <ErrorBoundary fallback={fallback}>
             <Suspense fallback={<div className="loader glass">Carregando cena 3D…</div>}>
               <Scene3D
@@ -147,6 +162,7 @@ export default function App() {
                 onSkills={toggleSkills}
                 onGithub={openRepos}
                 onContact={openContact}
+                onIslandReady={onIslandReady}
                 guideId={started ? null : (milestones[0]?.id ?? null)}
               />
             </Suspense>
@@ -156,8 +172,8 @@ export default function App() {
         )}
       </main>
 
-      <div className="ui" data-ready={phase === 'island'}>
-        <TopBar mode={mode} onToggleTheme={toggle} />
+      <div className="ui" data-ready={phase === 'island'} hidden={view === 'simple'}>
+        <TopBar mode={mode} onToggleTheme={toggle} view={view} onToggleView={toggleView} />
 
         {phase !== 'island' && (
           <div className="side" ref={sideRef} data-phase="intro">
@@ -198,6 +214,13 @@ export default function App() {
           onSkills={toggleSkills}
         />
       </div>
+
+      {LOW_POWER && view === 'island' && phase === 'island' && (
+        <div className="island-loading" data-done={islandReady} role="status" aria-live="polite" aria-hidden={islandReady}>
+          <span className="island-loading__spinner" aria-hidden="true" />
+          <strong>Carregando ilha…</strong>
+        </div>
+      )}
 
       <p className="toast glass" data-open={toast !== null} role="status" aria-live="polite">
         {toast}

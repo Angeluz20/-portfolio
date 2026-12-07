@@ -14,6 +14,7 @@ import { Gollum3D } from './Gollum3D'
 import { Hobbit3D } from './Hobbit3D'
 import { ProjectsHub } from './ProjectsHub'
 import { OrbitRing } from './OrbitRing'
+import { LOW_POWER } from './perf'
 
 const DROP_SECONDS = 2.2
 const ORBIT_DELAY = 1.8
@@ -32,7 +33,7 @@ function Entrance({ children, orbit, play }: { children: React.ReactNode; orbit:
   const clock = useRef(0)
 
   useFrame((_, delta) => {
-    if (!play) return
+    if (!play || LOW_POWER) return
 
     clock.current += Math.min(delta, 0.05)
     const t = clock.current
@@ -50,14 +51,24 @@ function Entrance({ children, orbit, play }: { children: React.ReactNode; orbit:
 
   return (
     <>
-      <group ref={drop} position={[0, 14, 0]}>
+      <group ref={drop} position={[0, LOW_POWER ? 0 : 14, 0]} visible={!LOW_POWER || play}>
         {children}
       </group>
-      <group ref={ring} visible={false}>
+      <group ref={ring} visible={LOW_POWER && play}>
         {orbit}
       </group>
     </>
   )
+}
+
+function ReadyProbe({ active, onReady }: { active: boolean; onReady: () => void }) {
+  const frames = useRef(0)
+  useFrame(() => {
+    if (!active || frames.current >= 30) return
+    frames.current += 1
+    if (frames.current === 30) onReady()
+  })
+  return null
 }
 
 interface Scene3DProps {
@@ -78,9 +89,10 @@ interface Scene3DProps {
   onSkills: () => void
   onGithub: () => void
   onContact: () => void
+  onIslandReady: () => void
 }
 
-export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClose, onFound, guideId = null, phase, aboutOpen, skillsOpen, onAbout, onExplore, onSkills, onGithub, onContact }: Scene3DProps) {
+export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClose, onFound, guideId = null, phase, aboutOpen, skillsOpen, onAbout, onExplore, onSkills, onGithub, onContact, onIslandReady }: Scene3DProps) {
   const [hoveredId, setHoveredId] = useState<MilestoneId | null>(null)
   const itemRefs = useRef<Partial<Record<MilestoneId, Object3D>>>({})
 
@@ -91,13 +103,13 @@ export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClos
 
   return (
     <Canvas
-      shadows="percentage"
-      dpr={[1, 1.4]}
+      shadows={LOW_POWER ? false : 'percentage'}
+      dpr={LOW_POWER ? 1 : [1, 1.4]}
       camera={{ position: OVERVIEW_POSITION.toArray(), fov: 38, near: 0.1, far: 200 }}
       gl={{
-        antialias: true,
+        antialias: !LOW_POWER,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: LOW_POWER ? 'default' : 'high-performance',
         toneMapping: ACESFilmicToneMapping,
         outputColorSpace: SRGBColorSpace,
       }}
@@ -106,6 +118,7 @@ export default function Scene3D({ mode, selectedId, resetNonce, onSelect, onClos
       }}
     >
       <Lighting mode={mode} />
+      <ReadyProbe active={phase === 'island'} onReady={onIslandReady} />
 
       <IntroWizard visible={phase === 'intro'} />
       <Entrance

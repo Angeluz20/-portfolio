@@ -1,24 +1,14 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { featuredRepos, profile } from '../../data/portfolio'
 import { useEscape } from '../../hooks/useEscape'
-import { useGithubRepos, type GithubRepo } from '../../hooks/useGithubRepos'
-import { CloseIcon, ExternalIcon, GithubIcon, StarIcon } from './Icons'
+import { useGithubRepos } from '../../hooks/useGithubRepos'
+import { CloseIcon } from './Icons'
+import { RepoCard } from './RepoCard'
 
 interface ReposModalProps {
   open: boolean
   onClose: () => void
 }
-
-const LANGUAGE_COLORS: Record<string, string> = {
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  HTML: '#e34c26',
-  Java: '#b07219',
-  Kotlin: '#a97bff',
-  CSS: '#563d7c',
-}
-
-const dateFormat = new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' })
 
 export function ReposModal({ open, onClose }: ReposModalProps) {
   const requested = useRef(false)
@@ -33,36 +23,6 @@ export function ReposModal({ open, onClose }: ReposModalProps) {
       .filter((r) => r.name in featuredRepos)
       .sort((x, y) => order.indexOf(x.name) - order.indexOf(y.name))
   }, [state])
-
-  const repoItem = (repo: GithubRepo, highlight: boolean) => {
-    const note = featuredRepos[repo.name]
-    return (
-      <li key={repo.id}>
-        <a className="repo" data-featured={highlight} href={repo.html_url} target="_blank" rel="noreferrer noopener">
-          <span className="repo__top">
-            <GithubIcon />
-            <strong className="repo__name">{repo.name}</strong>
-            <ExternalIcon className="repo__ext" />
-          </span>
-          {(note ?? repo.description) && <span className="repo__desc">{note ?? repo.description}</span>}
-          <span className="repo__meta">
-            {repo.language && (
-              <span className="repo__lang">
-                <i style={{ background: LANGUAGE_COLORS[repo.language] ?? '#8b8fa8' }} aria-hidden="true" />
-                {repo.language}
-              </span>
-            )}
-            {repo.stargazers_count > 0 && (
-              <span className="repo__lang">
-                <StarIcon /> {repo.stargazers_count}
-              </span>
-            )}
-            <span>Atualizado em {dateFormat.format(new Date(repo.pushed_at))}</span>
-          </span>
-        </a>
-      </li>
-    )
-  }
 
   useEscape(open, onClose)
   useEffect(() => {
@@ -105,7 +65,11 @@ export function ReposModal({ open, onClose }: ReposModalProps) {
           {state.status === 'ready' && featured.length === 0 && <p className="muted">Nenhum projeto em destaque encontrado.</p>}
 
           {state.status === 'ready' && featured.length > 0 && (
-            <ul className="repos__list">{featured.map((repo) => repoItem(repo, true))}</ul>
+            <ul className="repos__list">{featured.map((repo) => (
+              <li key={repo.id}>
+                <RepoCard repo={repo} />
+              </li>
+            ))}</ul>
           )}
         </div>
       </div>

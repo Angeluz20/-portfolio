@@ -12,6 +12,7 @@ import {
   type PointLight,
 } from 'three'
 import type { ThemeMode } from '../../data/portfolio'
+import { LOW_POWER } from './perf'
 
 const DAY = {
   hemiSky: new Color('#ffffff'),
@@ -106,7 +107,7 @@ export function Lighting({ mode }: LightingProps) {
 
       <directionalLight
         ref={key}
-        castShadow
+        castShadow={!LOW_POWER}
         position={[8, 12, 6]}
         shadow-mapSize={[1024, 1024]}
         shadow-radius={6}
@@ -124,9 +125,9 @@ export function Lighting({ mode }: LightingProps) {
 
       <directionalLight ref={rim} position={[-3, 6, -10]} />
 
-      <pointLight ref={lamp} position={[0, 2.2, 0]} color="#ffcf8a" distance={14} decay={1.6} />
+      {!LOW_POWER && <pointLight ref={lamp} position={[0, 2.2, 0]} color="#ffcf8a" distance={14} decay={1.6} />}
 
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={LOW_POWER ? 64 : 256} frames={1}>
         <color attach="background" args={['#86b4e6']} />
         <Lightformer form="rect" intensity={2.4} color="#fff4e0" position={[5, 6, 5]} scale={[10, 6, 1]} target={[0, 0, 0]} />
         <Lightformer form="ring" intensity={1.4} color="#c8e8ff" position={[-6, 3, -4]} scale={8} target={[0, 0, 0]} />
@@ -134,7 +135,7 @@ export function Lighting({ mode }: LightingProps) {
       </Environment>
 
       <group ref={stars} visible={false}>
-        <Stars radius={70} depth={30} count={600} factor={4} saturation={0} fade speed={0.5} />
+        <Stars radius={70} depth={30} count={LOW_POWER ? 180 : 600} factor={4} saturation={0} fade speed={0.5} />
       </group>
 
       <group ref={body} position={[-24, 12, -36]}>

@@ -61,6 +61,15 @@ export const featuredRepos: Record<string, string> = {
   'love-timeline': 'Linha do tempo dos momentos especiais de um casal.',
 }
 
+const poster = (file: string) => `${import.meta.env.BASE_URL}posters/${file}`
+
+export const repoPosters: Record<string, string> = {
+  TaskPlus: poster('taskplus.jpg'),
+  'Ignite-teams': poster('ignite-teams.jpg'),
+  CompassFlix: poster('compassflix.jpg'),
+  'love-timeline': poster('love-timeline.jpg'),
+}
+
 export const skillAreas: Record<SkillCategory, { title: string; text: string }> = {
   Frontend: { title: 'Interfaces web', text: 'Aplicações web rápidas, acessíveis e bem organizadas.' },
   Backend: { title: 'APIs e integrações', text: 'Serviços e webhooks resilientes, prontos para produção.' },

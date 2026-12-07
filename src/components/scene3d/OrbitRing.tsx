@@ -1,3 +1,4 @@
+import { LOW_POWER } from './perf'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
@@ -36,7 +37,7 @@ export function OrbitRing() {
           )
         })}
       </group>
-      <Sparkles count={24} scale={[18, 8, 18]} size={2.6} speed={0.25} opacity={0.6} color="#ffffff" />
+      {!LOW_POWER && <Sparkles count={24} scale={[18, 8, 18]} size={2.6} speed={0.25} opacity={0.6} color="#ffffff" />}
     </group>
   )
 }

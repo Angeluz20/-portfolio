@@ -1,13 +1,16 @@
 import { profile, type ThemeMode } from '../../data/portfolio'
+import type { ViewMode } from '../../hooks/useViewMode'
 import { useClock } from '../../hooks/useClock'
 import { MoonIcon, PinIcon, SunIcon } from './Icons'
 
 interface TopBarProps {
   mode: ThemeMode
   onToggleTheme: () => void
+  view: ViewMode
+  onToggleView: () => void
 }
 
-export function TopBar({ mode, onToggleTheme }: TopBarProps) {
+export function TopBar({ mode, onToggleTheme, view, onToggleView }: TopBarProps) {
   const { time, date } = useClock(profile.timezone)
   const isNight = mode === 'night'
 
@@ -29,6 +32,9 @@ export function TopBar({ mode, onToggleTheme }: TopBarProps) {
       </div>
 
       <div className="topbar__right">
+        <button type="button" className="view-toggle" onClick={onToggleView} aria-pressed={view === 'simple'}>
+          {view === 'simple' ? 'Ver a ilha 3D' : 'Modo simples'}
+        </button>
         <button
           type="button"
           className="theme-toggle"

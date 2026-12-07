@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
+import { LOW_POWER } from './perf'
 import { MathUtils, type Group } from 'three'
 
 const SKIN = '#d9a77c'
@@ -121,8 +122,8 @@ export function WizardFigure({ waving = false, onPointerOver, onPointerOut }: Wi
             <sphereGeometry args={[0.085, 18, 14]} />
             <meshStandardMaterial color="#9ff3ff" emissive="#58d8ff" emissiveIntensity={1.4} roughness={0.2} />
           </mesh>
-          <pointLight position={[0, 1.66, 0]} color="#7fe3ff" intensity={0.8} distance={2.2} />
-          <Sparkles count={10} scale={[0.5, 0.5, 0.5]} position={[0, 1.66, 0]} size={2.4} speed={0.5} color="#bff6ff" />
+          {!LOW_POWER && <pointLight position={[0, 1.66, 0]} color="#7fe3ff" intensity={0.8} distance={2.2} />}
+          {!LOW_POWER && <Sparkles count={10} scale={[0.5, 0.5, 0.5]} position={[0, 1.66, 0]} size={2.4} speed={0.5} color="#bff6ff" />}
         </group>
 
         <group position={[-0.24, 0.98, 0.02]} rotation={[0, 0, -0.3]}>

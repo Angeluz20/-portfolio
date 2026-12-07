@@ -57,7 +57,7 @@ export function IslandTimeline({ visible, selectedId, aboutOpen, skillsOpen, onA
               <ol className="itl__sublist">
                 {milestones.map((m) => (
                   <li key={m.id} data-active={m.id === selectedId} style={{ ['--tint' as string]: m.color }}>
-                    <button type="button" className="itl__subbtn" onClick={() => onGo(m.id)} aria-current={m.id === selectedId ? 'step' : undefined}>
+                    <button type="button" className="itl__subbtn" title={m.short} aria-label={m.short} onClick={() => onGo(m.id)} aria-current={m.id === selectedId ? 'step' : undefined}>
                       <span className="itl__subdot" aria-hidden="true">
                         <MilestoneIcon id={m.id} />
                       </span>

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { LOW_POWER } from './perf'
 import { MathUtils, Vector3, type Group, type Mesh } from 'three'
 
 const SKIN = '#d9a77c'
@@ -161,7 +162,7 @@ function Screen() {
           <meshBasicMaterial color={line.color} toneMapped={false} />
         </mesh>
       ))}
-      <pointLight position={[0, 0.15, 0.3]} color="#8aa0ff" intensity={0.5} distance={1.4} />
+      {!LOW_POWER && <pointLight position={[0, 0.15, 0.3]} color="#8aa0ff" intensity={0.5} distance={1.4} />}
     </group>
   )
 }
