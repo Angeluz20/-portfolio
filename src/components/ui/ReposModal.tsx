@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { featuredRepos, profile } from '../../data/portfolio'
+import { useContent, useT } from '../../i18n'
 import { useEscape } from '../../hooks/useEscape'
 import { CloseIcon } from './Icons'
 import { RepoCard } from './RepoCard'
@@ -11,6 +11,8 @@ interface ReposModalProps {
 
 export function ReposModal({ open, onClose }: ReposModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
+  const t = useT()
+  const { featuredRepos, profile } = useContent()
 
   useEscape(open, onClose)
   useEffect(() => {
@@ -30,12 +32,12 @@ export function ReposModal({ open, onClose }: ReposModalProps) {
       <div className="modal__card modal__card--wide glass" role="dialog" aria-modal="true" aria-labelledby="repos-title">
         <header className="modal__head">
           <div>
-            <h2 id="repos-title">Projetos</h2>
+            <h2 id="repos-title">{t.repos.title}</h2>
             <p className="muted">
-              <a href={profile.github} target="_blank" rel="noreferrer noopener">@{profile.githubUser}</a> · repositórios em destaque
+              <a href={profile.github} target="_blank" rel="noreferrer noopener">@{profile.githubUser}</a> · {t.repos.featured}
             </p>
           </div>
-          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Fechar repositórios">
+          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label={t.repos.closeAria}>
             <CloseIcon />
           </button>
         </header>

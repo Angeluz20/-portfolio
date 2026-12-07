@@ -1,3 +1,4 @@
+import { useT } from '../../i18n'
 import { FolderIcon, MailIcon, UserIcon } from '../ui/Icons'
 
 interface SceneFallbackProps {
@@ -7,14 +8,15 @@ interface SceneFallbackProps {
 }
 
 export function SceneFallback({ onProjects, onAbout, onContact }: SceneFallbackProps) {
+  const t = useT()
   const items = [
-    { key: 'about', title: 'Sobre mim', short: 'Trajetória e experiências', icon: <UserIcon />, tint: '#5b5bd6', onClick: onAbout },
-    { key: 'projects', title: 'Projetos', short: 'Repositórios no GitHub', icon: <FolderIcon />, tint: '#ff7a59', onClick: onProjects },
-    { key: 'contact', title: 'Contato', short: 'WhatsApp ou e-mail', icon: <MailIcon />, tint: '#3d8bff', onClick: onContact },
+    { key: 'about', title: t.fallback.about[0], short: t.fallback.about[1], icon: <UserIcon />, tint: '#5b5bd6', onClick: onAbout },
+    { key: 'projects', title: t.fallback.projects[0], short: t.fallback.projects[1], icon: <FolderIcon />, tint: '#ff7a59', onClick: onProjects },
+    { key: 'contact', title: t.fallback.contact[0], short: t.fallback.contact[1], icon: <MailIcon />, tint: '#3d8bff', onClick: onContact },
   ]
 
   return (
-    <div className="fallback" role="region" aria-label="Portfólio (versão sem 3D)">
+    <div className="fallback" role="region" aria-label={t.fallback.aria}>
       <div className="fallback__island" aria-hidden="true">
         <span className="fallback__cloud fallback__cloud--a" />
         <span className="fallback__cloud fallback__cloud--b" />
@@ -22,8 +24,7 @@ export function SceneFallback({ onProjects, onAbout, onContact }: SceneFallbackP
         <span className="fallback__rock" />
       </div>
       <p className="fallback__msg">
-        <strong>Não foi possível iniciar o cenário 3D.</strong> Seu navegador ou dispositivo não tem
-        suporte a WebGL (ou ele está desativado). Você ainda pode explorar tudo pelos cartões abaixo.
+        <strong>{t.fallback.title}</strong> {t.fallback.text}
       </p>
       <ul className="fallback__grid">
         {items.map((item) => (

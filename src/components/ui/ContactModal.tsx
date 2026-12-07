@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { profile } from '../../data/portfolio'
+import { useContent, useT } from '../../i18n'
 import { useEscape } from '../../hooks/useEscape'
 import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon, SendIcon, WhatsappIcon } from './Icons'
 
@@ -11,9 +12,7 @@ interface ContactModalProps {
 type CopyKey = 'email' | 'phone'
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error'
 
-const whatsappUrl = `https://wa.me/${profile.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-  `Olá, ${profile.name.split(' ')[0]}! Vi seu portfólio e gostaria de conversar.`,
-)}`
+const whatsappBase = `https://wa.me/${profile.phone.replace(/\D/g, '')}`
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -34,6 +33,9 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
+  const t = useT()
+  const { profile: localized } = useContent()
+  const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(t.contact.greeting(profile.name.split(' ')[0] ?? ''))}`
   const [copied, setCopied] = useState<CopyKey | null>(null)
   const [failed, setFailed] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -52,7 +54,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     if (!name || !from || !message) return
 
     if (!profile.formEndpoint) {
-      const subject = encodeURIComponent(`Contato pelo portfólio — ${name}`)
+      const subject = encodeURIComponent(t.contact.subject(name))
       const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`)
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
       setStatus('sent')
@@ -64,7 +66,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       const response = await fetch(profile.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email: from, message, _subject: `Contato pelo portfólio — ${name}` }),
+        body: JSON.stringify({ name, email: from, message, _subject: t.contact.subject(name) }),
       })
       if (!response.ok) throw new Error(String(response.status))
       setStatus('sent')
@@ -108,7 +110,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           onClick={() => void copy(key, value)}
         >
           {done ? <CheckIcon /> : <CopyIcon />}
-          {done ? 'Copiado!' : 'Copiar'}
+          {done ? t.copied : t.copy}
         </button>
       </div>
     )
@@ -127,20 +129,20 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       <div className="modal__card glass" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <header className="modal__head">
           <div>
-            <h2 id="contact-title">Vamos conversar?</h2>
-            <p className="muted">Respondo em até 1 dia útil.</p>
+            <h2 id="contact-title">{t.contact.title}</h2>
+            <p className="muted">{t.contact.sub}</p>
           </div>
-          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Fechar contato">
+          <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label={t.contact.closeAria}>
             <CloseIcon />
           </button>
         </header>
 
         <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer noopener">
-          <WhatsappIcon /> Conversar no WhatsApp
+          <WhatsappIcon /> {t.contact.whatsapp}
         </a>
 
-        {row('phone', <PhoneIcon />, 'Telefone', profile.phone, `tel:${profile.phone.replace(/[^+\d]/g, '')}`)}
-        {row('email', <MailIcon />, 'E-mail', profile.email, `mailto:${profile.email}`)}
+        {row('phone', <PhoneIcon />, t.contact.phone, profile.phone, `tel:${profile.phone.replace(/[^+\d]/g, '')}`)}
+        {row('email', <MailIcon />, t.contact.email, profile.email, `mailto:${profile.email}`)}
         <button
           type="button"
           className="btn btn--ghost btn--compose"
@@ -148,31 +150,31 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           aria-controls="contact-form"
           onClick={() => setComposing((v) => !v)}
         >
-          <SendIcon /> {composing ? 'Fechar mensagem' : 'Escrever mensagem pelo site'}
+          <SendIcon /> {composing ? t.contact.composeClose : t.contact.compose}
         </button>
 
         {composing && (
           <form id="contact-form" className="form" onSubmit={(e) => void send(e)}>
             <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
             <label>
-              Seu nome
+              {t.contact.name}
               <input name="name" type="text" required autoComplete="name" maxLength={80} />
             </label>
             <label>
-              Seu e-mail
+              {t.contact.yourEmail}
               <input name="email" type="email" required autoComplete="email" maxLength={120} />
             </label>
             <label>
-              Mensagem
+              {t.contact.message}
               <textarea name="message" required rows={4} maxLength={1500} />
             </label>
             <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
-              <SendIcon /> {status === 'sending' ? 'Enviando…' : 'Enviar mensagem'}
+              <SendIcon /> {status === 'sending' ? t.contact.sending : t.contact.send}
             </button>
             <p className="form__status" role="status" aria-live="polite" data-status={status}>
               {status === 'sent' &&
-                (profile.formEndpoint ? 'Mensagem enviada! Obrigado pelo contato.' : 'Abrindo seu app de e-mail…')}
-              {status === 'error' && 'Não foi possível enviar. Tente pelo e-mail ou WhatsApp.'}
+                (profile.formEndpoint ? t.contact.sent : t.contact.sentMail)}
+              {status === 'error' && t.contact.error}
             </p>
           </form>
         )}
@@ -184,8 +186,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer noopener">
             <LinkedinIcon /> LinkedIn
           </a>
-          <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
-            <DownloadIcon /> Currículo
+          <a className="btn btn--ghost" href={localized.cv} download>
+            <DownloadIcon /> {t.contact.cv}
           </a>
           <a className="btn btn--ghost" href={profile.lattes} target="_blank" rel="noreferrer noopener">
             Lattes
@@ -193,9 +195,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">
-          {copied ? 'Copiado para a área de transferência' : failed ? 'Não foi possível copiar' : ''}
+          {copied ? t.contact.copiedLive : failed ? t.contact.copyFailedLive : ''}
         </p>
-        {failed && <p className="modal__error">Não foi possível copiar automaticamente. Selecione o texto manualmente.</p>}
+        {failed && <p className="modal__error">{t.contact.copyFailed}</p>}
       </div>
     </div>
   )

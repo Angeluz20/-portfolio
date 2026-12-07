@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { profile, story } from '../../data/portfolio'
+import { useContent, useT } from '../../i18n'
 import { useEscape } from '../../hooks/useEscape'
 import { ExperienceStory } from './ExperienceStory'
 import { Timeline } from './Timeline'
@@ -19,6 +19,8 @@ interface AboutBubbleProps {
 
 export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, onExplore, onContact }: AboutBubbleProps) {
   const [index, setIndex] = useState(0)
+  const t = useT()
+  const { profile, story } = useContent()
   useEscape(!intro, onClose ?? onExplore)
 
   const step = story[index] ?? story[0]
@@ -26,17 +28,17 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
   const isLast = index === story.length - 1
 
   return (
-    <div className="abt" data-leaving={leaving} role="dialog" aria-label={`Sobre ${profile.name}`}>
+    <div className="abt" data-leaving={leaving} role="dialog" aria-label={t.about.aria(profile.name)}>
       <aside className="abt__side">
         <div className="abt__who">
-          <img className="abt__photo" src={profile.photo} alt={`Foto de ${profile.name}`} width={180} height={180} />
+          <img className="abt__photo" src={profile.photo} alt={t.about.photoAlt(profile.name)} width={180} height={180} />
           <div className="abt__id">
             <strong>{profile.name}</strong>
             <span>{profile.role}</span>
             <small>{profile.location}</small>
           </div>
         </div>
-        <div className="abt__steps" role="tablist" aria-label="Minha história">
+        <div className="abt__steps" role="tablist" aria-label={t.about.stepsAria}>
           {story.map((s, i) => (
             <button
               key={s.id}
@@ -55,14 +57,14 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
 
       <section className="abt__main">
         {!intro && (
-          <button type="button" className="abt__close" onClick={onClose} aria-label="Fechar">
+          <button type="button" className="abt__close" onClick={onClose} aria-label={t.close}>
             <CloseIcon />
           </button>
         )}
 
 
         <div key={step.id} className="abt__page">
-          <small className="abt__kicker">Capítulo {index + 1} de {story.length}</small>
+          <small className="abt__kicker">{t.about.chapter(index + 1, story.length)}</small>
           <h2 className="abt__title">{step.title}</h2>
           <p className="abt__text">{step.text}</p>
           {step.facts && (
@@ -77,10 +79,10 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
           {isLast && (
             <div className="abt__actions">
               <button type="button" className="btn btn--primary" onClick={onContact}>
-                <MailIcon /> Falar comigo
+                <MailIcon /> {t.about.talk}
               </button>
-              <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
-                <DownloadIcon /> Currículo (PDF)
+              <a className="btn btn--ghost" href={profile.cv} download>
+                <DownloadIcon /> {t.about.cv}
               </a>
               <a className="btn btn--ghost btn--icon" href={profile.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
                 <GithubIcon />
@@ -106,10 +108,10 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
         <footer className="abt__foot">
           {intro && (
             <button type="button" className="about__skip" onClick={onSkip}>
-              Pular
+              {t.about.skip}
             </button>
           )}
-          <button type="button" className="about__prev" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0} aria-label="Anterior">
+          <button type="button" className="about__prev" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0} aria-label={t.about.prev}>
             <ArrowLeftIcon />
           </button>
           <span className="hbubble__dots">
@@ -119,10 +121,10 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
           </span>
           {isLast ? (
             <button type="button" className="about__cta" onClick={onExplore}>
-              Explorar a ilha <ArrowRightIcon />
+              {t.about.explore} <ArrowRightIcon />
             </button>
           ) : (
-            <button type="button" className="about__next" onClick={() => setIndex((i) => i + 1)} aria-label="Próximo">
+            <button type="button" className="about__next" onClick={() => setIndex((i) => i + 1)} aria-label={t.about.next}>
               <ArrowRightIcon />
             </button>
           )}

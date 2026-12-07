@@ -1,4 +1,5 @@
 import { useCallback, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useT } from '../../i18n'
 import { FolderIcon, HomeIcon, LayersIcon, MailIcon, UserIcon } from './Icons'
 
 interface DockProps {
@@ -28,12 +29,13 @@ const SPREAD = 64
 
 export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onContact, onSkills }: DockProps) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([])
+  const t = useT()
 
   const items: DockItem[] = [
     {
       key: 'projects',
-      label: 'Projetos',
-      sub: 'Meus repositórios no GitHub',
+      label: t.dock.projects[0],
+      sub: t.dock.projects[1],
       icon: <FolderIcon />,
       tint: '#ff7a59',
       active: false,
@@ -41,8 +43,8 @@ export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onCon
     },
     {
       key: 'skills',
-      label: 'Stack',
-      sub: 'O que sei fazer',
+      label: t.dock.skills[0],
+      sub: t.dock.skills[1],
       icon: <LayersIcon />,
       tint: '#61b8e6',
       active: skillsOpen,
@@ -50,8 +52,8 @@ export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onCon
     },
     {
       key: 'contact',
-      label: 'Contato',
-      sub: 'WhatsApp ou e-mail',
+      label: t.dock.contact[0],
+      sub: t.dock.contact[1],
       icon: <MailIcon />,
       tint: '#3d8bff',
       active: false,
@@ -59,8 +61,8 @@ export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onCon
     },
     {
       key: 'about',
-      label: 'Sobre mim',
-      sub: 'Conheça o Estêvão',
+      label: t.dock.about[0],
+      sub: t.dock.about[1],
       icon: <UserIcon />,
       tint: '#8d929e',
       active: aboutOpen,
@@ -68,8 +70,8 @@ export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onCon
     },
     {
       key: 'home',
-      label: 'Visão geral',
-      sub: 'Voltar à ilha completa',
+      label: t.dock.home[0],
+      sub: t.dock.home[1],
       icon: <HomeIcon />,
       tint: '#5ee0b0',
       active: !aboutOpen && !skillsOpen,
@@ -95,7 +97,7 @@ export function Dock({ aboutOpen, skillsOpen, onProjects, onAbout, onHome, onCon
   return (
     <nav
       className="dock glass"
-      aria-label="Itens da ilha"
+      aria-label={t.dockAria}
       onPointerMove={magnify}
       onPointerLeave={settle}
     >

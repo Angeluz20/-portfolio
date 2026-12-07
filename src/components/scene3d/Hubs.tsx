@@ -4,6 +4,7 @@ import { Float, Html, useCursor } from '@react-three/drei'
 import { MathUtils, Vector3, type Camera, type Group, type Object3D } from 'three'
 import { FACING, RING_RADIUS, SLOTS } from './constants'
 import { DeveloperDesk } from './DeveloperDesk'
+import { useT } from '../../i18n'
 import { SkillsWidget } from '../ui/SkillsWidget'
 import { C, Gem, Glow, Solid } from './glass'
 
@@ -190,12 +191,13 @@ interface HubsProps {
 }
 
 export function Hubs({ skillsOpen, onAbout, onSkills, onProjects, onContact }: HubsProps) {
+  const t = useT()
   return (
     <>
       <Hub
         angle={SLOTS.about}
-        label="Sobre mim"
-        sub="Conheça o Estêvão"
+        label={t.hubs.about[0]}
+        sub={t.hubs.about[1]}
         color="#5b8cff"
         onActivate={onAbout}
       >
@@ -205,8 +207,8 @@ export function Hubs({ skillsOpen, onAbout, onSkills, onProjects, onContact }: H
       </Hub>
       <Hub
         angle={SLOTS.stack}
-        label="Stack"
-        sub="Tecnologias que uso"
+        label={t.hubs.skills[0]}
+        sub={t.hubs.skills[1]}
         color="#4fcfa9"
         onActivate={onSkills}
         extra={
@@ -219,10 +221,10 @@ export function Hubs({ skillsOpen, onAbout, onSkills, onProjects, onContact }: H
       >
         <SkillsShape />
       </Hub>
-      <Hub angle={SLOTS.contact} label="Contato" sub="WhatsApp ou e-mail" color="#8ec8ff" onActivate={onContact}>
+      <Hub angle={SLOTS.contact} label={t.hubs.contact[0]} sub={t.hubs.contact[1]} color="#8ec8ff" onActivate={onContact}>
         <ContactShape />
       </Hub>
-      <Hub angle={SLOTS.projects} label="Projetos" sub="Meus repositórios no GitHub" color="#ffd27a" onActivate={onProjects}>
+      <Hub angle={SLOTS.projects} label={t.hubs.projects[0]} sub={t.hubs.projects[1]} color="#ffd27a" onActivate={onProjects}>
         <ProjectsShape />
       </Hub>
     </>

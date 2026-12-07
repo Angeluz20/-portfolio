@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  milestones,
-  skillAreas,
-  skillCategories,
-  skills,
-  type SkillCategory,
-} from '../../data/portfolio'
+import { skillCategories, skills, type SkillCategory } from '../../data/portfolio'
+import { useContent, useT } from '../../i18n'
 import { CloseIcon, MilestoneIcon } from './Icons'
 import { TechIcon } from './TechIcon'
 
@@ -15,6 +10,8 @@ interface SkillsWidgetProps {
 }
 
 export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
+  const t = useT()
+  const { milestones, skillAreas } = useContent()
   const [activeSkill, setActiveSkill] = useState<string | null>(null)
   const ref = useRef<HTMLElement>(null)
 
@@ -37,20 +34,20 @@ export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
 
   const usedIn = useMemo(
     () => (activeSkill ? milestones.filter((m) => m.stack.includes(activeSkill)) : []),
-    [activeSkill],
+    [activeSkill, milestones],
   )
 
   return (
     <section ref={ref} className="hbubble sbubble" style={{ ['--tint' as string]: '#61b8e6' }} aria-labelledby="skills-title">
       <header className="sbubble__head">
-        <h2 id="skills-title" className="widget-title">O que sei fazer</h2>
+        <h2 id="skills-title" className="widget-title">{t.skills.title}</h2>
         <span className="skills__count">{skills.length}</span>
-        <button type="button" className="hbubble__close" onClick={onClose} aria-label="Fechar">
+        <button type="button" className="hbubble__close" onClick={onClose} aria-label={t.close}>
           <CloseIcon />
         </button>
       </header>
 
-      <p className="sbubble__lead">Tecnologias que uso no dia a dia, agrupadas pelo que sei fazer com elas.</p>
+      <p className="sbubble__lead">{t.skills.lead}</p>
 
       <div className="sbubble__groups">
         {groups.map(({ category, items }) => (
@@ -79,7 +76,7 @@ export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
       <p className="skills__used" aria-live="polite">
         {activeSkill ? (
           <>
-            <span>{activeSkill} em:</span>
+            <span>{t.skills.usedIn(activeSkill)}</span>
             {usedIn.map((m) => (
               <button
                 key={m.id}
@@ -93,7 +90,7 @@ export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
             ))}
           </>
         ) : (
-          <span className="muted">Toque numa tecnologia para ver em quais experiências ela foi usada.</span>
+          <span className="muted">{t.skills.hint}</span>
         )}
       </p>
     </section>

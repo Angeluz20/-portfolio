@@ -1,6 +1,6 @@
 # Portfólio — Estêvão Angeluz
 
-Portfólio interativo em 3D: uma ilha flutuante em estilo low-poly com vidro onde cada item do anel é uma parte do portfólio. React 19 + Vite + TypeScript, cena com `three` / `@react-three/fiber` / `drei` e interface de vidro estilo iOS. Interface em português, com tema dia/noite e fallback quando o WebGL não está disponível.
+Portfólio interativo em 3D: uma ilha flutuante em estilo low-poly com vidro onde cada item do anel é uma parte do portfólio. React 19 + Vite + TypeScript, cena com `three` / `@react-three/fiber` / `drei` e interface de vidro estilo iOS. Interface em português e inglês (botão de idioma na barra e no menu do celular), com tema dia/noite e fallback quando o WebGL não está disponível.
 
 ```bash
 npm install
@@ -27,6 +27,8 @@ O Zulegna, guia da ilha, anda até onde o mouse aponta (ou onde você toca) e ta
 **Modo simples:** o botão no topo alterna para uma página linear, com seções (Sobre com as histórias, Stack, Projetos, Contato). Não carrega a cena 3D, então é bem mais leve no celular, e por isso é o modo padrão em telas pequenas. A navegação (Sobre, Stack, Projetos, Contato) fica na barra fixa do topo, junto com localização, hora e tema. A escolha fica salva no navegador.
 
 ## Onde editar o conteúdo
+
+Idiomas: o conteúdo em português fica em `src/data/portfolio.ts`; a tradução para inglês em `src/i18n/content.en.ts` e os textos da interface em `src/i18n/ui.ts`. O currículo em inglês é `public/resume-estevao-angeluz.pdf`.
 
 Tudo em `src/data/portfolio.ts`:
 

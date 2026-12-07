@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
-import { profile, sections, type ThemeMode } from '../../data/portfolio'
+import type { ThemeMode } from '../../data/portfolio'
+import { toggleLang, useContent, useT } from '../../i18n'
 import type { ViewMode } from '../../hooks/useViewMode'
 import { useClock } from '../../hooks/useClock'
 import { MoonIcon, PinIcon, SunIcon } from './Icons'
@@ -13,6 +14,8 @@ interface TopBarProps {
 }
 
 export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections = false }: TopBarProps) {
+  const t = useT()
+  const { profile, sections } = useContent()
   const { time, date } = useClock(profile.timezone)
   const isNight = mode === 'night'
   const [menuOpen, setMenuOpen] = useState(false)
@@ -39,13 +42,13 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
         <div className="topbar__where">
           <span className="topbar__city">{profile.location}</span>
           <span className="topbar__status">
-            <i className="dot" aria-hidden="true" /> Disponível para projetos
+            <i className="dot" aria-hidden="true" /> {t.available}
           </span>
         </div>
       </div>
 
       {showSections && (
-        <nav className="topbar__nav" aria-label="Seções">
+        <nav className="topbar__nav" aria-label={t.sectionsAria}>
           {sections.map((s) => (
             <button
               key={s.id}
@@ -59,21 +62,24 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
         </nav>
       )}
 
-      <div className="topbar__clock" aria-label={`Horário local ${time}`}>
+      <div className="topbar__clock" aria-label={`${t.localTime} ${time}`}>
         <time className="topbar__time">{time}</time>
         <span className="topbar__date">{date}</span>
       </div>
 
       <div className="topbar__right">
         <button type="button" className="view-toggle view-toggle--bar" onClick={onToggleView} aria-pressed={view === 'simple'}>
-          {view === 'simple' ? 'Ver a ilha 3D' : 'Modo simples'}
+          {view === 'simple' ? t.viewIsland : t.viewSimple}
+        </button>
+        <button type="button" className="view-toggle lang-toggle--bar" onClick={toggleLang} aria-label={t.languageAria}>
+          {t.language}
         </button>
         <button
           type="button"
           className="theme-toggle"
           onClick={onToggleTheme}
           aria-pressed={isNight}
-          aria-label={isNight ? 'Mudar para Dia Pixar' : 'Mudar para Noite Estúdio'}
+          aria-label={isNight ? t.themeToDay : t.themeToNight}
         >
           <span className="theme-toggle__track" data-night={isNight}>
             <span className="theme-toggle__thumb">{isNight ? <MoonIcon /> : <SunIcon />}</span>
@@ -85,14 +91,14 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls={menuId}
-          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
         >
           <span className="topbar__burger-lines" data-open={menuOpen} aria-hidden="true" />
         </button>
       </div>
 
       {menuOpen && (
-        <nav id={menuId} className="topbar__menu glass" aria-label="Menu">
+        <nav id={menuId} className="topbar__menu glass" aria-label={t.menu}>
           <div className="topbar__info">
             <span className="topbar__info-place">
               <PinIcon className="topbar__pin" /> {profile.location}
@@ -114,7 +120,16 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
               onToggleView()
             }}
           >
-            {view === 'simple' ? 'Ver a ilha 3D' : 'Modo simples'}
+            {view === 'simple' ? t.viewIsland : t.viewSimple}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false)
+              toggleLang()
+            }}
+          >
+            {t.language}
           </button>
         </nav>
       )}

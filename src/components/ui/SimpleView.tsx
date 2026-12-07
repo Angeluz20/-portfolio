@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { ndaNote, profile, skillAreas, skillCategories, skills, story, featuredRepos, type SkillCategory } from '../../data/portfolio'
+import { profile as baseProfile, skillCategories, skills, type SkillCategory } from '../../data/portfolio'
+import { useContent, useT } from '../../i18n'
 import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { ExperienceStory } from './ExperienceStory'
 import { RepoCard } from './RepoCard'
@@ -10,9 +11,11 @@ interface SimpleViewProps {
   onContact: () => void
 }
 
-const whatsappUrl = `https://wa.me/${profile.phone.replace(/\D/g, '')}`
+const whatsappUrl = `https://wa.me/${baseProfile.phone.replace(/\D/g, '')}`
 
 export function SimpleView({ onContact }: SimpleViewProps) {
+  const t = useT()
+  const { profile, ndaNote, skillAreas, story, featuredRepos } = useContent()
   const groups = useMemo(
     () =>
       skillCategories
@@ -27,10 +30,10 @@ export function SimpleView({ onContact }: SimpleViewProps) {
   return (
     <div className="simple">
       <div className="simple__wrap">
-        <section id="inicio" className="simple__section simple__section--hero" aria-label="Apresentação">
+        <section id="inicio" className="simple__section simple__section--hero" aria-label={t.simple.intro}>
         <header className="simple__hero glass">
           <div className="simple__banner" aria-hidden="true" />
-          <img className="simple__photo" src={profile.photo} alt={`Foto de ${profile.name}`} width={132} height={132} />
+          <img className="simple__photo" src={profile.photo} alt={t.about.photoAlt(profile.name)} width={132} height={132} />
           <div>
             <h1 className="simple__name">{profile.name}</h1>
             <p className="simple__role">{profile.role}</p>
@@ -39,10 +42,10 @@ export function SimpleView({ onContact }: SimpleViewProps) {
           <p className="simple__bio">{profile.bio}</p>
           <div className="simple__actions">
             <button type="button" className="btn btn--primary" onClick={onContact}>
-              <MailIcon /> Falar comigo
+              <MailIcon /> {t.about.talk}
             </button>
-            <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
-              <DownloadIcon /> Currículo (PDF)
+            <a className="btn btn--ghost" href={profile.cv} download>
+              <DownloadIcon /> {t.about.cv}
             </a>
             <a className="btn btn--ghost btn--icon" href={profile.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
               <GithubIcon />
@@ -55,7 +58,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         </section>
 
         <section id="sobre" className="simple__section" aria-labelledby="sobre-t">
-          <h2 id="sobre-t" className="simple__title">Sobre mim</h2>
+          <h2 id="sobre-t" className="simple__title">{t.simple.aboutTitle}</h2>
           <div className="simple__grid simple__grid--two">
           {origin && (
             <article className="simple__card glass">
@@ -78,13 +81,13 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             </article>
           )}
           </div>
-          <h3 className="simple__subtitle">O que já vivi na prática</h3>
+          <h3 className="simple__subtitle">{story[2]?.title}</h3>
           <p className="simple__lead">{ndaNote}</p>
           <ExperienceStory />
         </section>
 
         <section id="stack" className="simple__section" aria-labelledby="stack-t">
-          <h2 id="stack-t" className="simple__title">O que sei fazer</h2>
+          <h2 id="stack-t" className="simple__title">{t.simple.stackTitle}</h2>
           <div className="simple__grid simple__grid--stack">
             {groups.map(({ category, items }) => (
               <article key={category} className="simple__card glass">
@@ -104,8 +107,8 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         </section>
 
         <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
-          <h2 id="projetos-t" className="simple__title">Projetos</h2>
-          <p className="simple__lead">Projetos pessoais e de estudo, abertos no GitHub.</p>
+          <h2 id="projetos-t" className="simple__title">{t.simple.projectsTitle}</h2>
+          <p className="simple__lead">{t.simple.projectsLead}</p>
           <div className="simple__grid simple__grid--repos">
             {featuredRepos.map((repo) => (
               <RepoCard key={repo.name} repo={repo} />
@@ -114,20 +117,20 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         </section>
 
         <section id="contato" className="simple__section" aria-labelledby="contato-t">
-          <h2 id="contato-t" className="simple__title">Contato</h2>
+          <h2 id="contato-t" className="simple__title">{t.simple.contactTitle}</h2>
           <article className="simple__card glass simple__contact">
-            <p>Vamos construir juntos? Me chame por onde for melhor para você.</p>
+            <p>{t.simple.contactLead}</p>
             <div className="simple__actions">
               <button type="button" className="btn btn--primary" onClick={onContact}>
-                <MailIcon /> Enviar mensagem
+                <MailIcon /> {t.simple.sendMessage}
               </button>
               <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer noopener">
                 <WhatsappIcon /> WhatsApp
               </a>
-              <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
-                <DownloadIcon /> Currículo (PDF)
+              <a className="btn btn--ghost" href={profile.cv} download>
+                <DownloadIcon /> {t.about.cv}
               </a>
-              <a className="btn btn--ghost btn--icon" href={`mailto:${profile.email}`} aria-label={`E-mail: ${profile.email}`}>
+              <a className="btn btn--ghost btn--icon" href={`mailto:${profile.email}`} aria-label={t.simple.emailAria(profile.email)}>
                 <MailIcon />
               </a>
               <a className="btn btn--ghost btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
@@ -142,15 +145,15 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <strong>{profile.name}</strong>
             <span>{profile.role} · {profile.location}</span>
           </div>
-          <nav className="simple__foot-links" aria-label="Links">
+          <nav className="simple__foot-links" aria-label={t.simple.linksAria}>
             <a href={profile.github} target="_blank" rel="noreferrer noopener">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a>
             <a href={profile.lattes} target="_blank" rel="noreferrer noopener">Lattes</a>
-            <a href={`mailto:${profile.email}`}>E-mail</a>
+            <a href={`mailto:${profile.email}`}>{t.simple.email}</a>
           </nav>
           <div className="simple__foot-end">
-            <small>© {new Date().getFullYear()} {profile.name} · Feito com React e Three.js</small>
-            <button type="button" className="chip" onClick={() => document.getElementById('inicio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Voltar ao topo ↑</button>
+            <small>© {new Date().getFullYear()} {profile.name} · {t.simple.built}</small>
+            <button type="button" className="chip" onClick={() => document.getElementById('inicio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t.simple.toTop}</button>
           </div>
         </footer>
       </div>

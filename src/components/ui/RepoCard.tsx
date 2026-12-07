@@ -1,4 +1,5 @@
 import { repoPosters, repoUrl, type FeaturedRepo } from '../../data/portfolio'
+import { useT } from '../../i18n'
 import { ExternalIcon, GithubIcon } from './Icons'
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -15,10 +16,11 @@ interface RepoCardProps {
 }
 
 export function RepoCard({ repo }: RepoCardProps) {
+  const t = useT()
   const cover = repoPosters[repo.name]
   return (
     <a className="repo" data-featured="true" href={repoUrl(repo.name)} target="_blank" rel="noreferrer noopener">
-      {cover && <img className="repo__poster" src={cover} alt={`Capa do projeto ${repo.name}`} width={800} height={500} loading="lazy" decoding="async" />}
+      {cover && <img className="repo__poster" src={cover} alt={t.repos.coverAlt(repo.name)} width={800} height={500} loading="lazy" decoding="async" />}
       <span className="repo__top">
         <GithubIcon />
         <strong className="repo__name">{repo.name}</strong>
@@ -32,7 +34,7 @@ export function RepoCard({ repo }: RepoCardProps) {
             {repo.language}
           </span>
         )}
-        <span>Atualizado em {repo.updated}</span>
+        <span>{t.repos.updated(repo.updated)}</span>
       </span>
     </a>
   )

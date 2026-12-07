@@ -3032,7 +3032,7 @@ button {
 
 .topbar__burger, .topbar__menu { display: none; }
 @media (max-width: 700px) {
-  .topbar__nav, .view-toggle--bar { display: none !important; }
+  .topbar__nav, .view-toggle--bar, .lang-toggle--bar { display: none !important; }
   .topbar--nav { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'left right'; border-radius: 999px; padding: 6px 8px 6px 14px; }
   .topbar__burger { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); }
   .topbar__burger-lines, .topbar__burger-lines::before, .topbar__burger-lines::after { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.25s var(--ease), background 0.25s; }

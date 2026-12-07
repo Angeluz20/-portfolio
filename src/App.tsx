@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { useViewMode } from './hooks/useViewMode'
+import { uiStrings } from './i18n/ui'
+import { useLang, useT } from './i18n'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LOW_POWER } from './components/scene3d/perf'
 import { SceneFallback } from './components/scene3d/SceneFallback'
@@ -17,6 +19,8 @@ const Scene3D = lazy(() => import('./components/scene3d/Scene3D'))
 
 export default function App() {
   const { mode, toggle } = useTheme()
+  const t = useT()
+  const lang = useLang()
   const { view, toggleView } = useViewMode()
   const [resetNonce, setResetNonce] = useState(0)
   const reset = useCallback(() => setResetNonce((n) => n + 1), [])
@@ -37,10 +41,11 @@ export default function App() {
   const onGollumFound = useCallback(() => {
     foundCount.current += 1
     const n = foundCount.current
-    setToast(n === 1 ? 'Você achou o Gollum! "Meu precioso..."' : `Gollum encontrado de novo! (${n}x)`)
+    const strings = uiStrings[lang].app
+    setToast(n === 1 ? strings.gollum1 : strings.gollumN(n))
     window.clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToast(null), 3200)
-  }, [])
+  }, [lang])
   useEffect(() => () => window.clearTimeout(toastTimer.current), [])
 
   const finishIntro = useCallback(() => {
@@ -103,10 +108,10 @@ export default function App() {
         </>
       )}
 
-      <main className="stage" aria-label="Cenário 3D interativo" hidden={view === 'simple'}>
+      <main className="stage" aria-label={t.app.stage} hidden={view === 'simple'}>
         {view === 'simple' ? null : webgl ? (
           <ErrorBoundary fallback={fallback}>
-            <Suspense fallback={<div className="loader glass">Carregando cena 3D…</div>}>
+            <Suspense fallback={<div className="loader glass">{t.app.loading3d}</div>}>
               <Scene3D
                 mode={mode}
                 resetNonce={resetNonce}
@@ -156,7 +161,7 @@ export default function App() {
       {LOW_POWER && view === 'island' && phase === 'island' && (
         <div className="island-loading" data-done={islandReady} role="status" aria-live="polite" aria-hidden={islandReady}>
           <span className="island-loading__spinner" aria-hidden="true" />
-          <strong>Carregando ilha…</strong>
+          <strong>{t.app.loadingIsland}</strong>
         </div>
       )}
 
