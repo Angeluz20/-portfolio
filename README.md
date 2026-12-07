@@ -17,11 +17,11 @@ npm run preview    # serve o build localmente
 
 | Item | O que abre |
 | --- | --- |
-| **Projetos** | Mesa com 5 miniaturas (Gateway, Mobile, TV, Assistente de IA, Estoque). Cada uma foca a câmera e o Zulegna explica o problema, a arquitetura e o resultado. |
+| **Projetos** | Mesa com 5 miniaturas (Gateway, Mobile, TV, Assistente de IA, Estoque). Cada uma foca a câmera e o Zulegna explica o problema, a arquitetura e os desafios. São experiências reais sob NDA: os projetos não são expostos. |
 | **GitHub** | Modal com os projetos em destaque (`TaskPlus`, `Ignite-teams`, `CompassFlix`, `love-timeline`), com capa, descrição e link. Os dados ficam em `src/data/portfolio.ts`, sem chamar a API do GitHub. |
 | **Stack** | Balão "O que sei fazer": tecnologias agrupadas por área, com ícones oficiais. Tocar numa tecnologia mostra em quais projetos ela foi usada. |
 | **Contato** | Modal com e-mail, telefone/WhatsApp e formulário. |
-| **Sobre mim** | Card com a minha história em 3 passos, o mesmo estilo da apresentação inicial. |
+| **Sobre mim** | Card com a minha história em 3 passos, o mesmo estilo da apresentação inicial. Um painel "Minha trajetória" (formação → Full Stack → IA por voz) fica ao lado da ilha e abre este card. |
 
 Há também um Gollum escondido na ilha.
 

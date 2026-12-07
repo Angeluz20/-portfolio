@@ -84,7 +84,7 @@ export function HobbitBubble({ milestone, mode, intro: introProp = false, onIntr
           <p>
             {intro && (
               <>
-                Prazer! Eu sou o <strong>Zulegna</strong>, guia desta ilha. Tudo o que eu explico aqui é parte do que o Estêvão já trabalhou e trabalha ao longo da sua trajetória.{' '}
+                Prazer! Eu sou o <strong>Zulegna</strong>, guia desta ilha. Tudo o que eu explico aqui é experiência real do que o Estêvão já trabalhou e trabalha ao longo da sua trajetória. Os projetos são confidenciais (NDA), então eu conto o que dá para contar.{' '}
               </>
             )}
             {milestone.problem}
@@ -122,7 +122,7 @@ export function HobbitBubble({ milestone, mode, intro: introProp = false, onIntr
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <p className="hbubble__note">Este projeto faz parte da trajetória do Estêvão: é algo em que já trabalhou ou trabalha. Aqui o foco está no problema, na solução e nas tecnologias.</p>
+            <p className="hbubble__note">Experiência real da trajetória do Estêvão. Por confidencialidade (NDA), o projeto em si não pode ser exposto: aqui o foco está no problema, na solução e nas tecnologias.</p>
           </>
         )}
       </div>

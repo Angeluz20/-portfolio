@@ -98,11 +98,11 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
           <h2 id="projetos-t" className="simple__title">Projetos</h2>
-          <p className="simple__lead">Projetos em que já atuei ou atuo ao longo da minha trajetória, contados pelo problema que resolvem, pelas decisões técnicas e pelas tecnologias usadas.</p>
+          <p className="simple__lead">São experiências reais em que atuei ou atuo ao longo da minha trajetória. Por confidencialidade (NDA), não posso expor os projetos em si, então conto o problema, as decisões técnicas e as tecnologias, sem dados nem telas dos clientes.</p>
           <div className="simple__grid simple__grid--projects">
             {milestones.map((m) => (
               <article key={m.id} className="simple__card simple__project glass" style={{ ['--tint' as string]: m.color }}>
-                <span className="simple__badge">{m.category}</span>
+                <span className="simple__badge">{m.category} · Experiência real · NDA</span>
                 <h3>{m.title}</h3>
                 <p>{m.problem}</p>
                 <h4>Por dentro</h4>

@@ -187,18 +187,7 @@ export default function App() {
 
         <StartGuide open={phase === 'island' && !started && selected === null && !aboutOpen && !skillsOpen} onStart={startTour} />
 
-        <IslandTimeline
-          visible={phase === 'island'}
-          selectedId={selectedId}
-          aboutOpen={aboutOpen}
-          skillsOpen={skillsOpen}
-          onAbout={toggleAbout}
-          onProjects={startTour}
-          onGo={openProject}
-          onSkills={toggleSkills}
-          onGithub={openRepos}
-          onContact={openContact}
-        />
+        <IslandTimeline visible={phase === 'island'} onOpen={toggleAbout} />
 
         <ProjectNav milestone={selected} onNavigate={navigate} onGo={openProject} />
 
