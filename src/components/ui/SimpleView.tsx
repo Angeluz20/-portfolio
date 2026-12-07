@@ -38,6 +38,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
   return (
     <div className="simple">
       <div className="simple__wrap">
+        <section id="inicio" className="simple__section simple__section--hero" aria-label="Apresentação">
         <header className="simple__hero glass">
           <div className="simple__banner" aria-hidden="true" />
           <img className="simple__photo" src={profile.photo} alt={`Foto de ${profile.name}`} width={132} height={132} />
@@ -59,6 +60,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             </a>
           </div>
         </header>
+        </section>
 
         <nav className="simple__nav glass" aria-label="Seções">
           {SECTIONS.map((s) => (
@@ -70,6 +72,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="sobre" className="simple__section" aria-labelledby="sobre-t">
           <h2 id="sobre-t" className="simple__title">Sobre mim</h2>
+          <div className="simple__grid simple__grid--two">
           {origin && (
             <article className="simple__card glass">
               <h3>{origin.title}</h3>
@@ -90,12 +93,13 @@ export function SimpleView({ onContact }: SimpleViewProps) {
               {experience.timeline && <Timeline items={experience.timeline} />}
             </article>
           )}
+          </div>
         </section>
 
         <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
           <h2 id="projetos-t" className="simple__title">Projetos</h2>
           <p className="simple__lead">O que já trabalhei e trabalho ao longo da minha trajetória. Descrições resumidas, sem dados de clientes.</p>
-          <div className="simple__grid">
+          <div className="simple__grid simple__grid--projects">
             {milestones.map((m) => (
               <article key={m.id} className="simple__card simple__project glass" style={{ ['--tint' as string]: m.color }}>
                 <span className="simple__badge">{m.category}</span>
@@ -131,7 +135,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="stack" className="simple__section" aria-labelledby="stack-t">
           <h2 id="stack-t" className="simple__title">O que sei fazer</h2>
-          <div className="simple__grid">
+          <div className="simple__grid simple__grid--stack">
             {groups.map(({ category, items }) => (
               <article key={category} className="simple__card glass">
                 <h3>{skillAreas[category].title}</h3>
@@ -151,7 +155,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="github" className="simple__section" aria-labelledby="github-t">
           <h2 id="github-t" className="simple__title">GitHub</h2>
-          <div className="simple__grid">
+          <div className="simple__grid simple__grid--repos">
             {featuredRepos.map((repo) => (
               <RepoCard key={repo.name} repo={repo} />
             ))}
@@ -180,7 +184,20 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         </section>
 
         <footer className="simple__foot">
-          <a href={profile.lattes} target="_blank" rel="noreferrer noopener">Lattes</a> · {profile.company}
+          <div className="simple__foot-main">
+            <strong>{profile.name}</strong>
+            <span>{profile.role} · {profile.location}</span>
+          </div>
+          <nav className="simple__foot-links" aria-label="Links">
+            <a href={profile.github} target="_blank" rel="noreferrer noopener">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a>
+            <a href={profile.lattes} target="_blank" rel="noreferrer noopener">Lattes</a>
+            <a href={`mailto:${profile.email}`}>E-mail</a>
+          </nav>
+          <div className="simple__foot-end">
+            <small>© {new Date().getFullYear()} {profile.name} · Feito com React e Three.js</small>
+            <button type="button" className="chip" onClick={() => goTo('inicio')}>Voltar ao topo ↑</button>
+          </div>
         </footer>
       </div>
     </div>
