@@ -10,18 +10,7 @@ interface SimpleViewProps {
   onContact: () => void
 }
 
-const SECTIONS = [
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'contato', label: 'Contato' },
-] as const
-
 const whatsappUrl = `https://wa.me/${profile.phone.replace(/\D/g, '')}`
-
-function goTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
 
 export function SimpleView({ onContact }: SimpleViewProps) {
   const groups = useMemo(
@@ -55,23 +44,15 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
               <DownloadIcon /> Currículo (PDF)
             </a>
-            <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noreferrer noopener">
-              <GithubIcon /> GitHub
+            <a className="btn btn--ghost btn--icon" href={profile.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
+              <GithubIcon />
             </a>
-            <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer noopener">
-              <LinkedinIcon /> LinkedIn
+            <a className="btn btn--ghost btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
+              <LinkedinIcon />
             </a>
           </div>
         </header>
         </section>
-
-        <nav className="simple__nav glass" aria-label="Seções">
-          {SECTIONS.map((s) => (
-            <button key={s.id} type="button" className="chip" onClick={() => goTo(s.id)}>
-              {s.label}
-            </button>
-          ))}
-        </nav>
 
         <section id="sobre" className="simple__section" aria-labelledby="sobre-t">
           <h2 id="sobre-t" className="simple__title">Sobre mim</h2>
@@ -146,11 +127,11 @@ export function SimpleView({ onContact }: SimpleViewProps) {
               <a className="btn btn--ghost" href={profile.cv} download="Curriculo-Estevao-Angeluz.pdf">
                 <DownloadIcon /> Currículo (PDF)
               </a>
-              <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
-                <MailIcon /> {profile.email}
+              <a className="btn btn--ghost btn--icon" href={`mailto:${profile.email}`} aria-label={`E-mail: ${profile.email}`}>
+                <MailIcon />
               </a>
-              <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer noopener">
-                <LinkedinIcon /> LinkedIn
+              <a className="btn btn--ghost btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
+                <LinkedinIcon />
               </a>
             </div>
           </article>
@@ -169,7 +150,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
           </nav>
           <div className="simple__foot-end">
             <small>© {new Date().getFullYear()} {profile.name} · Feito com React e Three.js</small>
-            <button type="button" className="chip" onClick={() => goTo('inicio')}>Voltar ao topo ↑</button>
+            <button type="button" className="chip" onClick={() => document.getElementById('inicio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Voltar ao topo ↑</button>
           </div>
         </footer>
       </div>

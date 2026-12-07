@@ -6,10 +6,12 @@ const STORAGE_KEY = 'portfolio-view'
 
 function readInitialView(): ViewMode {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'simple' ? 'simple' : 'island'
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (stored === 'simple' || stored === 'island') return stored
   } catch {
     return 'island'
   }
+  return window.matchMedia('(max-width: 700px), (pointer: coarse)').matches ? 'simple' : 'island'
 }
 
 export function useViewMode() {

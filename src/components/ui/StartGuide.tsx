@@ -9,7 +9,7 @@ export function StartGuide({ open, onStart }: StartGuideProps) {
   return (
     <div className="start" data-open={open} aria-hidden={!open}>
       <div className="start__card glass">
-        <span className="start__avatar" aria-hidden="true">E</span>
+        <span className="start__avatar" aria-hidden="true">Z</span>
         <p className="start__text">
           <strong>Comece por aqui!</strong>
           <span>Clique em qualquer objeto da ilha ou conheça a minha história.</span>

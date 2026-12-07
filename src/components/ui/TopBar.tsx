@@ -1,4 +1,4 @@
-import { profile, type ThemeMode } from '../../data/portfolio'
+import { profile, sections, type ThemeMode } from '../../data/portfolio'
 import type { ViewMode } from '../../hooks/useViewMode'
 import { useClock } from '../../hooks/useClock'
 import { MoonIcon, PinIcon, SunIcon } from './Icons'
@@ -8,14 +8,15 @@ interface TopBarProps {
   onToggleTheme: () => void
   view: ViewMode
   onToggleView: () => void
+  showSections?: boolean
 }
 
-export function TopBar({ mode, onToggleTheme, view, onToggleView }: TopBarProps) {
+export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections = false }: TopBarProps) {
   const { time, date } = useClock(profile.timezone)
   const isNight = mode === 'night'
 
   return (
-    <header className="topbar glass" role="banner">
+    <header className={showSections ? 'topbar topbar--nav glass' : 'topbar glass'} role="banner">
       <div className="topbar__left">
         <PinIcon className="topbar__pin" />
         <div className="topbar__where">
@@ -25,6 +26,21 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView }: TopBarProps)
           </span>
         </div>
       </div>
+
+      {showSections && (
+        <nav className="topbar__nav" aria-label="Seções">
+          {sections.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className="chip"
+              onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              {s.label}
+            </button>
+          ))}
+        </nav>
+      )}
 
       <div className="topbar__clock" aria-label={`Horário local ${time}`}>
         <time className="topbar__time">{time}</time>

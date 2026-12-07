@@ -10,7 +10,7 @@ export function ExperienceStory() {
   return (
     <ol className="tale">
       {chapters.map(({ milestone: m, paragraphs }, index) => (
-        <li key={m.id} className="tale__chapter" style={{ ['--tint' as string]: m.color }}>
+        <li key={m.id} className="tale__chapter">
           <span className="tale__mark" aria-hidden="true">{index + 1}</span>
           <div className="tale__body">
             <small className="tale__kicker">{m.category} · Experiência real</small>

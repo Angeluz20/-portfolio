@@ -44,7 +44,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/est%C3%AAv%C3%A3o-a-11268910b',
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
-  bio: 'Desenvolvedor Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas embarcados. Na Venturus desde 2024, uso Kotlin, Jetpack Compose, React Native, React e NestJS para entregar de interfaces de tela grande a backends de estoque e automação. Hoje atuo no desenvolvimento de um assistente de IA por voz (LLMs, STT e TTS).',
+  bio: 'Desenvolvedor Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas. Na Venturus desde 2024, hoje atuo num assistente de IA por voz.',
 } as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
@@ -117,7 +117,7 @@ export const milestones: Milestone[] = [
     title: 'Gateway de Webhooks & APIs',
     short: 'Backend resiliente',
     category: 'Backend',
-    color: '#ff7a59',
+    color: '#e8553d',
     angle: 0,
     problem:
       'Integrações entre sistemas precisam continuar confiáveis mesmo quando um dos destinos fica indisponível.',
@@ -148,7 +148,7 @@ export const milestones: Milestone[] = [
     title: 'App Mobile Offline-First',
     short: 'Sincronização em lote',
     category: 'Mobile',
-    color: '#3d8bff',
+    color: '#2f64d6',
     angle: 72,
     problem: 'Aplicativos móveis precisam continuar úteis mesmo sem conexão estável.',
     architecture: [
@@ -178,7 +178,7 @@ export const milestones: Milestone[] = [
     title: 'Smart TV & Experiência de Tela Grande',
     short: 'Navegação fluida',
     category: 'Smart TV',
-    color: '#8b5cf6',
+    color: '#2f9e5b',
     angle: 144,
     problem:
       'Interfaces pensadas para toque funcionam mal com controle remoto: a navegação precisa ser previsível e legível à distância.',
@@ -209,7 +209,7 @@ export const milestones: Milestone[] = [
     title: 'Assistente de IA por Voz (TV + Smartphone)',
     short: 'IA embarcada por voz',
     category: 'IA embarcada',
-    color: '#1fcf9e',
+    color: '#8b63d6',
     angle: 216,
     problem:
       'Explorar como voz e IA podem tornar a interação com produtos mais simples, mesmo em dispositivos com recursos limitados.',
@@ -240,7 +240,7 @@ export const milestones: Milestone[] = [
     title: 'Gestão de Estoque Ponta a Ponta',
     short: 'Web + Mobile + Backend',
     category: 'Full Stack',
-    color: '#ffb62e',
+    color: '#f2b01e',
     angle: 288,
     problem:
       'O controle de estoque costuma depender de conferências manuais e gera divergências entre o físico e o sistema.',
@@ -284,6 +284,7 @@ export interface ExperienceItem {
 export interface StoryStep {
   id: 'inicio' | 'meio' | 'experiencias' | 'fim'
   label: string
+  zulegna: string
   title: string
   text: string
   facts?: string[]
@@ -294,6 +295,7 @@ export const story: StoryStep[] = [
   {
     id: 'inicio',
     label: 'Origem',
+    zulegna: 'Prazer! Eu sou o Zulegna, guia desta ilha. Vou contar como o Estêvão chegou até aqui.',
     title: 'Como tudo começou',
     text: 'Comecei na área por influência do meu irmão. O apoio dele despertou em mim a paixão por criar coisas e resolver problemas, e por isso tudo o que faço é com muito cuidado, atenção e qualidade.',
     facts: ['Ciência da Computação · UNINORTE', 'Web, Mobile, Smart TV & Sistemas'],
@@ -301,6 +303,7 @@ export const story: StoryStep[] = [
   {
     id: 'meio',
     label: 'Trajetória',
+    zulegna: 'Cada etapa dessa caminhada trouxe uma habilidade nova. Vem ver!',
     title: 'Minha trajetória',
     text: 'Entrego software de ponta a ponta: da interface na TV e no celular até o backend que sustenta tudo.',
     timeline: [
@@ -329,12 +332,14 @@ export const story: StoryStep[] = [
   {
     id: 'experiencias',
     label: 'Histórias',
+    zulegna: 'Os projetos são sigilosos, então eu conto só o que pode ser contado.',
     title: 'O que já vivi na prática',
     text: 'São experiências reais em que atuei ou atuo. Os projetos são confidenciais (NDA), então conto como uma história: o problema, as decisões técnicas e as tecnologias, sem dados nem telas dos clientes.',
   },
   {
     id: 'fim',
     label: 'Convite',
+    zulegna: 'Agora é com você: que tal construir algo junto com o Estêvão?',
     title: 'Vamos construir juntos',
     text: 'Explore a ilha: cada objeto representa uma área em que atuo, em versão resumida. Se alguma faz sentido para o seu time, vamos conversar.',
   },
@@ -369,3 +374,10 @@ export const experienceStories: Record<MilestoneId, string[]> = {
 }
 
 export const storyOrder: MilestoneId[] = ['stock', 'gateway', 'mobile', 'tv', 'assistant']
+
+export const sections = [
+  { id: 'sobre', label: 'Sobre' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'contato', label: 'Contato' },
+] as const
