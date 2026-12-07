@@ -18,12 +18,14 @@ npm run preview    # serve o build localmente
 | Item | O que abre |
 | --- | --- |
 | **Projetos** | Mesa com 5 miniaturas (Gateway, Mobile, TV, Assistente de IA, Estoque). Cada uma foca a câmera e o Zulegna explica o problema, a arquitetura e o resultado. |
-| **GitHub** | Modal com os projetos em destaque (`TaskPlus`, `Ignite-teams`, `CompassFlix`, `love-timeline`), lidos ao vivo da API pública do GitHub. |
+| **GitHub** | Modal com os projetos em destaque (`TaskPlus`, `Ignite-teams`, `CompassFlix`, `love-timeline`), com capa, descrição e link. Os dados ficam em `src/data/portfolio.ts`, sem chamar a API do GitHub. |
 | **Stack** | Balão "O que sei fazer": tecnologias agrupadas por área, com ícones oficiais. Tocar numa tecnologia mostra em quais projetos ela foi usada. |
 | **Contato** | Modal com e-mail, telefone/WhatsApp e formulário. |
 | **Sobre mim** | Card com a minha história em 3 passos, o mesmo estilo da apresentação inicial. |
 
 Há também um Gollum escondido na ilha.
+
+**Modo simples:** o botão no topo alterna para uma página linear, com cartões por seção (Sobre, Projetos, Stack, GitHub, Contato). Não carrega a cena 3D, então é bem mais leve no celular. A escolha fica salva no navegador.
 
 ## Onde editar o conteúdo
 
@@ -33,7 +35,7 @@ Tudo em `src/data/portfolio.ts`:
 - `story`: os passos da apresentação / "Sobre mim", incluindo a linha do tempo de experiência.
 - `milestones`: os 5 projetos (problema, arquitetura, resultado, stack). Não inclua dados sensíveis (LGPD).
 - `skills`, `skillCategories`, `skillAreas`: tecnologias e a descrição de cada área.
-- `featuredRepos`: repositórios exibidos no modal do GitHub (nome exato → descrição).
+- `featuredRepos` e `repoPosters`: repositórios exibidos no GitHub (nome, descrição, linguagem, data) e as capas em `public/posters/`.
 
 ## Estrutura
 
@@ -41,7 +43,7 @@ Tudo em `src/data/portfolio.ts`:
 src/
 ├── App.tsx                 fases (intro → docking → island) e estado da interface
 ├── data/portfolio.ts       conteúdo
-├── hooks/                  tema, foco de câmera, relógio, API do GitHub, Esc
+├── hooks/                  tema, modo de visualização, foco de câmera, relógio, Esc
 ├── components/
 │   ├── ui/                 AboutBubble (apresentação e "Sobre mim"), SkillsWidget, Dock,
 │   │                       ReposModal, ContactModal, HobbitBubble, Timeline, TechIcon…
@@ -60,8 +62,9 @@ Em telas estreitas a câmera se afasta para enquadrar a ilha, as nuvens somem, a
 
 O workflow `.github/workflows/deploy.yml` faz build e publica a cada push na `main`. O `vite.config.ts` usa `base: './'`, então funciona em qualquer subcaminho.
 
-1. Crie o repositório (sugestão: `portfolio`; o nome `angeluz20.github.io` já está em uso por outro site).
-2. Em **Settings → Pages**, selecione **GitHub Actions** como fonte.
-3. Faça push na `main`.
+1. Crie o repositório e faça push da `main`.
+2. Em **Settings → Pages**, escolha uma das fontes:
+   - **GitHub Actions**: o workflow publica sozinho a cada push na `main`.
+   - **Deploy from a branch** → `gh-pages` / `(root)`: rode `npm run build` e envie o conteúdo de `dist/` (mais um arquivo `.nojekyll`) para a branch `gh-pages`.
 
-A listagem do GitHub usa a API pública sem token (limite de 60 requisições/hora por IP); nenhum segredo é necessário.
+O site não usa API externa nem segredos.

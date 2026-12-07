@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { milestones, profile, skillAreas, skillCategories, skills, story, featuredRepos, type SkillCategory } from '../../data/portfolio'
-import { useGithubRepos } from '../../hooks/useGithubRepos'
 import { GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { RepoCard } from './RepoCard'
 import { TechIcon } from './TechIcon'
@@ -25,14 +24,6 @@ function goTo(id: string) {
 }
 
 export function SimpleView({ onContact }: SimpleViewProps) {
-  const { state, retry } = useGithubRepos(profile.githubUser, true)
-
-  const featured = useMemo(() => {
-    if (state.status !== 'ready') return []
-    const order = Object.keys(featuredRepos)
-    return state.repos.filter((r) => r.name in featuredRepos).sort((x, y) => order.indexOf(x.name) - order.indexOf(y.name))
-  }, [state])
-
   const groups = useMemo(
     () =>
       skillCategories
@@ -160,16 +151,9 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="github" className="simple__section" aria-labelledby="github-t">
           <h2 id="github-t" className="simple__title">GitHub</h2>
-          {(state.status === 'idle' || state.status === 'loading') && <p className="muted">Carregando repositórios…</p>}
-          {state.status === 'error' && (
-            <div className="repos__error">
-              <p>{state.message}</p>
-              <button type="button" className="btn btn--small" onClick={retry}>Tentar de novo</button>
-            </div>
-          )}
           <div className="simple__grid">
-            {featured.map((repo) => (
-              <RepoCard key={repo.id} repo={repo} />
+            {featuredRepos.map((repo) => (
+              <RepoCard key={repo.name} repo={repo} />
             ))}
           </div>
         </section>

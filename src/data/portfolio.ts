@@ -54,12 +54,21 @@ export const skillCategories: Array<'Todas' | SkillCategory> = [
   'IA',
 ]
 
-export const featuredRepos: Record<string, string> = {
-  TaskPlus: 'Board de tarefas feito com Next.js e Firebase.',
-  'Ignite-teams': 'App mobile (React Native) da trilha Ignite, da Rocketseat.',
-  CompassFlix: 'Projeto de filmes desenvolvido em equipe na Compass.',
-  'love-timeline': 'Linha do tempo dos momentos especiais de um casal.',
+export interface FeaturedRepo {
+  name: string
+  description: string
+  language: string | null
+  updated: string
 }
+
+export const featuredRepos: FeaturedRepo[] = [
+  { name: 'TaskPlus', description: 'Board de tarefas feito com Next.js e Firebase.', language: 'TypeScript', updated: 'nov. de 2023' },
+  { name: 'Ignite-teams', description: 'App mobile (React Native) da trilha Ignite, da Rocketseat.', language: 'TypeScript', updated: 'jun. de 2023' },
+  { name: 'CompassFlix', description: 'Projeto de filmes desenvolvido em equipe na Compass.', language: null, updated: 'set. de 2022' },
+  { name: 'love-timeline', description: 'Linha do tempo dos momentos especiais de um casal.', language: 'TypeScript', updated: 'nov. de 2025' },
+]
+
+export const repoUrl = (name: string) => `${profile.github}/${name}`
 
 const poster = (file: string) => `${import.meta.env.BASE_URL}posters/${file}`
 
