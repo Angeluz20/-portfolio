@@ -43,7 +43,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const data = new FormData(form)
+    if (String(data.get('_gotcha') ?? '')) return
     const name = String(data.get('name') ?? '').trim()
     const from = String(data.get('email') ?? '').trim()
     const message = String(data.get('message') ?? '').trim()
@@ -62,11 +64,11 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       const response = await fetch(profile.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email: from, message }),
+        body: JSON.stringify({ name, email: from, message, _subject: `Contato pelo portfólio — ${name}` }),
       })
       if (!response.ok) throw new Error(String(response.status))
       setStatus('sent')
-      event.currentTarget.reset()
+      form.reset()
     } catch {
       setStatus('error')
     }
@@ -151,6 +153,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
 
         {composing && (
           <form id="contact-form" className="form" onSubmit={(e) => void send(e)}>
+            <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
             <label>
               Seu nome
               <input name="name" type="text" required autoComplete="name" maxLength={80} />
