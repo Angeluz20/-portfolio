@@ -122,7 +122,7 @@ export function HobbitBubble({ milestone, mode, intro: introProp = false, onIntr
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <p className="hbubble__note">Este projeto faz parte da trajetória do Estêvão: é algo em que já trabalhou ou trabalha. Descrição resumida: detalhes de clientes, produtos e dados foram omitidos por confidencialidade.</p>
+            <p className="hbubble__note">Este projeto faz parte da trajetória do Estêvão: é algo em que já trabalhou ou trabalha. Aqui o foco está no problema, na solução e nas tecnologias.</p>
           </>
         )}
       </div>
