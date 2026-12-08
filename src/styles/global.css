@@ -3247,3 +3247,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 700px) {
   .topbar, .topbar--nav { width: auto; padding: 6px; }
 }
+
+[data-theme='night'] .tale__body p { color: #c9cde6; }
+[data-theme='night'] .tale .tale__result { color: #eceefc; }
