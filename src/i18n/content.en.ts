@@ -58,7 +58,7 @@ const story: StoryStep[] = [
 
 const aboutSummary = {
   title: 'My journey',
-  text: 'I started by following in the footsteps of someone I admired, and today I deliver end-to-end software, from the TV interface to the backend.',
+  text: 'I started by following in the footsteps of someone I admired, and today I deliver end-to-end software, from the TV interface to the backend, with AI as an engineering partner.',
 }
 
 const experienceStories: Record<MilestoneId, string[]> = {
@@ -107,7 +107,7 @@ const skillAreas: Record<SkillCategory, { title: string; text: string }> = {
   Mobile: { title: 'Android and cross-platform apps', text: 'From native to React Native, including Smart TV.' },
   Dados: { title: 'Databases', text: 'Modeling, queries and persistence.' },
   DevOps: { title: 'Delivery and infrastructure', text: 'Containers, pipelines and Linux.' },
-  IA: { title: 'Artificial intelligence', text: 'Voice assistants with LLMs, speech and natural language.' },
+  IA: { title: 'AI in products and daily work', text: 'Voice assistants with LLMs and, in development, Claude Code with custom skills for PRs, lint, pre-commit and regression testing.' },
 }
 
 const repos: Record<string, { description: string; updated: string }> = {

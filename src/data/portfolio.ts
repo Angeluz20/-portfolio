@@ -90,7 +90,7 @@ export const skillAreas: Record<SkillCategory, { title: string; text: string }> 
   Mobile: { title: 'Apps Android e multiplataforma', text: 'Do nativo ao React Native, incluindo Smart TV.' },
   Dados: { title: 'Bancos de dados', text: 'Modelagem, consultas e persistência.' },
   DevOps: { title: 'Entrega e infraestrutura', text: 'Containers, pipelines e Linux.' },
-  IA: { title: 'Inteligência artificial', text: 'Assistentes por voz com LLMs, fala e linguagem natural.' },
+  IA: { title: 'IA no produto e no dia a dia', text: 'Assistentes por voz com LLMs e, no desenvolvimento, Claude Code com skills próprias para PR, lint, pre-commit e testes de regressão.' },
 }
 
 export const skills: Skill[] = [
@@ -111,6 +111,9 @@ export const skills: Skill[] = [
   { name: 'Linux', category: 'DevOps' },
   { name: 'LLMs / NLP', category: 'IA' },
   { name: 'STT / TTS', category: 'IA' },
+  { name: 'Claude Code', category: 'IA' },
+  { name: 'Agent skills', category: 'IA' },
+  { name: 'MCP', category: 'IA' },
 ]
 
 export const milestones: Milestone[] = [
@@ -349,7 +352,7 @@ export const story: StoryStep[] = [
 
 export const aboutSummary = {
   title: 'Minha trajetória',
-  text: 'Comecei seguindo os passos de quem eu admirava e hoje entrego software de ponta a ponta, da interface na TV ao backend.',
+  text: 'Comecei seguindo os passos de quem eu admirava e hoje entrego software de ponta a ponta, da interface na TV ao backend, com IA como parceira de engenharia.',
 }
 
 export const ndaNote = 'Projetos sob NDA: conto o problema, as decisões e as tecnologias.'
