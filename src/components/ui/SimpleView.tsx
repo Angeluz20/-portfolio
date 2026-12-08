@@ -42,7 +42,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         <section id="inicio" className="simple__section simple__section--hero" aria-label={t.simple.intro}>
         <header className="simple__hero glass">
           <div className="simple__banner" aria-hidden="true" />
-          <img className="simple__photo" src={profile.photo} alt={t.about.photoAlt(profile.name)} width={132} height={132} />
+          <img className="simple__photo" src={profile.avatar} alt={t.about.photoAlt(profile.name)} width={132} height={132} />
           <div>
             <h1 className="simple__name">{profile.name}</h1>
             <p className="simple__role">{profile.role}</p>

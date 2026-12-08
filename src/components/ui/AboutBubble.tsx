@@ -31,7 +31,7 @@ export function AboutBubble({ intro = false, leaving = false, onClose, onSkip, o
     <div className="abt" data-leaving={leaving} role="dialog" aria-label={t.about.aria(profile.name)}>
       <aside className="abt__side">
         <div className="abt__who">
-          <img className="abt__photo" src={profile.photo} alt={t.about.photoAlt(profile.name)} width={180} height={180} />
+          <img className="abt__photo" src={profile.avatar} alt={t.about.photoAlt(profile.name)} width={180} height={180} />
           <div className="abt__id">
             <strong>{profile.name}</strong>
             <span>{profile.role}</span>

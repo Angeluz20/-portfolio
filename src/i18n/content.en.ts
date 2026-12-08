@@ -1,6 +1,6 @@
 import type { MilestoneId, SkillCategory, StoryStep } from '../data/portfolio'
 
-const ndaNote = 'Projects under NDA: I share the problem, the decisions and the technologies.'
+const ndaNote = 'Projects under NDA: problem, solution and technologies.'
 
 const story: StoryStep[] = [
   {
@@ -8,7 +8,7 @@ const story: StoryStep[] = [
     label: 'Origin',
     zulegna: "Nice to meet you! I'm Zulegna, the island guide. Let me tell you how Estêvão got here.",
     title: 'How it began',
-    text: 'I started by following in the footsteps of someone I admired. That close support sparked my passion for building and solving problems, so I do everything with care and quality.',
+    text: 'I started by following someone I admired. Today I do everything with care and quality.',
     facts: ['Computer Science · UNINORTE', 'Web, Mobile, Smart TV & Systems'],
   },
   {
@@ -16,26 +16,26 @@ const story: StoryStep[] = [
     label: 'Journey',
     zulegna: 'Every step brought a new skill.',
     title: 'My journey',
-    text: 'End-to-end software: from the TV and phone interface to the backend.',
+    text: 'From interface to backend.',
     timeline: [
       {
         period: '2020 – 2024',
         title: 'B.Sc. in Computer Science',
         place: 'UNINORTE · Manaus',
-        text: 'A foundation in software and systems that led to my first job in the field.',
+        text: 'A foundation in software and systems.',
       },
       {
         period: '2024 – today',
         title: 'Full Stack Developer',
-        place: 'Venturus — Technology Innovation Center',
-        text: 'Web, Mobile, Smart TV and embedded: from big-screen interfaces to inventory and automation backends.',
+        place: 'Technology Innovation Center',
+        text: 'Web, Mobile, Smart TV and backends.',
         tags: ['Kotlin/Android', 'Jetpack Compose', 'React Native', 'React', 'NestJS'],
       },
       {
         period: '2026 – today',
         title: 'Voice AI assistant (TV + smartphone)',
-        place: 'Venturus — current project',
-        text: 'TV and phone integration with LLMs, speech recognition and voice synthesis.',
+        place: 'Current project',
+        text: 'TV and phone with LLMs, speech and voice.',
         tags: ['LLMs / NLP', 'STT / TTS'],
       },
     ],
@@ -52,36 +52,36 @@ const story: StoryStep[] = [
     label: 'Invitation',
     zulegna: 'Your turn: shall we build something together?',
     title: "Let's build together",
-    text: 'Explore the island: each object is an area I work in. If one fits your team, let’s talk.',
+    text: 'Each object on the island is an area I work in.',
   },
 ]
 
 const aboutSummary = {
   title: 'My journey',
-  text: 'I started by following in the footsteps of someone I admired, and today I deliver end-to-end software, from the TV interface to the backend, with AI as an engineering partner.',
+  text: 'I started by following someone I admired. Today I deliver software from the TV to the backend, with AI as a partner.',
 }
 
 const experienceStories: Record<MilestoneId, string[]> = {
   stock: [
-    "The system's balance diverged from physical stock because of manual counts.",
-    'I built a central API with movement history, a web management panel and a mobile inventory app, with automated CI/CD deployment.',
+    'Balance diverged from physical stock.',
+    'Central API, web panel and inventory app, deployed via CI/CD.',
   ],
   gateway: [
     'Integrations must survive destinations going down.',
-    'A queue per destination with retry and backoff, plus idempotency keys against duplicate sends. Logs and metrics show what was delivered and what failed.',
+    'Queue per destination, retry with backoff and idempotency.',
   ],
   mobile: [
     "An app can't stop without a network.",
-    'The local database became the base of the interface; the network only syncs, in batches, when it returns.',
+    'Local database as the base; the network only syncs.',
   ],
   tv: [
-    'Touch interfaces work poorly with a remote control.',
-    'Focus-based D-pad navigation, adaptive layout and caching for fast screens on modest devices.',
-    "I also built my own scrolling mechanism for long texts with the remote, since no ready-made library exists.",
+    'Touch does not work with a remote control.',
+    'Focus navigation, adaptive layout and caching.',
+    'I built my own scrolling mechanism for long texts.',
   ],
   assistant: [
-    'I explore how voice and AI simplify products.',
-    'The AI runs on the Android device itself, with speech, language and synthesis tuned for little memory and CPU, integrating TV and smartphone.',
+    'Voice and AI to simplify products.',
+    'AI running on the device itself, integrating TV and smartphone.',
   ],
 }
 
@@ -107,7 +107,7 @@ const skillAreas: Record<SkillCategory, { title: string; text: string }> = {
   Mobile: { title: 'Android and cross-platform apps', text: 'From native to React Native, including Smart TV.' },
   Dados: { title: 'Databases', text: 'Modeling, queries and persistence.' },
   DevOps: { title: 'Delivery and infrastructure', text: 'Containers, pipelines and Linux.' },
-  IA: { title: 'AI in products and daily work', text: 'Voice assistants with LLMs and, in development, Claude Code with custom skills for PRs, lint, pre-commit and regression testing.' },
+  IA: { title: 'AI in products and daily work', text: 'Voice assistants and Claude Code with custom skills for PRs, lint and tests.' },
 }
 
 const repos: Record<string, { description: string; updated: string }> = {
@@ -125,7 +125,7 @@ export const en = {
     location: 'Manaus / AM, Brazil',
     education: 'Computer Science · UNINORTE (2020–2024)',
     tagline: 'Reliable apps and backends, from the TV to the server, even offline.',
-    bio: 'Full Stack developer with a Computer Science degree, focused on Android, Smart TV and systems. At Venturus since 2024, now on a voice AI assistant.',
+    bio: 'Full Stack in Android, Smart TV and systems. In the field since 2024.',
   },
   story,
   aboutSummary,

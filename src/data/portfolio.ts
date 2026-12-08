@@ -28,7 +28,6 @@ const formspreeId = 'mwlbpldw'
 export const profile = {
   name: 'Estêvão Angeluz',
   fullName: 'Estêvão Angeluz Souza da Silva',
-  company: 'Venturus — Centro de Inovação Tecnológica',
   education: 'Ciência da Computação · UNINORTE (2020–2024)',
   lattes: 'http://lattes.cnpq.br/9949154439909250',
   role: 'Desenvolvedor Full Stack',
@@ -43,9 +42,10 @@ export const profile = {
   github: 'https://github.com/angeluz20',
   linkedin: 'https://www.linkedin.com/in/est%C3%AAv%C3%A3o-a-11268910b',
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
+  avatar: `${import.meta.env.BASE_URL}estevao-aquarela.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
   tagline: 'Apps e backends confiáveis, da TV ao servidor, mesmo offline.',
-  bio: 'Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas. Na Venturus desde 2024, hoje em um assistente de IA por voz.',
+  bio: 'Full Stack em Android, Smart TV e sistemas. Na área desde 2024.',
 } as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
@@ -90,7 +90,7 @@ export const skillAreas: Record<SkillCategory, { title: string; text: string }> 
   Mobile: { title: 'Apps Android e multiplataforma', text: 'Do nativo ao React Native, incluindo Smart TV.' },
   Dados: { title: 'Bancos de dados', text: 'Modelagem, consultas e persistência.' },
   DevOps: { title: 'Entrega e infraestrutura', text: 'Containers, pipelines e Linux.' },
-  IA: { title: 'IA no produto e no dia a dia', text: 'Assistentes por voz com LLMs e, no desenvolvimento, Claude Code com skills próprias para PR, lint, pre-commit e testes de regressão.' },
+  IA: { title: 'IA no produto e no dia a dia', text: 'Assistentes por voz e Claude Code com skills próprias para PR, lint e testes.' },
 }
 
 export const skills: Skill[] = [
@@ -302,7 +302,7 @@ export const story: StoryStep[] = [
     label: 'Origem',
     zulegna: 'Prazer! Sou o Zulegna, guia da ilha. Vou contar como o Estêvão chegou aqui.',
     title: 'Como tudo começou',
-    text: 'Comecei seguindo os passos de quem eu mais admirava. Esse apoio de perto acendeu a paixão por criar e resolver problemas, e por isso faço tudo com cuidado e qualidade.',
+    text: 'Comecei seguindo quem eu admirava. Hoje faço tudo com cuidado e qualidade.',
     facts: ['Ciência da Computação · UNINORTE', 'Web, Mobile, Smart TV & Sistemas'],
   },
   {
@@ -310,26 +310,26 @@ export const story: StoryStep[] = [
     label: 'Trajetória',
     zulegna: 'Cada etapa trouxe uma habilidade nova.',
     title: 'Minha trajetória',
-    text: 'Software de ponta a ponta: da interface na TV e no celular ao backend.',
+    text: 'Da interface ao backend.',
     timeline: [
       {
         period: '2020 – 2024',
         title: 'Graduação em Ciência da Computação',
         place: 'UNINORTE · Manaus',
-        text: 'Base em software e sistemas, que levou ao primeiro emprego na área.',
+        text: 'Base em software e sistemas.',
       },
       {
         period: '2024 – hoje',
         title: 'Desenvolvedor Full Stack',
-        place: 'Venturus — Centro de Inovação Tecnológica',
-        text: 'Web, Mobile, Smart TV e embarcados: de interfaces de tela grande a backends de estoque e automação.',
+        place: 'Centro de Inovação Tecnológica',
+        text: 'Web, Mobile, Smart TV e backends.',
         tags: ['Kotlin/Android', 'Jetpack Compose', 'React Native', 'React', 'NestJS'],
       },
       {
         period: '2026 – hoje',
         title: 'Assistente de IA por voz (TV + smartphone)',
-        place: 'Venturus — projeto atual',
-        text: 'Integração entre TV e celular com LLMs, reconhecimento de fala e síntese de voz.',
+        place: 'Projeto atual',
+        text: 'TV e celular com LLMs, fala e voz.',
         tags: ['LLMs / NLP', 'STT / TTS'],
       },
     ],
@@ -339,45 +339,45 @@ export const story: StoryStep[] = [
     label: 'Histórias',
     zulegna: 'Os projetos são sigilosos, conto só o que pode ser contado.',
     title: 'O que já vivi na prática',
-    text: 'Projetos sob NDA: conto o problema, as decisões e as tecnologias.',
+    text: 'Projetos sob NDA: problema, solução e tecnologias.',
   },
   {
     id: 'fim',
     label: 'Convite',
     zulegna: 'Sua vez: vamos construir algo juntos?',
     title: 'Vamos construir juntos',
-    text: 'Explore a ilha: cada objeto é uma área em que atuo. Se faz sentido para o seu time, vamos conversar.',
+    text: 'Cada objeto da ilha é uma área em que atuo.',
   },
 ]
 
 export const aboutSummary = {
   title: 'Minha trajetória',
-  text: 'Comecei seguindo os passos de quem eu admirava e hoje entrego software de ponta a ponta, da interface na TV ao backend, com IA como parceira de engenharia.',
+  text: 'Comecei seguindo quem eu admirava. Hoje entrego software da TV ao backend, com IA como parceira.',
 }
 
-export const ndaNote = 'Projetos sob NDA: conto o problema, as decisões e as tecnologias.'
+export const ndaNote = 'Projetos sob NDA: problema, solução e tecnologias.'
 
 export const experienceStories: Record<MilestoneId, string[]> = {
   stock: [
-    'O saldo do sistema divergia do estoque físico por causa de conferências manuais.',
-    'Criei uma API central com histórico de movimentos, painel web de gestão e app mobile de inventário, com deploy automatizado via CI/CD.',
+    'Saldo divergia do estoque físico.',
+    'API central, painel web e app de inventário, com deploy via CI/CD.',
   ],
   gateway: [
     'Integrações precisam resistir a destinos fora do ar.',
-    'Fila por destino com retry e backoff, e chaves de idempotência contra envios duplicados. Logs e métricas mostram o que foi entregue e o que falhou.',
+    'Fila por destino, retry com backoff e idempotência.',
   ],
   mobile: [
-    'Um app não pode parar sem rede.',
-    'O banco local virou a base da interface; a rede só sincroniza, em lote, quando volta.',
+    'App não pode parar sem rede.',
+    'Banco local como base; a rede só sincroniza.',
   ],
   tv: [
-    'Interface de toque funciona mal com controle remoto.',
-    'Navegação por foco com D-pad, layout adaptativo e cache para telas rápidas em aparelhos modestos.',
-    'Criei também um mecanismo próprio de rolagem para textos longos com o controle remoto, que não tem biblioteca pronta.',
+    'Toque não funciona com controle remoto.',
+    'Navegação por foco, layout adaptativo e cache.',
+    'Criei um mecanismo próprio de rolagem para textos longos.',
   ],
   assistant: [
-    'Exploro como voz e IA simplificam produtos.',
-    'A IA roda no próprio aparelho Android, com fala, linguagem e síntese otimizadas para pouca memória e CPU, integrando TV e smartphone.',
+    'Voz e IA para simplificar produtos.',
+    'IA rodando no próprio aparelho, integrando TV e smartphone.',
   ],
 }
 
