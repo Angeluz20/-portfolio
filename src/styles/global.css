@@ -3250,3 +3250,5 @@ html { scroll-behavior: smooth; }
 
 [data-theme='night'] .tale__body p { color: #c9cde6; }
 [data-theme='night'] .tale .tale__result { color: #eceefc; }
+
+[data-theme='night'], [data-theme='night'] .app { --text-dim: #c9cde6; }
