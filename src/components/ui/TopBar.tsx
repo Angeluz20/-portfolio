@@ -2,8 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import type { ThemeMode } from '../../data/portfolio'
 import { toggleLang, useContent, useT } from '../../i18n'
 import type { ViewMode } from '../../hooks/useViewMode'
-import { useClock } from '../../hooks/useClock'
-import { MoonIcon, PinIcon, SunIcon } from './Icons'
+import { MoonIcon, SunIcon } from './Icons'
 
 interface TopBarProps {
   mode: ThemeMode
@@ -15,8 +14,7 @@ interface TopBarProps {
 
 export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections = false }: TopBarProps) {
   const t = useT()
-  const { profile, sections } = useContent()
-  const { time, date } = useClock(profile.timezone)
+  const { sections } = useContent()
   const isNight = mode === 'night'
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -37,16 +35,6 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
 
   return (
     <header className={showSections ? 'topbar topbar--nav glass' : 'topbar glass'} role="banner">
-      <div className="topbar__left">
-        <PinIcon className="topbar__pin" />
-        <div className="topbar__where">
-          <span className="topbar__city">{profile.location}</span>
-          <span className="topbar__status">
-            <i className="dot" aria-hidden="true" /> {t.available}
-          </span>
-        </div>
-      </div>
-
       {showSections && (
         <nav className="topbar__nav" aria-label={t.sectionsAria}>
           {sections.map((s) => (
@@ -61,11 +49,6 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
           ))}
         </nav>
       )}
-
-      <div className="topbar__clock" aria-label={`${t.localTime} ${time}`}>
-        <time className="topbar__time">{time}</time>
-        <span className="topbar__date">{date}</span>
-      </div>
 
       <div className="topbar__right">
         <button type="button" className="view-toggle view-toggle--bar" onClick={onToggleView} aria-pressed={view === 'simple'}>
@@ -99,14 +82,6 @@ export function TopBar({ mode, onToggleTheme, view, onToggleView, showSections =
 
       {menuOpen && (
         <nav id={menuId} className="topbar__menu glass" aria-label={t.menu}>
-          <div className="topbar__info">
-            <span className="topbar__info-place">
-              <PinIcon className="topbar__pin" /> {profile.location}
-            </span>
-            <span className="topbar__info-time">
-              <time>{time}</time> · {date}
-            </span>
-          </div>
           {showSections &&
             sections.map((s) => (
               <button key={s.id} type="button" onClick={() => goTo(s.id)}>

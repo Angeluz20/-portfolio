@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { profile as baseProfile, skillCategories, skills, type SkillCategory } from '../../data/portfolio'
 import { useContent, useT } from '../../i18n'
 import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
@@ -15,7 +15,7 @@ const whatsappUrl = `https://wa.me/${baseProfile.phone.replace(/\D/g, '')}`
 
 export function SimpleView({ onContact }: SimpleViewProps) {
   const t = useT()
-  const { profile, ndaNote, skillAreas, story, featuredRepos } = useContent()
+  const { profile, aboutSummary, ndaNote, skillAreas, story, featuredRepos } = useContent()
   const groups = useMemo(
     () =>
       skillCategories
@@ -23,6 +23,15 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         .map((c) => ({ category: c, items: skills.filter((s) => s.category === c) })),
     [],
   )
+
+  const [showCta, setShowCta] = useState(false)
+  useEffect(() => {
+    const hero = document.getElementById('inicio')
+    if (!hero) return
+    const observer = new IntersectionObserver(([entry]) => setShowCta(!(entry?.isIntersecting ?? true)), { threshold: 0.1 })
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
 
   const origin = story[0]
   const experience = story[1]
@@ -39,6 +48,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <p className="simple__role">{profile.role}</p>
             <p className="simple__where">{profile.location}</p>
           </div>
+          <p className="simple__tagline">{profile.tagline}</p>
           <p className="simple__bio">{profile.bio}</p>
           <div className="simple__actions">
             <button type="button" className="btn btn--primary" onClick={onContact}>
@@ -59,28 +69,20 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="sobre" className="simple__section" aria-labelledby="sobre-t">
           <h2 id="sobre-t" className="simple__title">{t.simple.aboutTitle}</h2>
-          <div className="simple__grid simple__grid--two">
-          {origin && (
-            <article className="simple__card glass">
-              <h3>{origin.title}</h3>
-              <p>{origin.text}</p>
-              {origin.facts && (
+          <article className="simple__card glass simple__about">
+            <div className="simple__about-text">
+              <h3>{aboutSummary.title}</h3>
+              <p>{aboutSummary.text}</p>
+              {origin?.facts && (
                 <ul className="story__facts">
                   {origin.facts.map((fact) => (
                     <li key={fact}>{fact}</li>
                   ))}
                 </ul>
               )}
-            </article>
-          )}
-          {experience && (
-            <article className="simple__card glass">
-              <h3>{experience.title}</h3>
-              <p>{experience.text}</p>
-              {experience.timeline && <Timeline items={experience.timeline} />}
-            </article>
-          )}
-          </div>
+            </div>
+            {experience?.timeline && <Timeline items={experience.timeline} />}
+          </article>
           <h3 className="simple__subtitle">{story[2]?.title}</h3>
           <p className="simple__lead">{ndaNote}</p>
           <ExperienceStory />
@@ -139,6 +141,10 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             </div>
           </article>
         </section>
+
+        <button type="button" className="simple__cta btn btn--primary" data-show={showCta} onClick={onContact} tabIndex={showCta ? 0 : -1}>
+          <MailIcon /> {t.about.talk}
+        </button>
 
         <footer className="simple__foot">
           <div className="simple__foot-main">

@@ -1,7 +1,9 @@
 import {
+  experienceResults as ptResults,
   experienceStories as ptStories,
   featuredRepos as ptRepos,
   milestones as baseMilestones,
+  aboutSummary as ptSummary,
   ndaNote as ptNda,
   profile as baseProfile,
   sections as ptSections,
@@ -17,10 +19,12 @@ import { en } from './content.en'
 import type { Lang } from './store'
 
 export interface Content {
-  profile: Omit<typeof baseProfile, 'role' | 'scope' | 'location' | 'education' | 'bio' | 'cv'> & { role: string; scope: string; location: string; education: string; bio: string; cv: string }
+  profile: Omit<typeof baseProfile, 'role' | 'scope' | 'location' | 'education' | 'bio' | 'tagline' | 'cv'> & { role: string; scope: string; location: string; education: string; bio: string; tagline: string; cv: string }
   story: StoryStep[]
+  aboutSummary: { title: string; text: string }
   ndaNote: string
   experienceStories: Record<MilestoneId, string[]>
+  experienceResults: Record<MilestoneId, string>
   milestones: Milestone[]
   skillAreas: Record<SkillCategory, { title: string; text: string }>
   featuredRepos: FeaturedRepo[]
@@ -30,8 +34,10 @@ export interface Content {
 const pt: Content = {
   profile: baseProfile,
   story: ptStory,
+  aboutSummary: ptSummary,
   ndaNote: ptNda,
   experienceStories: ptStories,
+  experienceResults: ptResults,
   milestones: baseMilestones,
   skillAreas: ptAreas,
   featuredRepos: ptRepos,
@@ -41,8 +47,10 @@ const pt: Content = {
 const english: Content = {
   profile: { ...baseProfile, ...en.profile },
   story: en.story,
+  aboutSummary: en.aboutSummary,
   ndaNote: en.ndaNote,
   experienceStories: en.experienceStories,
+  experienceResults: en.experienceResults,
   milestones: baseMilestones.map((m) => ({ ...m, ...en.milestones[m.id] })),
   skillAreas: en.skillAreas,
   featuredRepos: ptRepos.map((r) => ({ ...r, ...en.repos[r.name] })),

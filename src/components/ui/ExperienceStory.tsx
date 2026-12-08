@@ -1,10 +1,9 @@
 import { storyOrder } from '../../data/portfolio'
 import { useContent, useT } from '../../i18n'
-import { TechIcon } from './TechIcon'
 
 export function ExperienceStory() {
   const t = useT()
-  const { experienceStories, milestones } = useContent()
+  const { experienceStories, experienceResults, milestones } = useContent()
   const chapters = storyOrder.flatMap((id) => {
     const milestone = milestones.find((m) => m.id === id)
     return milestone ? [{ milestone, paragraphs: experienceStories[id] }] : []
@@ -21,14 +20,10 @@ export function ExperienceStory() {
             {paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            <ul className="hbubble__tags">
-              {m.stack.map((t) => (
-                <li key={t}>
-                  <TechIcon name={t} size={14} />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <p className="tale__result">
+              <strong>{t.about.result}:</strong> {experienceResults[m.id]}
+            </p>
+            <p className="tale__stack">{m.stack.join(' · ')}</p>
           </div>
         </li>
       ))}

@@ -44,7 +44,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/est%C3%AAv%C3%A3o-a-11268910b',
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
-  bio: 'Desenvolvedor Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas. Na Venturus desde 2024, hoje atuo num assistente de IA por voz.',
+  tagline: 'Apps e backends confiáveis, da TV ao servidor, mesmo offline.',
+  bio: 'Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas. Na Venturus desde 2024, hoje em um assistente de IA por voz.',
 } as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
@@ -62,13 +63,14 @@ export interface FeaturedRepo {
   description: string
   language: string | null
   updated: string
+  demo?: string
 }
 
 export const featuredRepos: FeaturedRepo[] = [
-  { name: 'TaskPlus', description: 'Board de tarefas feito com Next.js e Firebase.', language: 'TypeScript', updated: 'nov. de 2023' },
-  { name: 'Ignite-teams', description: 'App mobile (React Native) da trilha Ignite, da Rocketseat.', language: 'TypeScript', updated: 'jun. de 2023' },
-  { name: 'CompassFlix', description: 'Projeto de filmes desenvolvido em equipe na Compass.', language: null, updated: 'set. de 2022' },
-  { name: 'love-timeline', description: 'Linha do tempo dos momentos especiais de um casal.', language: 'TypeScript', updated: 'nov. de 2025' },
+  { name: 'TaskPlus', description: 'Board de tarefas com Next.js e Firebase.', language: 'TypeScript', updated: 'nov. de 2023' },
+  { name: 'Ignite-teams', description: 'App React Native da trilha Ignite (Rocketseat).', language: 'TypeScript', updated: 'jun. de 2023' },
+  { name: 'CompassFlix', description: 'Projeto de filmes feito em equipe na Compass.', language: null, updated: 'set. de 2022' },
+  { name: 'love-timeline', description: 'Linha do tempo dos momentos de um casal.', language: 'TypeScript', updated: 'nov. de 2025', demo: 'https://angeluz20.github.io/love-timeline/' },
 ]
 
 export const repoUrl = (name: string) => `${profile.github}/${name}`
@@ -83,11 +85,11 @@ export const repoPosters: Record<string, string> = {
 }
 
 export const skillAreas: Record<SkillCategory, { title: string; text: string }> = {
-  Frontend: { title: 'Interfaces web', text: 'Aplicações web rápidas, acessíveis e bem organizadas.' },
-  Backend: { title: 'APIs e integrações', text: 'Serviços e webhooks resilientes, prontos para produção.' },
-  Mobile: { title: 'Apps Android e multiplataforma', text: 'Do app nativo ao React Native, incluindo Smart TV.' },
-  Dados: { title: 'Bancos de dados', text: 'Modelagem, consultas e persistência confiáveis.' },
-  DevOps: { title: 'Entrega e infraestrutura', text: 'Containers, pipelines e ambientes Linux.' },
+  Frontend: { title: 'Interfaces web', text: 'Web rápida, acessível e organizada.' },
+  Backend: { title: 'APIs e integrações', text: 'Serviços e webhooks resilientes.' },
+  Mobile: { title: 'Apps Android e multiplataforma', text: 'Do nativo ao React Native, incluindo Smart TV.' },
+  Dados: { title: 'Bancos de dados', text: 'Modelagem, consultas e persistência.' },
+  DevOps: { title: 'Entrega e infraestrutura', text: 'Containers, pipelines e Linux.' },
   IA: { title: 'Inteligência artificial', text: 'Assistentes por voz com LLMs, fala e linguagem natural.' },
 }
 
@@ -295,36 +297,36 @@ export const story: StoryStep[] = [
   {
     id: 'inicio',
     label: 'Origem',
-    zulegna: 'Prazer! Eu sou o Zulegna, guia desta ilha. Vou contar como o Estêvão chegou até aqui.',
+    zulegna: 'Prazer! Sou o Zulegna, guia da ilha. Vou contar como o Estêvão chegou aqui.',
     title: 'Como tudo começou',
-    text: 'Comecei na área por influência do meu irmão. O apoio dele despertou em mim a paixão por criar coisas e resolver problemas, e por isso tudo o que faço é com muito cuidado, atenção e qualidade.',
+    text: 'Comecei seguindo os passos de quem eu mais admirava. Esse apoio de perto acendeu a paixão por criar e resolver problemas, e por isso faço tudo com cuidado e qualidade.',
     facts: ['Ciência da Computação · UNINORTE', 'Web, Mobile, Smart TV & Sistemas'],
   },
   {
     id: 'meio',
     label: 'Trajetória',
-    zulegna: 'Cada etapa dessa caminhada trouxe uma habilidade nova. Vem ver!',
+    zulegna: 'Cada etapa trouxe uma habilidade nova.',
     title: 'Minha trajetória',
-    text: 'Entrego software de ponta a ponta: da interface na TV e no celular até o backend que sustenta tudo.',
+    text: 'Software de ponta a ponta: da interface na TV e no celular ao backend.',
     timeline: [
       {
         period: '2020 – 2024',
         title: 'Graduação em Ciência da Computação',
         place: 'UNINORTE · Manaus',
-        text: 'Formação em desenvolvimento de software e sistemas, que me levou ao primeiro emprego na área.',
+        text: 'Base em software e sistemas, que levou ao primeiro emprego na área.',
       },
       {
         period: '2024 – hoje',
         title: 'Desenvolvedor Full Stack',
         place: 'Venturus — Centro de Inovação Tecnológica',
-        text: 'Web, Mobile, Smart TV e sistemas embarcados: de interfaces de tela grande a backends de estoque e automação, com foco em qualidade e confiabilidade.',
+        text: 'Web, Mobile, Smart TV e embarcados: de interfaces de tela grande a backends de estoque e automação.',
         tags: ['Kotlin/Android', 'Jetpack Compose', 'React Native', 'React', 'NestJS'],
       },
       {
         period: '2026 – hoje',
         title: 'Assistente de IA por voz (TV + smartphone)',
         place: 'Venturus — projeto atual',
-        text: 'Integração entre TV e celular usando modelos de linguagem, reconhecimento de fala e síntese de voz.',
+        text: 'Integração entre TV e celular com LLMs, reconhecimento de fala e síntese de voz.',
         tags: ['LLMs / NLP', 'STT / TTS'],
       },
     ],
@@ -332,43 +334,56 @@ export const story: StoryStep[] = [
   {
     id: 'experiencias',
     label: 'Histórias',
-    zulegna: 'Os projetos são sigilosos, então eu conto só o que pode ser contado.',
+    zulegna: 'Os projetos são sigilosos, conto só o que pode ser contado.',
     title: 'O que já vivi na prática',
-    text: 'Experiências reais, sob NDA: conto o problema, as decisões técnicas e as tecnologias, sem dados dos clientes.',
+    text: 'Projetos sob NDA: conto o problema, as decisões e as tecnologias.',
   },
   {
     id: 'fim',
     label: 'Convite',
-    zulegna: 'Agora é com você: que tal construir algo junto com o Estêvão?',
+    zulegna: 'Sua vez: vamos construir algo juntos?',
     title: 'Vamos construir juntos',
-    text: 'Explore a ilha: cada objeto representa uma área em que atuo, em versão resumida. Se alguma faz sentido para o seu time, vamos conversar.',
+    text: 'Explore a ilha: cada objeto é uma área em que atuo. Se faz sentido para o seu time, vamos conversar.',
   },
 ]
 
-export const ndaNote =
-  'Experiências reais, sob NDA: conto o problema, as decisões técnicas e as tecnologias, sem dados dos clientes.'
+export const aboutSummary = {
+  title: 'Minha trajetória',
+  text: 'Comecei seguindo os passos de quem eu admirava e hoje entrego software de ponta a ponta, da interface na TV ao backend.',
+}
+
+export const ndaNote = 'Projetos sob NDA: conto o problema, as decisões e as tecnologias.'
 
 export const experienceStories: Record<MilestoneId, string[]> = {
   stock: [
-    'O saldo do sistema divergia do estoque físico por causa das conferências manuais.',
-    'Construí uma API central com o histórico de movimentos, um painel web de gestão e um app mobile para o inventário. O saldo ficou confiável e o deploy, automatizado com CI/CD.',
+    'O saldo do sistema divergia do estoque físico por causa de conferências manuais.',
+    'Criei uma API central com histórico de movimentos, painel web de gestão e app mobile de inventário, com deploy automatizado via CI/CD.',
   ],
   gateway: [
-    'Integrações precisam continuar confiáveis mesmo quando um destino sai do ar.',
-    'Usei uma fila por destino, com retry e backoff, e chaves de idempotência para nunca duplicar um envio. Logs e métricas mostram o que foi entregue e o que falhou.',
+    'Integrações precisam resistir a destinos fora do ar.',
+    'Fila por destino com retry e backoff, e chaves de idempotência contra envios duplicados. Logs e métricas mostram o que foi entregue e o que falhou.',
   ],
   mobile: [
-    'Um app não pode parar por falta de rede.',
-    'O banco local virou a base da interface e a rede, só sincronização: as operações pendentes seguem em lote quando a conexão volta.',
+    'Um app não pode parar sem rede.',
+    'O banco local virou a base da interface; a rede só sincroniza, em lote, quando volta.',
   ],
   tv: [
     'Interface de toque funciona mal com controle remoto.',
-    'Fiz a navegação por foco com D-pad, layout adaptativo e cache para manter as telas rápidas em aparelhos modestos.',
+    'Navegação por foco com D-pad, layout adaptativo e cache para telas rápidas em aparelhos modestos.',
+    'Criei também um mecanismo próprio de rolagem para textos longos com o controle remoto, que não tem biblioteca pronta.',
   ],
   assistant: [
-    'Hoje exploro como voz e IA deixam os produtos mais simples.',
-    'A IA roda no próprio aparelho Android: fala, linguagem e síntese otimizadas para pouca memória e CPU, integrando TV e smartphone.',
+    'Exploro como voz e IA simplificam produtos.',
+    'A IA roda no próprio aparelho Android, com fala, linguagem e síntese otimizadas para pouca memória e CPU, integrando TV e smartphone.',
   ],
+}
+
+export const experienceResults: Record<MilestoneId, string> = {
+  stock: 'Saldo confiável e inventário direto pelo celular.',
+  gateway: 'Integrações que se recuperam sozinhas, sem perder nem duplicar entregas.',
+  mobile: 'Funciona offline, com menos chamadas e menos bateria.',
+  tv: 'Foco sempre visível, textos longos navegáveis e telas leves.',
+  assistant: 'Voz como interface principal, rodando no aparelho.',
 }
 
 export const storyOrder: MilestoneId[] = ['stock', 'gateway', 'mobile', 'tv', 'assistant']

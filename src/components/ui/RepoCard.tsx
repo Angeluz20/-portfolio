@@ -19,14 +19,16 @@ export function RepoCard({ repo }: RepoCardProps) {
   const t = useT()
   const cover = repoPosters[repo.name]
   return (
-    <a className="repo" data-featured="true" href={repoUrl(repo.name)} target="_blank" rel="noreferrer noopener">
-      {cover && <img className="repo__poster" src={cover} alt={t.repos.coverAlt(repo.name)} width={800} height={500} loading="lazy" decoding="async" />}
-      <span className="repo__top">
-        <GithubIcon />
-        <strong className="repo__name">{repo.name}</strong>
-        <ExternalIcon className="repo__ext" />
-      </span>
-      <span className="repo__desc">{repo.description}</span>
+    <div className="repo" data-featured="true">
+      <a className="repo__main" href={repoUrl(repo.name)} target="_blank" rel="noreferrer noopener">
+        {cover && <img className="repo__poster" src={cover} alt={t.repos.coverAlt(repo.name)} width={800} height={500} loading="lazy" decoding="async" />}
+        <span className="repo__top">
+          <GithubIcon />
+          <strong className="repo__name">{repo.name}</strong>
+          <ExternalIcon className="repo__ext" />
+        </span>
+        <span className="repo__desc">{repo.description}</span>
+      </a>
       <span className="repo__meta">
         {repo.language && (
           <span className="repo__lang">
@@ -36,6 +38,11 @@ export function RepoCard({ repo }: RepoCardProps) {
         )}
         <span>{t.repos.updated(repo.updated)}</span>
       </span>
-    </a>
+      {repo.demo && (
+        <a className="repo__demo" href={repo.demo} target="_blank" rel="noreferrer noopener">
+          {t.repos.demo} <ExternalIcon />
+        </a>
+      )}
+    </div>
   )
 }

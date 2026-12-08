@@ -22,7 +22,7 @@ export function CameraRig({ phase, resetNonce }: CameraRigProps) {
   useEffect(() => {
     const portrait = size.width / size.height < 0.85
     goalTarget.current.copy(OVERVIEW_TARGET)
-    goalPosition.current.copy(OVERVIEW_POSITION).multiplyScalar(portrait ? 1.75 : 1)
+    goalPosition.current.copy(OVERVIEW_POSITION).multiplyScalar(portrait ? 1.75 : 0.68)
     animating.current = true
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

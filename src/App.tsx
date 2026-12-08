@@ -33,7 +33,7 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [started, setStarted] = useState(false)
-  const [phase, setPhase] = useState<'intro' | 'docking' | 'island'>('intro')
+  const [phase, setPhase] = useState<'intro' | 'docking' | 'island'>('island')
   const phaseTimer = useRef<number>(0)
   const [islandReady, setIslandReady] = useState(false)
   const onIslandReady = useCallback(() => setIslandReady(true), [])
@@ -95,7 +95,7 @@ export default function App() {
   const fallback = <SceneFallback onProjects={openRepos} onAbout={toggleAbout} onContact={openContact} />
 
   return (
-    <div className="app" data-theme={mode}>
+    <div className="app" data-theme={mode} data-view={view}>
       <div className="sky sky--day" aria-hidden="true" />
       <div className="sky sky--night" aria-hidden="true" />
 
