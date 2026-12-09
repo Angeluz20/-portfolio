@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { getConsent, setConsent } from '../../analytics'
+import { ANALYTICS_ENABLED, getConsent, setConsent } from '../../analytics'
 import { useT } from '../../i18n'
 
 export function ConsentBanner() {
   const t = useT()
-  const [visible, setVisible] = useState(() => getConsent() === null)
+  const [visible, setVisible] = useState(() => ANALYTICS_ENABLED && getConsent() === null)
   if (!visible) return null
 
   const choose = (value: 'granted' | 'denied') => {

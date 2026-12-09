@@ -1,6 +1,8 @@
 const MEASUREMENT_ID = 'G-9L6V00LWEC'
 const STORAGE_KEY = 'portfolio-consent'
 
+export const ANALYTICS_ENABLED = false
+
 type Consent = 'granted' | 'denied' | null
 
 declare global {
@@ -58,7 +60,7 @@ function onClick(event: MouseEvent) {
 }
 
 export function loadAnalytics() {
-  if (loaded || getConsent() !== 'granted') return
+  if (!ANALYTICS_ENABLED || loaded || getConsent() !== 'granted') return
   loaded = true
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() {
