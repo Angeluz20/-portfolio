@@ -12,6 +12,11 @@ interface ContactModalProps {
 type CopyKey = 'email' | 'phone'
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error'
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const COOLDOWN_MS = 30_000
+const MAX_SENDS = 3
+const MIN_FILL_MS = 3_000
+
 const whatsappBase = `https://wa.me/${profile.phone.replace(/\D/g, '')}`
 
 async function copyText(text: string): Promise<boolean> {
@@ -42,6 +47,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   const timer = useRef<number>(0)
   const [composing, setComposing] = useState(false)
   const [status, setStatus] = useState<SendStatus>('idle')
+  const openedAt = useRef(0)
+  const sends = useRef<number[]>([])
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -52,10 +59,22 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     const from = String(data.get('email') ?? '').trim()
     const message = String(data.get('message') ?? '').trim()
     if (!name || !from || !message) return
+    if (name.length > 80 || from.length > 120 || message.length > 1500 || message.length < 5 || !EMAIL_PATTERN.test(from)) {
+      setStatus('error')
+      return
+    }
+    const now = Date.now()
+    const recent = sends.current.filter((time) => now - time < 3_600_000)
+    const last = recent[recent.length - 1] ?? 0
+    if (now - openedAt.current < MIN_FILL_MS || recent.length >= MAX_SENDS || now - last < COOLDOWN_MS) {
+      setStatus('error')
+      return
+    }
 
     if (!profile.formEndpoint) {
       const subject = encodeURIComponent(t.contact.subject(name))
       const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`)
+      sends.current = [...recent, now]
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
       setStatus('sent')
       return
@@ -69,6 +88,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
         body: JSON.stringify({ name, email: from, message, _subject: t.contact.subject(name) }),
       })
       if (!response.ok) throw new Error(String(response.status))
+      sends.current = [...recent, now]
       setStatus('sent')
       form.reset()
     } catch {
@@ -79,7 +99,10 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   useEscape(open, onClose)
 
   useEffect(() => {
-    if (open) closeRef.current?.focus()
+    if (open) {
+      openedAt.current = Date.now()
+      closeRef.current?.focus()
+    }
   }, [open])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
