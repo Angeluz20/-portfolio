@@ -107,7 +107,6 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             ))}
             <article className="simple__card glass">
               <h3>{t.simple.certsTitle}</h3>
-              <p>{t.simple.certsText}</p>
               <ul className="pills">
                 {certifications.map((cert) => (
                   <li key={cert.url}>
