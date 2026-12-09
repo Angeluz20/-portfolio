@@ -1,7 +1,7 @@
 const MEASUREMENT_ID = 'G-9L6V00LWEC'
 const STORAGE_KEY = 'portfolio-consent'
 
-export const ANALYTICS_ENABLED = false
+export const ANALYTICS_ENABLED = true
 
 type Consent = 'granted' | 'denied' | null
 
