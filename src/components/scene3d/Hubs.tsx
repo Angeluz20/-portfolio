@@ -57,7 +57,7 @@ function Hub({ angle, label, sub, color, onActivate, extra, children }: HubProps
 
   return (
     <group position={[Math.sin(a) * RING_RADIUS, 0, Math.cos(a) * RING_RADIUS]} rotation={[0, FACING, 0]} scale={HUB_SCALE}>
-      <Gem color={C.white} opacity={0.88} position={[0, 0.1, 0]} rotation={[0, Math.PI / 6, 0]}>
+      <Gem color="#e6d2ae" opacity={0.95} position={[0, 0.1, 0]} rotation={[0, Math.PI / 6, 0]}>
         <cylinderGeometry args={[1.25, 1.35, 0.2, 6]} />
       </Gem>
       <Gem color={color} opacity={0.95} edges={false} position={[0, 0.215, 0]} rotation={[0, Math.PI / 6, 0]}>

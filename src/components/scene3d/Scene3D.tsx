@@ -6,12 +6,11 @@ import type { ThemeMode } from '../../data/portfolio'
 import { CameraRig, OVERVIEW_POSITION } from './CameraRig'
 import { Clouds } from './Clouds'
 import { ISLAND_SCALE } from './constants'
-import { Island } from './Island'
+import { Archipelago } from './Archipelago'
 import { Lighting } from './Lighting'
 import { Hubs } from './Hubs'
 import { Gollum3D } from './Gollum3D'
 import { Zulegna3D } from './Zulegna3D'
-import { OrbitRing } from './OrbitRing'
 import { LOW_POWER } from './perf'
 
 const DROP_SECONDS = 2.2
@@ -105,15 +104,11 @@ export default function Scene3D({ mode, resetNonce, onFound, phase, skillsOpen, 
 
       <Entrance
         play={phase === 'island'}
-        orbit={
-        <group scale={ISLAND_SCALE}>
-          <OrbitRing />
-        </group>
-        }
+        orbit={null}
       >
       <group scale={ISLAND_SCALE}>
       <Float speed={1.1} rotationIntensity={0} floatIntensity={0.5} floatingRange={[-0.05, 0.05]}>
-        <Island />
+        <Archipelago />
         <Zulegna3D />
         <Gollum3D onFound={onFound} />
         <Hubs skillsOpen={skillsOpen} onAbout={onAbout} onSkills={onSkills} onProjects={onProjects} onContact={onContact} />

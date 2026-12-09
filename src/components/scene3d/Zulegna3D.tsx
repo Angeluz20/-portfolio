@@ -2,10 +2,10 @@ import { useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { MathUtils, Vector3, type Group } from 'three'
 import { C, Solid } from './glass'
+import { nearestWalkable } from './layout'
 
 const SPEED = 1.9
 const STOP_DISTANCE = 0.55
-const LIMIT = 5.0
 
 export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
   const root = useRef<Group>(null)
@@ -14,7 +14,7 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
   const armL = useRef<Group>(null)
   const armR = useRef<Group>(null)
   const body = useRef<Group>(null)
-  const target = useRef(new Vector3(0.9, 0, 1.4))
+  const target = useRef(new Vector3(3.4, 0, 0.6))
   const swing = useRef(0)
 
   useFrame((state, delta) => {
@@ -58,12 +58,8 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
 
   const aim = (event: ThreeEvent<PointerEvent | MouseEvent>) => {
     const local = event.object.worldToLocal(event.point.clone())
-    const radius = Math.hypot(local.x, local.z)
-    if (radius > LIMIT) {
-      local.x = (local.x / radius) * LIMIT
-      local.z = (local.z / radius) * LIMIT
-    }
-    target.current.set(local.x, 0, local.z)
+    const spot = nearestWalkable({ x: local.x, z: local.z })
+    target.current.set(spot.x, 0, spot.z)
   }
 
   return (
@@ -84,7 +80,7 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
       </mesh>
       )}
 
-      <group ref={root} position={showcase ? [0, 0, 0] : [0.9, 0, 1.4]}>
+      <group ref={root} position={showcase ? [0, 0, 0] : [3.4, 0, 0.6]}>
         <group ref={body}>
           <group position={[-0.07, 0.26, 0]} ref={legL}>
             <Solid color="#7b5a3a" position={[0, -0.12, 0]}>

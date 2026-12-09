@@ -11,11 +11,11 @@ interface Spot {
 
 const SPOTS: Spot[] = [
   { angle: 52, radius: 4.9 },
-  { angle: 125, radius: 4.8 },
-  { angle: 160, radius: 4.9 },
-  { angle: 235, radius: 5.0 },
-  { angle: 312, radius: 4.95 },
-  { angle: 200, radius: 0.55 },
+  { angle: 118, radius: 4.8 },
+  { angle: 232, radius: 4.8 },
+  { angle: 298, radius: 4.8 },
+  { angle: 322, radius: 4.8 },
+  { angle: 85, radius: 3.6 },
 ]
 
 type Phase = 'wait' | 'rise' | 'peek' | 'hide' | 'caught'
