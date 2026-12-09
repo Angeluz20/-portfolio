@@ -3399,3 +3399,8 @@ html { scroll-behavior: smooth; }
 .label3d[data-hovered='true'] { transform: translateY(-8px) scale(1.04); }
 .label3d[data-hovered='true'] .label3d__sub { max-height: 20px; opacity: 1; }
 @media (max-width: 700px) { .label3d { padding: 5px 12px; } .label3d strong { font-size: 12px; } }
+
+.simple__name, .abt__id strong { font-family: 'Sora Variable', 'Geist Variable', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.04em; }
+.simple__name { font-size: clamp(42px, 5vw, 72px); line-height: 1.05; }
+.abt__id strong { font-size: 25px; line-height: 1.1; }
+@media (max-width: 900px) { .simple__hero .simple__name { font-size: 34px; letter-spacing: -0.04em; } .abt__id strong { font-size: 22px; } }
