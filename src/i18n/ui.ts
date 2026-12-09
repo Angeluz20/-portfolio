@@ -114,6 +114,12 @@ const pt = {
     gollum1: 'Você achou o Gollum! "Meu precioso..."',
     gollumN: (n: number) => `Gollum encontrado de novo! (${n}x)`,
   },
+  consent: {
+    title: 'Privacidade',
+    text: 'Uso cookies de análise (Google Analytics) para contar visitas. Pode recusar.',
+    accept: 'Aceitar',
+    decline: 'Recusar',
+  },
   categories: { Todas: 'Todas', Frontend: 'Frontend', Backend: 'Backend', Mobile: 'Mobile', Dados: 'Dados', DevOps: 'DevOps', IA: 'IA' } as Record<string, string>,
 }
 
@@ -232,6 +238,12 @@ const en: Ui = {
     loadingIsland: 'Loading island…',
     gollum1: 'You found Gollum! "My precious..."',
     gollumN: (n: number) => `Gollum found again! (${n}x)`,
+  },
+  consent: {
+    title: 'Privacy',
+    text: 'I use analytics cookies (Google Analytics) to count visits. You can decline.',
+    accept: 'Accept',
+    decline: 'Decline',
   },
   categories: { Todas: 'All', Frontend: 'Frontend', Backend: 'Backend', Mobile: 'Mobile', Dados: 'Data', DevOps: 'DevOps', IA: 'AI' },
 }

@@ -9,6 +9,7 @@ import { SceneFallback } from './components/scene3d/SceneFallback'
 import { isWebGLAvailable } from './components/scene3d/webgl'
 import { ReposModal } from './components/ui/ReposModal'
 import { ContactModal } from './components/ui/ContactModal'
+import { ConsentBanner } from './components/ui/ConsentBanner'
 import { Dock } from './components/ui/Dock'
 import { AboutBubble } from './components/ui/AboutBubble'
 import { SimpleView } from './components/ui/SimpleView'
@@ -169,6 +170,7 @@ export default function App() {
         {toast}
       </p>
 
+      <ConsentBanner />
       <ContactModal open={contactOpen} onClose={closeContact} />
       <ReposModal open={reposOpen} onClose={closeRepos} />
     </div>

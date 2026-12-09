@@ -3344,3 +3344,8 @@ html { scroll-behavior: smooth; }
 .label3d__sub, [data-theme='night'] .label3d__sub { color: #5f6272; }
 .abt__photo { object-position: 50% 38%; background: #fbf8f2; }
 .simple__photo { object-position: 50% 38%; background: #fbf8f2; }
+
+.consent { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(560px, calc(100% - 24px)); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px 12px 18px; border-radius: 18px; background: var(--glass-bg-solid); border: 1px solid var(--line-strong); color: var(--text); font-size: 13px; line-height: 1.4; }
+.consent p { margin: 0; }
+.consent__actions { display: flex; gap: 8px; flex: none; }
+@media (max-width: 600px) { .consent { flex-direction: column; align-items: stretch; bottom: calc(76px + env(safe-area-inset-bottom)); } .consent__actions { justify-content: flex-end; } }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { track } from '../../analytics'
 import { profile } from '../../data/portfolio'
 import { useContent, useT } from '../../i18n'
 import { useEscape } from '../../hooks/useEscape'
@@ -89,6 +90,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       })
       if (!response.ok) throw new Error(String(response.status))
       sends.current = [...recent, now]
+      track('form_sent')
       setStatus('sent')
       form.reset()
     } catch {
