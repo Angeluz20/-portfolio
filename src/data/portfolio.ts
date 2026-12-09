@@ -44,8 +44,7 @@ export const profile = {
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
   avatar: `${import.meta.env.BASE_URL}estevao-aquarela.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
-  tagline: 'Apps e backends confiáveis, da TV ao servidor, mesmo offline.',
-  bio: 'Full Stack em Android, Smart TV e sistemas. Na área desde 2024.',
+  bio: 'Smart TV, web e mobile',
 } as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
@@ -352,7 +351,7 @@ export const story: StoryStep[] = [
 
 export const aboutSummary = {
   title: 'Minha trajetória',
-  text: 'Comecei seguindo quem eu admirava. Hoje entrego software da TV ao backend, com IA como parceira.',
+  text: 'Comecei me inspirando em quem eu admirava. Hoje, desenvolvo soluções digitais práticas e confiáveis, com postura proativa, código limpo, trabalho em equipe e entregas consistentes em produção.',
 }
 
 export const ndaNote = 'Projetos sob NDA: problema, solução e tecnologias.'

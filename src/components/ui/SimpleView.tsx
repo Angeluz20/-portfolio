@@ -48,7 +48,6 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <p className="simple__role">{profile.role}</p>
             <p className="simple__where">{profile.location}</p>
           </div>
-          <p className="simple__tagline">{profile.tagline}</p>
           <p className="simple__bio">{profile.bio}</p>
           <div className="simple__actions">
             <button type="button" className="btn btn--primary" onClick={onContact}>

@@ -58,7 +58,7 @@ const story: StoryStep[] = [
 
 const aboutSummary = {
   title: 'My journey',
-  text: 'I started by following someone I admired. Today I deliver software from the TV to the backend, with AI as a partner.',
+  text: 'I started out inspired by someone I admired. Today, I build practical, reliable digital solutions, with a proactive attitude, clean code, teamwork and consistent delivery in production.',
 }
 
 const experienceStories: Record<MilestoneId, string[]> = {
@@ -124,8 +124,7 @@ export const en = {
     cv: `${import.meta.env.BASE_URL}resume-estevao-angeluz.pdf`,
     location: 'Manaus / AM, Brazil',
     education: 'Computer Science · UNINORTE (2020–2024)',
-    tagline: 'Reliable apps and backends, from the TV to the server, even offline.',
-    bio: 'Full Stack in Android, Smart TV and systems. In the field since 2024.',
+    bio: 'Smart TV, web and mobile',
   },
   story,
   aboutSummary,

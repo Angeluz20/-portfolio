@@ -73,7 +73,8 @@ const pt = {
     closeAria: 'Fechar repositórios',
     coverAlt: (name: string) => `Capa do projeto ${name}`,
     updated: (when: string) => `Atualizado em ${when}`,
-    demo: 'Ver demo ao vivo',
+    demo: 'Demo ao vivo',
+    code: 'Código',
   },
   contact: {
     title: 'Vamos conversar?',
@@ -199,6 +200,7 @@ const en: Ui = {
     coverAlt: (name: string) => `Cover of the ${name} project`,
     updated: (when: string) => `Updated ${when}`,
     demo: 'Live demo',
+    code: 'Code',
   },
   contact: {
     title: 'Shall we talk?',
