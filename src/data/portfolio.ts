@@ -301,7 +301,7 @@ export const story: StoryStep[] = [
     label: 'Origem',
     zulegna: 'Prazer! Sou o Zulegna, guia da ilha. Vou contar como o Estêvão chegou aqui.',
     title: 'Como tudo começou',
-    text: 'Comecei seguindo quem eu admirava. Hoje faço tudo com cuidado e qualidade.',
+    text: 'Comecei me inspirando em quem eu admirava. Hoje, desenvolvo soluções digitais práticas e confiáveis, com postura proativa, código limpo, trabalho em equipe e entregas consistentes em produção.',
     facts: ['Ciência da Computação · UNINORTE', 'Web, Mobile, Smart TV & Sistemas'],
   },
   {

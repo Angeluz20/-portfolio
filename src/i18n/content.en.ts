@@ -8,7 +8,7 @@ const story: StoryStep[] = [
     label: 'Origin',
     zulegna: "Nice to meet you! I'm Zulegna, the island guide. Let me tell you how Estêvão got here.",
     title: 'How it began',
-    text: 'I started by following someone I admired. Today I do everything with care and quality.',
+    text: 'I started out inspired by someone I admired. Today, I build practical, reliable digital solutions, with a proactive attitude, clean code, teamwork and consistent delivery in production.',
     facts: ['Computer Science · UNINORTE', 'Web, Mobile, Smart TV & Systems'],
   },
   {
