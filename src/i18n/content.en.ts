@@ -9,7 +9,6 @@ const story: StoryStep[] = [
     zulegna: "Nice to meet you! I'm Zulegna, the island guide. Let me tell you how Estêvão got here.",
     title: 'How it began',
     text: 'I started out inspired by someone I admired. Today, I build practical, reliable digital solutions, with a proactive attitude, clean code, teamwork and consistent delivery in production.',
-    facts: ['Computer Science · UNINORTE', 'Web, Mobile, Smart TV & Systems'],
   },
   {
     id: 'meio',
@@ -124,7 +123,7 @@ export const en = {
     cv: `${import.meta.env.BASE_URL}resume-estevao-angeluz.pdf`,
     location: 'Manaus / AM, Brazil',
     education: 'Computer Science · UNINORTE (2020–2024)',
-    bio: 'Smart TV, web and mobile',
+    bio: 'Web, Mobile, Smart TV & Systems',
   },
   story,
   aboutSummary,

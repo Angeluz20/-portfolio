@@ -44,7 +44,7 @@ export const profile = {
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
   avatar: `${import.meta.env.BASE_URL}estevao-aquarela.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
-  bio: 'Smart TV, web e mobile',
+  bio: 'Web, Mobile, Smart TV & Sistemas',
 } as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
@@ -302,7 +302,6 @@ export const story: StoryStep[] = [
     zulegna: 'Prazer! Sou o Zulegna, guia da ilha. Vou contar como o Estêvão chegou aqui.',
     title: 'Como tudo começou',
     text: 'Comecei me inspirando em quem eu admirava. Hoje, desenvolvo soluções digitais práticas e confiáveis, com postura proativa, código limpo, trabalho em equipe e entregas consistentes em produção.',
-    facts: ['Ciência da Computação · UNINORTE', 'Web, Mobile, Smart TV & Sistemas'],
   },
   {
     id: 'meio',

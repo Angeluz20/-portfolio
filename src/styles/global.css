@@ -3383,3 +3383,19 @@ html { scroll-behavior: smooth; }
 .pcard__actions { padding: 14px 22px 22px; }
 .repos__list .pcard__body { padding: 16px 22px 4px; }
 .repos__list .pcard__actions { padding: 12px 22px 18px; }
+
+.label3d, [data-theme='night'] .label3d {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow: 0 8px 28px rgba(20, 24, 60, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  padding: 7px 16px;
+  transition: transform 0.35s var(--ease), background 0.3s;
+}
+.label3d strong { font-size: 13px; letter-spacing: 0.01em; }
+.label3d__sub { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s var(--ease), opacity 0.3s; }
+.label3d[data-hovered='true'] { transform: translateY(-8px) scale(1.04); }
+.label3d[data-hovered='true'] .label3d__sub { max-height: 20px; opacity: 1; }
+@media (max-width: 700px) { .label3d { padding: 5px 12px; } .label3d strong { font-size: 12px; } }

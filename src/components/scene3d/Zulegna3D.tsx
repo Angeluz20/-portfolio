@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { MathUtils, Vector3, type Group } from 'three'
+import { MathUtils, type Group } from 'three'
 import { C, Solid } from './glass'
-import { nearestWalkable } from './layout'
+import { nearestWalkable, planPath, type Point } from './layout'
 
 const SPEED = 1.9
 const STOP_DISTANCE = 0.55
@@ -14,7 +14,8 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
   const armL = useRef<Group>(null)
   const armR = useRef<Group>(null)
   const body = useRef<Group>(null)
-  const target = useRef(new Vector3(3.4, 0, 0.6))
+  const path = useRef<Point[]>([])
+  const lastAim = useRef<Point>({ x: 3.4, z: 0.6 })
   const swing = useRef(0)
 
   useFrame((state, delta) => {
@@ -29,13 +30,17 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
       if (armL.current) armL.current.rotation.x = Math.sin(t * 2) * 0.1
       return
     }
-    const dx = target.current.x - group.position.x
-    const dz = target.current.z - group.position.z
+    const waypoint = path.current[0]
+    const isLast = path.current.length === 1
+    const dx = (waypoint?.x ?? group.position.x) - group.position.x
+    const dz = (waypoint?.z ?? group.position.z) - group.position.z
     const distance = Math.hypot(dx, dz)
-    const walking = distance > STOP_DISTANCE
+    if (waypoint && !isLast && distance < 0.15) path.current.shift()
+    const walking = waypoint !== undefined && distance > (isLast ? STOP_DISTANCE : 0.15)
+    if (waypoint && isLast && !walking) path.current = []
 
     if (walking) {
-      const step = Math.min(distance - STOP_DISTANCE * 0.5, SPEED * delta)
+      const step = Math.min(Math.max(distance - (isLast ? STOP_DISTANCE * 0.5 : 0), 0.001), SPEED * delta)
       group.position.x += (dx / distance) * step
       group.position.z += (dz / distance) * step
       const yaw = Math.atan2(dx, dz)
@@ -59,7 +64,11 @@ export function Zulegna3D({ showcase = false }: { showcase?: boolean }) {
   const aim = (event: ThreeEvent<PointerEvent | MouseEvent>) => {
     const local = event.object.worldToLocal(event.point.clone())
     const spot = nearestWalkable({ x: local.x, z: local.z })
-    target.current.set(spot.x, 0, spot.z)
+    if (Math.hypot(spot.x - lastAim.current.x, spot.z - lastAim.current.z) < 0.25) return
+    lastAim.current = spot
+    const group = root.current
+    if (!group) return
+    path.current = planPath({ x: group.position.x, z: group.position.z }, spot)
   }
 
   return (
