@@ -44,8 +44,28 @@ export const profile = {
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
   avatar: `${import.meta.env.BASE_URL}estevao-aquarela.jpg`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
+  value: 'Entrego software de ponta a ponta, da interface na TV ao backend em produção.',
   bio: 'Web, Mobile, Smart TV & Sistemas',
 } as const
+
+export const certifications = [
+  {
+    name: 'AWS Cloud Quest: Cloud Practitioner',
+    url: 'https://www.credly.com/badges/660e7a2d-7c45-43a7-b99b-845d17d8b0cb/linked_in_profile',
+  },
+  {
+    name: 'AWS Partner: Cloud Economics Essentials',
+    url: 'https://www.credly.com/badges/90ee05a9-bf71-4d97-82b6-cea34513b0a1/linked_in_profile',
+  },
+  {
+    name: 'Anthropic: Claude Code in Action',
+    url: 'https://verify.skilljar.com/c/wwuawe56j4mb',
+  },
+  {
+    name: 'Anthropic: Introduction to Model Context Protocol',
+    url: 'https://verify.skilljar.com/c/fiozju3seu4f',
+  },
+] as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
   'Todas',

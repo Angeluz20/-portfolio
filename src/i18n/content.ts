@@ -19,7 +19,7 @@ import { en } from './content.en'
 import type { Lang } from './store'
 
 export interface Content {
-  profile: Omit<typeof baseProfile, 'role' | 'scope' | 'location' | 'education' | 'bio' | 'cv'> & { role: string; scope: string; location: string; education: string; bio: string; cv: string }
+  profile: Omit<typeof baseProfile, 'role' | 'scope' | 'location' | 'education' | 'bio' | 'value' | 'cv'> & { role: string; scope: string; location: string; education: string; bio: string; value: string; cv: string }
   story: StoryStep[]
   aboutSummary: { title: string; text: string }
   ndaNote: string

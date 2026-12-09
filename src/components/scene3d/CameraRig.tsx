@@ -5,6 +5,7 @@ import { MathUtils, Vector3 } from 'three'
 
 export const OVERVIEW_POSITION = new Vector3(8.6, 5.3, 10.2)
 const OVERVIEW_TARGET = new Vector3(0, 0.2, 0)
+const PORTRAIT_POSITION = new Vector3(6.2, 17.5, 8.4)
 
 type Controls = ElementRef<typeof OrbitControls>
 
@@ -22,7 +23,7 @@ export function CameraRig({ phase, resetNonce }: CameraRigProps) {
   useEffect(() => {
     const portrait = size.width / size.height < 0.85
     goalTarget.current.copy(OVERVIEW_TARGET)
-    goalPosition.current.copy(OVERVIEW_POSITION).multiplyScalar(portrait ? 1.75 : 0.68)
+    goalPosition.current.copy(portrait ? PORTRAIT_POSITION : OVERVIEW_POSITION).multiplyScalar(portrait ? 1 : 0.68)
     animating.current = true
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { skillCategories, skills, type SkillCategory } from '../../data/portfolio'
+import { certifications, skillCategories, skills, type SkillCategory } from '../../data/portfolio'
 import { useContent, useT } from '../../i18n'
-import { CloseIcon, MilestoneIcon } from './Icons'
+import { CloseIcon, ExternalIcon, MilestoneIcon } from './Icons'
 import { TechIcon } from './TechIcon'
 
 interface SkillsWidgetProps {
@@ -71,6 +71,19 @@ export function SkillsWidget({ onClose, onOpenExperience }: SkillsWidgetProps) {
             </ul>
           </section>
         ))}
+        <section className="sgroup" aria-label={t.simple.certsTitle}>
+          <h3 className="sgroup__title">{t.simple.certsTitle}</h3>
+          <ul className="pills">
+            {certifications.map((cert) => (
+              <li key={cert.url}>
+                <a className="pill pill--link" href={cert.url} target="_blank" rel="noreferrer noopener">
+                  {cert.name}
+                  <ExternalIcon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       <p className="skills__used" aria-live="polite">

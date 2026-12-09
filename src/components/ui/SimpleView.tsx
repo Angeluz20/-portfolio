@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { profile as baseProfile, skillCategories, skills, type SkillCategory } from '../../data/portfolio'
+import { certifications, profile as baseProfile, skillCategories, skills, type SkillCategory } from '../../data/portfolio'
 import { useContent, useT } from '../../i18n'
-import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
+import { DownloadIcon, ExternalIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { ExperienceStory } from './ExperienceStory'
 import { RepoCard } from './RepoCard'
 import { TechIcon } from './TechIcon'
@@ -48,6 +48,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
             <p className="simple__role">{profile.role}</p>
             <p className="simple__where">{profile.location}</p>
           </div>
+          <p className="simple__value">{profile.value}</p>
           <p className="simple__bio">{profile.bio}</p>
           <div className="simple__actions">
             <button type="button" className="btn btn--primary" onClick={onContact}>
@@ -104,6 +105,20 @@ export function SimpleView({ onContact }: SimpleViewProps) {
                 </ul>
               </article>
             ))}
+            <article className="simple__card glass">
+              <h3>{t.simple.certsTitle}</h3>
+              <p>{t.simple.certsText}</p>
+              <ul className="pills">
+                {certifications.map((cert) => (
+                  <li key={cert.url}>
+                    <a className="pill pill--link" href={cert.url} target="_blank" rel="noreferrer noopener">
+                      {cert.name}
+                      <ExternalIcon />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
         </section>
 

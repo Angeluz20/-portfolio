@@ -123,6 +123,7 @@ export const en = {
     cv: `${import.meta.env.BASE_URL}resume-estevao-angeluz.pdf`,
     location: 'Manaus / AM, Brazil',
     education: 'Computer Science · UNINORTE (2020–2024)',
+    value: 'I deliver software end to end, from the TV interface to the production backend.',
     bio: 'Web, Mobile, Smart TV & Systems',
   },
   story,
