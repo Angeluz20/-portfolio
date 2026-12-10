@@ -19,7 +19,6 @@ export function RepoBanner({ repo }: RepoBannerProps) {
         )}
       </a>
       <div className="rbanner__body">
-        <span className="rbanner__badge">{t.simple.featuredBadge}</span>
         <h3 className="rbanner__name">{repo.name}</h3>
         <p className="rbanner__desc">{repo.description}</p>
         <p className="rbanner__meta">

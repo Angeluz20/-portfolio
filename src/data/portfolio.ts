@@ -99,7 +99,7 @@ export const repoUrl = (name: string) => `${profile.github}/${name}`
 const poster = (file: string) => `${import.meta.env.BASE_URL}posters/${file}`
 
 export const repoPosters: Record<string, string> = {
-  'exploratory-charter': poster('exploratory-charter.jpg'),
+  'exploratory-charter': poster('exploratory-charter-demo.jpg'),
   TaskPlus: poster('taskplus.jpg'),
   'Ignite-teams': poster('ignite-teams.jpg'),
   CompassFlix: poster('compassflix.jpg'),
