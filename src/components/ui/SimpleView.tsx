@@ -3,6 +3,7 @@ import { certifications, profile as baseProfile, skillCategories, skills, type S
 import { useContent, useT } from '../../i18n'
 import { DownloadIcon, ExternalIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { ExperienceStory } from './ExperienceStory'
+import { RepoBanner } from './RepoBanner'
 import { RepoCard } from './RepoCard'
 import { TechIcon } from './TechIcon'
 import { Timeline } from './Timeline'
@@ -124,8 +125,11 @@ export function SimpleView({ onContact }: SimpleViewProps) {
         <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
           <h2 id="projetos-t" className="simple__title">{t.simple.projectsTitle}</h2>
           <p className="simple__lead">{t.simple.projectsLead}</p>
+          {featuredRepos.filter((r) => r.highlight).map((repo) => (
+            <RepoBanner key={repo.name} repo={repo} />
+          ))}
           <div className="simple__grid simple__grid--repos">
-            {featuredRepos.map((repo) => (
+            {featuredRepos.filter((r) => !r.highlight).map((repo) => (
               <RepoCard key={repo.name} repo={repo} />
             ))}
           </div>
