@@ -86,6 +86,7 @@ export interface FeaturedRepo {
 }
 
 export const featuredRepos: FeaturedRepo[] = [
+  { name: 'exploratory-charter', description: 'Ferramenta de testes exploratórios: planeje, registre achados e envie bugs ao Azure DevOps ou Jira.', language: 'JavaScript', updated: 'dez. de 2026', demo: 'https://angeluz20.github.io/exploratory-charter/?demo=1' },
   { name: 'TaskPlus', description: 'Board de tarefas com Next.js e Firebase.', language: 'TypeScript', updated: 'nov. de 2023' },
   { name: 'Ignite-teams', description: 'App React Native da trilha Ignite (Rocketseat).', language: 'TypeScript', updated: 'jun. de 2023' },
   { name: 'CompassFlix', description: 'Projeto de filmes feito em equipe na Compass.', language: null, updated: 'set. de 2022' },
@@ -97,6 +98,7 @@ export const repoUrl = (name: string) => `${profile.github}/${name}`
 const poster = (file: string) => `${import.meta.env.BASE_URL}posters/${file}`
 
 export const repoPosters: Record<string, string> = {
+  'exploratory-charter': poster('exploratory-charter.jpg'),
   TaskPlus: poster('taskplus.jpg'),
   'Ignite-teams': poster('ignite-teams.jpg'),
   CompassFlix: poster('compassflix.jpg'),
