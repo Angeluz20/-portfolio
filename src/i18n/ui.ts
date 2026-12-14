@@ -51,6 +51,13 @@ const pt = {
   simple: {
     intro: 'Apresentação',
     coreStack: 'Stack principal',
+    carousel: {
+      aria: 'Carrossel de projetos',
+      prev: 'Projeto anterior',
+      next: 'Próximo projeto',
+      slide: (i: number, n: number) => `Projeto ${i} de ${n}`,
+      goTo: (i: number) => `Ir para a posição ${i}`,
+    },
     verified: 'Certificações verificáveis',
     aboutTitle: 'Sobre mim',
     stackTitle: 'O que sei fazer',
@@ -183,6 +190,13 @@ const en: Ui = {
   simple: {
     intro: 'Introduction',
     coreStack: 'Core stack',
+    carousel: {
+      aria: 'Projects carousel',
+      prev: 'Previous project',
+      next: 'Next project',
+      slide: (i: number, n: number) => `Project ${i} of ${n}`,
+      goTo: (i: number) => `Go to position ${i}`,
+    },
     verified: 'Verifiable certifications',
     aboutTitle: 'About me',
     stackTitle: 'What I can do',

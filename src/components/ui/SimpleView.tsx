@@ -3,8 +3,7 @@ import { certifications, coreStack, profile as baseProfile, skillCategories, ski
 import { useContent, useT } from '../../i18n'
 import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './Icons'
 import { ExperienceStory } from './ExperienceStory'
-import { RepoBanner } from './RepoBanner'
-import { RepoCard } from './RepoCard'
+import { ProjectsCarousel } from './ProjectsCarousel'
 import { TechIcon } from './TechIcon'
 import { Timeline } from './Timeline'
 
@@ -143,30 +142,20 @@ export function SimpleView({ onContact }: SimpleViewProps) {
                 <LinkedinIcon />
               </a>
             </div>
-          </div>
-        </header>
-        <div className="hero-strip">
-          <div className="hero-strip__row">
-            <span className="hero-strip__label">{t.simple.coreStack}</span>
-            <ul className="hero-strip__chips">
-              {coreStack.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="hero-strip__row">
-            <span className="hero-strip__label">{t.simple.verified}</span>
-            <ul className="hero-strip__certs">
+            <p className="hero2__stack" aria-label={t.simple.coreStack}>
+              {coreStack.join(' · ')}
+            </p>
+            <ul className="hero2__certs" aria-label={t.simple.verified}>
               {certifications.map((c) => (
                 <li key={c.url}>
-                  <a href={c.url} target="_blank" rel="noreferrer noopener">
-                    <span aria-hidden="true">✓</span> {c.name}
+                  <a href={c.url} target="_blank" rel="noreferrer noopener" title={c.name} aria-label={c.name}>
+                    <span aria-hidden="true">✓</span> {c.short}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
+        </header>
         </section>
 
         <section id="sobre" className="simple__section" aria-labelledby="sobre-t">
@@ -211,14 +200,7 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
         <section id="projetos" className="simple__section" aria-labelledby="projetos-t">
           <h2 id="projetos-t" className="simple__title">{t.simple.projectsTitle}</h2>
-          {featuredRepos.filter((r) => r.highlight).map((repo) => (
-            <RepoBanner key={repo.name} repo={repo} />
-          ))}
-          <div className="simple__grid simple__grid--repos">
-            {featuredRepos.filter((r) => !r.highlight).map((repo) => (
-              <RepoCard key={repo.name} repo={repo} />
-            ))}
-          </div>
+          <ProjectsCarousel repos={featuredRepos} />
         </section>
 
         <section id="contato" className="simple__section" aria-labelledby="contato-t">

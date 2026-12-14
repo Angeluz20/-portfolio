@@ -52,18 +52,22 @@ export const profile = {
 export const certifications = [
   {
     name: 'AWS Cloud Quest: Cloud Practitioner',
+    short: 'AWS · Cloud Quest',
     url: 'https://www.credly.com/badges/660e7a2d-7c45-43a7-b99b-845d17d8b0cb/linked_in_profile',
   },
   {
     name: 'AWS Partner: Cloud Economics Essentials',
+    short: 'AWS · Economics',
     url: 'https://www.credly.com/badges/90ee05a9-bf71-4d97-82b6-cea34513b0a1/linked_in_profile',
   },
   {
     name: 'Anthropic: Claude Code in Action',
+    short: 'Anthropic · Claude Code',
     url: 'https://verify.skilljar.com/c/wwuawe56j4mb',
   },
   {
     name: 'Anthropic: Introduction to Model Context Protocol',
+    short: 'Anthropic · MCP',
     url: 'https://verify.skilljar.com/c/fiozju3seu4f',
   },
 ] as const
