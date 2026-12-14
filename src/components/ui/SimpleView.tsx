@@ -84,10 +84,21 @@ export function SimpleView({ onContact }: SimpleViewProps) {
 
   const [showCta, setShowCta] = useState(false)
   useEffect(() => {
-    const hero = document.getElementById('inicio')
-    if (!hero) return
-    const observer = new IntersectionObserver(([entry]) => setShowCta(!(entry?.isIntersecting ?? true)), { threshold: 0.1 })
-    observer.observe(hero)
+    const ids = ['inicio', 'projetos', 'contato']
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null)
+    if (els.length === 0) return
+    const visible = new Set<string>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
+        }
+        setShowCta(visible.size === 0)
+      },
+      { threshold: 0.1 },
+    )
+    els.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 
