@@ -42,7 +42,8 @@ export const profile = {
   github: 'https://github.com/angeluz20',
   linkedin: 'https://www.linkedin.com/in/est%C3%AAv%C3%A3o-a-11268910b',
   photo: `${import.meta.env.BASE_URL}estevao.jpg`,
-  avatar: `${import.meta.env.BASE_URL}estevao-aquarela.jpg`,
+  avatar: `${import.meta.env.BASE_URL}avatar-sketch.webp`,
+  avatarNight: `${import.meta.env.BASE_URL}avatar-color.webp`,
   cv: `${import.meta.env.BASE_URL}curriculo-estevao-angeluz.pdf`,
   value: 'Entrego software de ponta a ponta, da interface na TV ao backend em produção.',
   bio: 'Web, Mobile, Smart TV & Sistemas',
@@ -66,6 +67,8 @@ export const certifications = [
     url: 'https://verify.skilljar.com/c/fiozju3seu4f',
   },
 ] as const
+
+export const coreStack = ['React', 'Next.js', 'TypeScript', 'Node.js', 'React Native', 'Kotlin/Android', 'PostgreSQL', 'Docker'] as const
 
 export const skillCategories: Array<'Todas' | SkillCategory> = [
   'Todas',
@@ -343,15 +346,13 @@ export const story: StoryStep[] = [
         period: '2024 – hoje',
         title: 'Desenvolvedor Full Stack',
         place: 'Centro de Inovação Tecnológica',
-        text: 'Web, Mobile, Smart TV e backends.',
-        tags: ['Kotlin/Android', 'Jetpack Compose', 'React Native', 'React', 'NestJS'],
+        text: 'Interfaces, apps e serviços, de ponta a ponta.',
       },
       {
         period: '2026 – hoje',
-        title: 'Assistente de IA por voz (TV + smartphone)',
+        title: 'IA por voz',
         place: 'Projeto atual',
-        text: 'TV e celular com LLMs, fala e voz.',
-        tags: ['LLMs / NLP', 'STT / TTS'],
+        text: 'Na TV e no celular. Detalhes em "O que já vivi".',
       },
     ],
   },
@@ -376,7 +377,7 @@ export const aboutSummary = {
   text: 'Comecei me inspirando em quem eu admirava. Hoje, desenvolvo soluções digitais práticas e confiáveis, com postura proativa, código limpo, trabalho em equipe e entregas consistentes em produção.',
 }
 
-export const ndaNote = 'Projetos sob NDA: problema, solução e tecnologias.'
+export const ndaNote = 'Projetos sob NDA. Em cada um, o problema, a solução e o resultado.'
 
 export const experienceStories: Record<MilestoneId, string[]> = {
   stock: [
@@ -405,9 +406,9 @@ export const experienceStories: Record<MilestoneId, string[]> = {
 export const experienceResults: Record<MilestoneId, string> = {
   stock: 'Saldo confiável e inventário direto pelo celular.',
   gateway: 'Integrações que se recuperam sozinhas, sem perder nem duplicar entregas.',
-  mobile: 'Funciona offline, com menos chamadas e menos bateria.',
-  tv: 'Foco sempre visível, textos longos navegáveis e telas leves.',
-  assistant: 'Voz como interface principal, rodando no aparelho.',
+  mobile: 'Sincronização em lote: menos chamadas e menos bateria.',
+  tv: 'Navegação fluida só com o controle remoto e textos longos legíveis.',
+  assistant: 'Voz como forma principal de uso, com resposta no próprio aparelho.',
 }
 
 export const storyOrder: MilestoneId[] = ['stock', 'gateway', 'mobile', 'tv', 'assistant']

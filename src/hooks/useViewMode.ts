@@ -11,7 +11,9 @@ function readInitialView(): ViewMode {
   } catch {
     return 'island'
   }
-  return window.matchMedia('(max-width: 700px), (pointer: coarse)').matches ? 'simple' : 'island'
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+  const weak = (nav.deviceMemory ?? 8) <= 4 || (nav.hardwareConcurrency ?? 8) <= 4 || nav.connection?.saveData === true
+  return window.matchMedia('(max-width: 900px), (pointer: coarse)').matches || weak ? 'simple' : 'island'
 }
 
 export function useViewMode() {

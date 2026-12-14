@@ -1,6 +1,6 @@
 import type { MilestoneId, SkillCategory, StoryStep } from '../data/portfolio'
 
-const ndaNote = 'Projects under NDA: problem, solution and technologies.'
+const ndaNote = 'Projects under NDA. For each one: the problem, the solution and the outcome.'
 
 const story: StoryStep[] = [
   {
@@ -27,15 +27,13 @@ const story: StoryStep[] = [
         period: '2024 – today',
         title: 'Full Stack Developer',
         place: 'Technology Innovation Center',
-        text: 'Web, Mobile, Smart TV and backends.',
-        tags: ['Kotlin/Android', 'Jetpack Compose', 'React Native', 'React', 'NestJS'],
+        text: 'Interfaces, apps and services, end to end.',
       },
       {
         period: '2026 – today',
-        title: 'Voice AI assistant (TV + smartphone)',
+        title: 'Voice AI',
         place: 'Current project',
-        text: 'TV and phone with LLMs, speech and voice.',
-        tags: ['LLMs / NLP', 'STT / TTS'],
+        text: `On TV and phone. Details in "What I've done in practice".`,
       },
     ],
   },
@@ -87,9 +85,9 @@ const experienceStories: Record<MilestoneId, string[]> = {
 const experienceResults: Record<MilestoneId, string> = {
   stock: 'Reliable balance and inventory straight from the phone.',
   gateway: 'Integrations that recover on their own, without losing or duplicating deliveries.',
-  mobile: 'Works offline, with fewer calls and less battery.',
-  tv: 'Always-visible focus, navigable long texts and light screens.',
-  assistant: 'Voice as the main interface, running on the device.',
+  mobile: 'Batch sync: fewer calls and less battery.',
+  tv: 'Smooth navigation with just the remote and readable long texts.',
+  assistant: 'Voice as the main way to use the product, answered on the device.',
 }
 
 const milestones: Record<MilestoneId, { title: string; short: string; category: string }> = {

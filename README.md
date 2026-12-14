@@ -26,6 +26,15 @@ O Zulegna, guia da ilha, anda até onde o mouse aponta (ou onde você toca) e ta
 
 **Modo simples:** o botão no topo alterna para uma página linear, com seções (Sobre com as histórias, Stack, Projetos, Contato). Não carrega a cena 3D, então é bem mais leve no celular, e por isso é o modo padrão em telas pequenas. A navegação (Sobre, Stack, Projetos, Contato) fica na barra fixa do topo, junto com localização, hora e tema. A escolha fica salva no navegador.
 
+## Decisões técnicas
+
+- **Duas visões do mesmo conteúdo.** A ilha 3D (`three` + `@react-three/fiber`) e o modo simples (HTML/CSS) leem os mesmos dados (`src/data/portfolio.ts` + `src/i18n`). A ilha abre em desktop; o modo simples abre em telas até 900 px, ponteiro de toque, pouca memória/CPU (≤ 4) ou economia de dados.
+- **Carga enxuta.** `three`, `r3f` e React ficam em chunks separados (`advancedChunks` no `vite.config.ts`); o modo simples não depende da cena 3D.
+- **Estilo "papel/caderno".** Cantos retos, sombra deslocada e fundo com grão leve; foto com traço no tema claro e aquarela recortada no escuro (troca animada). Animações só com `transform`/`opacity` e desligadas em `prefers-reduced-motion`.
+- **SEO e compartilhamento por idioma.** Título, descrição e Open Graph mudam com o idioma (`src/i18n/store.ts`); `public/og.png` e `robots.txt` incluídos.
+- **Privacidade.** Analytics só depois do aceite no banner de consentimento.
+- **Qualidade medida** (Lighthouse, build de produção, modo desktop): Performance 94, Acessibilidade 100, Boas práticas 100, SEO 92 → `robots.txt` adicionado.
+
 ## Onde editar o conteúdo
 
 Idiomas: o conteúdo em português fica em `src/data/portfolio.ts`; a tradução para inglês em `src/i18n/content.en.ts` e os textos da interface em `src/i18n/ui.ts`. O currículo em inglês é `public/resume-estevao-angeluz.pdf`.
